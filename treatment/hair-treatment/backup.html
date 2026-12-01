@@ -1,0 +1,2516 @@
+<style>/* ==========================================================
+     SOZO HAIR TREATMENT — HERO (Full Background + USPs)
+     Update: Penambahan Bullet Points Keunggulan Medis
+     Guideline: docs/design-system/colors-typography.md
+     ========================================================== */
+  .sozo-hair-hero{
+    --sozo-blue:#1A2080;
+    --sozo-blue-hover:#2a33a3;
+    --sozo-cyan:#3AB4F2;
+    --sozo-light-bg:#F4F8FA;
+    --sozo-mobile-overlay: rgba(255, 255, 255, 0.65);
+    position:relative;
+    width:100%;
+    min-height:560px;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    background:var(--sozo-light-bg);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    box-sizing:border-box;
+    isolation:isolate;
+  }
+  .sozo-hair-hero *{box-sizing:border-box}
+
+  /* background image layer */
+  .sozo-hair-hero__bg{
+    position:absolute;inset:0;
+    z-index:0;
+  }
+  .sozo-hair-hero__bg img{
+    width:100%;height:100%;
+    display:block;
+    object-fit:cover;
+    object-position: 100% 80%;
+  }
+
+  /* overlay mobile */
+  .sozo-hair-hero__overlay{
+    display:none;
+  }
+
+  .sozo-hair-hero__container{
+    position:relative;z-index:2;
+    width:100%;max-width:1280px;
+    margin:0 auto;
+    padding:48px 40px;
+    display:flex;
+    align-items:center;
+  }
+  .sozo-hair-hero__content{
+    flex:0 1 560px;
+    max-width:560px;
+    display:flex;flex-direction:column;align-items:flex-start;
+  }
+
+  /* breadcrumb */
+  .sozo-hair-hero__breadcrumb{
+    display:flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:500;
+    color: var(--sozo-blue);
+    margin:0 0 18px 0;
+  }
+  .sozo-hair-hero__breadcrumb a{color: var(--sozo-blue);text-decoration:none;transition:color .2s}
+  .sozo-hair-hero__breadcrumb a:hover{color:var(--sozo-blue-hover)}
+  .sozo-hair-hero__breadcrumb .sep{font-size:9px;opacity:.6; color: var(--sozo-blue);}
+  .sozo-hair-hero__breadcrumb .current{color:var(--sozo-blue) !important;font-weight:600}
+
+  /* typography */
+  .sozo-hair-hero__title{
+    margin:0 0 14px 0;
+    font-family:'Poppins',system-ui,-apple-system,sans-serif;
+    font-size:clamp(30px, 3.6vw, 44px);
+    font-weight:700;line-height:1.2;letter-spacing:-.02em;
+    color:var(--sozo-blue) !important;
+  }
+  
+  .sozo-hair-hero__desc{
+    /* Jarak antara desc dan bullet points diperkecil */
+    margin:0 0 20px 0 !important;
+    font-size:15px;line-height:1.65;
+    color:var(--sozo-blue) !important;
+    max-width:500px;font-weight:400;
+  }
+
+  /* USPs (Bullet Points) */
+  .sozo-hair-hero__usps{
+    list-style: none;
+    padding: 0;
+    /* Jarak lega antara list keunggulan dan tombol CTA */
+    margin: 0 0 36px 0 !important; 
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sozo-hair-hero__usps li{
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--sozo-blue) !important;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .sozo-hair-hero__usps svg{
+    width: 18px;
+    height: 18px;
+    fill: var(--sozo-blue); /* Diubah ke biru tua */
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* button */
+  .sozo-hair-hero__cta{
+    margin-top: 4px !important;
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:44px;padding:0 26px;
+    background:var(--sozo-blue);color:#fff !important;
+    font-size:14px;font-weight:600;
+    border-radius:999px;border:2px solid var(--sozo-blue);
+    text-decoration:none !important;
+    box-shadow:0 4px 14px rgba(26,32,128,.20);
+    transition:transform .25s, background-color .25s, color .25s, box-shadow .25s;
+    will-change:transform;
+  }
+  .sozo-hair-hero__cta:hover{
+    background:#fff;color:var(--sozo-blue) !important;
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(26,32,128,.14);
+  }
+  .sozo-hair-hero__cta svg{width:18px;height:18px;fill:currentColor;flex-shrink:0}
+
+  /* === RESPONSIVE === */
+  @media (max-width:1100px){
+    .sozo-hair-hero{min-height:520px}
+    .sozo-hair-hero__bg img{object-position: 90% 80%;}
+  }
+  @media (max-width:860px){
+    .sozo-hair-hero{
+      min-height:0;
+      align-items:stretch;
+    }
+    .sozo-hair-hero__bg img{object-position: 85% 90%;}
+
+    .sozo-hair-hero__overlay{
+      display:block;
+      position:absolute; inset:0; z-index:1;
+      background: var(--sozo-mobile-overlay);
+      backdrop-filter:blur(2px);
+    }
+    .sozo-hair-hero__container{
+      padding:32px 20px 40px 20px;
+      min-height:560px;
+      align-items:flex-start;
+    }
+    .sozo-hair-hero__content{
+      max-width:none;flex:1 1 auto;
+    }
+    .sozo-hair-hero__title{font-size:32px;line-height:1.2;margin-bottom:12px}
+    .sozo-hair-hero__desc{font-size:14px;margin-bottom:16px !important}
+    .sozo-hair-hero__usps{margin-bottom: 28px !important;}
+    .sozo-hair-hero__usps li{font-size: 13px;}
+    .sozo-hair-hero__cta{min-height:44px;padding:0 24px;font-size:14px;margin-top:0 !important}
+  }
+  @media (max-width:380px){
+    .sozo-hair-hero__container{padding-left:16px;padding-right:16px;min-height:520px}
+    .sozo-hair-hero__title{font-size:28px}
+    .sozo-hair-hero__bg img{object-position: 80% 90%;}
+  }</style><section class="sozo-hair-hero" aria-label="Hair Treatment Sozo"><div class="sozo-hair-hero__bg" aria-hidden="true">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/08/ChatGPT-Image-Aug-12-2026-05_42_25-PM.webp"
+         alt="" width="1280" height="560" decoding="async"></div><div class="sozo-hair-hero__overlay" aria-hidden="true"></div><div class="sozo-hair-hero__container"><div class="sozo-hair-hero__content"><nav class="sozo-hair-hero__breadcrumb" aria-label="Breadcrumb">
+<a href="/">Home</a>
+<span class="sep" aria-hidden="true">›</span>
+<a href="/treatment/">Treatment</a>
+<span class="sep" aria-hidden="true">›</span>
+<span class="current" aria-current="page">Hair Treatment</span></nav><h1 class="sozo-hair-hero__title">Hair Treatment Clinic Sozo untuk Rambut Rontok &amp; Botak</h1><p class="sozo-hair-hero__desc">Setiap masalah rambut membutuhkan penanganan yang berbeda. Sozo Hair Clinic menghadirkan ekosistem hair care medis terlengkap untuk mengatasi penipisan ringan hingga kebotakan genetik.</p><ul class="sozo-hair-hero__usps"><li>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>
+Diagnosa &amp; Tindakan Medis oleh Dokter Ahli</li><li>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>
+Teknologi Perangkat &amp; Serum Regenerasi Terkini</li><li>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>
+Protokol Perawatan Personalized &amp; Teruji Klinis</li><li>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>
+Tersedia di  Seluruh Cabang Sozo Skin Clinic</li></ul><a href="https://api.whatsapp.com/send?phone=6285183174835&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Hair%20Treatment%20di%20Sozo%20%5Bsrc%3AORG-HT%5D"
+         target="_blank" rel="noopener" class="sozo-hair-hero__cta" aria-label="Konsultasi Hair Treatment via WhatsApp">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+Konsultasi Gratis
+</a></div></div>
+
+<style>/* ==========================================================
+     SOZO PROBLEM SECTION - FULL WIDTH CARDS (NO IMAGE)
+     Elementor Safe, Fully Responsive
+     Color Token: var(--sozo-blue) #1A2080
+     ========================================================== */
+  .sozo-prob-section {
+    --sozo-blue: #1A2080;
+    --sozo-text: #475569;
+    --sozo-bg: #F8FAFC;
+    --sozo-card-bg: #ffffff;
+    --sozo-border: #E2E8F0;
+    
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--sozo-bg);
+    padding: 80px 5vw;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .sozo-prob-section * {
+    box-sizing: border-box;
+  }
+
+  .sozo-prob-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  /* --- HEADER SECTION --- */
+  .sozo-prob-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .sozo-prob-header h2 {
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-size: clamp(28px, 4vw, 36px);
+    color: var(--sozo-blue);
+    margin: 0;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  /* --- CARDS GRID (3 COLUMNS) --- */
+  .sozo-prob-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .sozo-card-item {
+    background: var(--sozo-card-bg);
+    border: 1px solid var(--sozo-border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  }
+
+  .sozo-card-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--sozo-blue);
+    box-shadow: 0 12px 24px rgba(26, 32, 128, 0.1);
+  }
+
+  .sozo-card-number {
+    width: 40px;
+    height: 40px;
+    background: rgba(26, 32, 128, 0.08);
+    color: var(--sozo-blue);
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(26, 32, 128, 0.15);
+  }
+
+  .sozo-card-item h3 {
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-size: 18px;
+    color: var(--sozo-blue);
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .sozo-card-item p {
+    font-size: 14px;
+    color: var(--sozo-text);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* --- FOOTER CTA BANNER CARD --- */
+  .sozo-prob-cta-card {
+    background: var(--sozo-blue);
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    box-shadow: 0 16px 32px rgba(26, 32, 128, 0.15);
+  }
+
+  .sozo-prob-cta-text p {
+    font-size: 16px;
+    color: #F1F5F9;
+    line-height: 1.6;
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .sozo-prob-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    color: var(--sozo-blue) !important;
+    padding: 14px 32px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none !important;
+    transition: all 0.3s ease;
+    gap: 10px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  }
+
+  .sozo-prob-btn:hover {
+    background-color: #F1F5F9;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .sozo-prob-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+
+  /* === RESPONSIVE MOBILE & TABLET === */
+  @media (max-width: 992px) {
+    .sozo-prob-cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .sozo-prob-cta-card {
+      flex-direction: column;
+      text-align: center;
+      padding: 32px 24px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .sozo-prob-section {
+      padding: 50px 20px;
+    }
+
+    .sozo-prob-cards-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .sozo-card-item {
+      padding: 20px;
+    }
+
+    .sozo-prob-btn {
+      width: 100%;
+    }
+  }</style><section class="sozo-prob-section" aria-labelledby="problem-heading"><div class="sozo-prob-container"><div class="sozo-prob-header"><h2 id="problem-heading">Sering Mengalami Masalah Rambut &amp; Kulit Kepala Ini?</h2></div><div class="sozo-prob-cards-grid"><div class="sozo-card-item"><div class="sozo-card-number">1</div><h3>Rambut Rontok Parah</h3><p>Kerontokan abnormal lebih dari 100 helai per hari yang mulai mengurangi volume rambut secara drastis.</p></div><div class="sozo-card-item"><div class="sozo-card-number">2</div><h3>Kebotakan Dini (Alopecia)</h3><p>Garis rambut yang kian mundur atau munculnya pitak akibat faktor genetik, stres, ataupun perubahan hormonal.</p></div><div class="sozo-card-item"><div class="sozo-card-number">3</div><h3>Ketombe Membandel</h3><p>Pengelupasan sel kulit mati yang tebal dan persisten, seringkali dipicu oleh infeksi jamur atau dermatitis.</p></div><div class="sozo-card-item"><div class="sozo-card-number">4</div><h3>Kulit Kepala Iritasi</h3><p>Kemerahan, rasa gatal kronis, atau peradangan folikel (folikulitis) yang dapat menghambat pertumbuhan rambut baru.</p></div><div class="sozo-card-item"><div class="sozo-card-number">5</div><h3>Lepek &amp; Berminyak</h3><p>Produksi sebum (minyak) berlebih yang menyumbat pori-pori kulit kepala sehingga melemahkan cengkeraman akar rambut.</p></div><div class="sozo-card-item"><div class="sozo-card-number">6</div><h3>Penipisan Helai Rambut</h3><p>Diameter helai rambut mengecil, rapuh, dan mudah patah akibat kurangnya nutrisi pada folikel (miniaturisasi rambut).</p></div></div><div class="sozo-prob-cta-card"><div class="sozo-prob-cta-text"><p>Jika Anda mengalami salah satu tanda di atas, ini bisa menjadi indikasi masalah rambut yang perlu ditangani sejak dini.</p></div>
+<a href="https://api.whatsapp.com/send?phone=6285183174835&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Hair%20Treatment%20di%20Sozo%20%5Bsrc%3AORG-HT%5D" 
+         target="_blank" 
+         rel="noopener noreferrer" 
+         class="sozo-prob-btn">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true">
+          <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+        </svg>
+Konsultasi Sekarang
+</a></div></div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><div class="sozo-services-wrapper"><div class="sozo-header"><div class="sozo-header-text"><h2 class="sozo-title">Pilihan Hair Treatment Kami</h2><p class="sozo-subtitle">Temukan solusi yang dirancang khusus untuk mengatasi berbagai jenis masalah rambut dan kulit kepala Anda. Di Hair Clinic Sozo</p></div>
+<a href="https://sozoskinclinic.com/treatment/" class="sozo-header-view-all">
+Lihat Treatment Lebih Lengkap
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+</a></div><div class="sozo-filters-container"><div class="sozo-filters">
+<button class="sozo-filter-btn active" data-filter="all" onclick="sozoFilterServices('all')">Semua</button>
+<button class="sozo-filter-btn" data-filter="kerontokan" onclick="sozoFilterServices('kerontokan')">Kerontokan & Kebotakan</button>
+<button class="sozo-filter-btn" data-filter="kulit-kepala" onclick="sozoFilterServices('kulit-kepala')">Masalah Kulit Kepala</button>
+<button class="sozo-filter-btn" data-filter="alis-jenggot" onclick="sozoFilterServices('alis-jenggot')">Alis & Janggut</button></div></div><div class="sozo-grid" id="sozoServicesGrid"><div class="sozo-card" data-category="kerontokan"><div class="sozo-image-area">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/07/LP-Hair-Grow-Booster-scaled.webp" alt="Hair Grow Booster" loading="lazy" decoding="async">
+<span class="sozo-badge">Kerontokan</span></div><div class="sozo-info-area"><div class="sozo-body-content"><h3 class="sozo-name">Hair Grow Booster</h3><p class="sozo-desc">Pemberian serum khusus pada kulit kepala yang dapat mengurangi kerontokan, mempercepat pertumbuhan rambut, dan menutrisi rambut.</p><div class="sozo-meta-row">
+<span class="sozo-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 45 menit</span>
+<span class="sozo-frequency"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> 2x sebulan</span></div></div><div class="sozo-footer-content"><div class="sozo-price-box">
+<span class="sozo-price-value">Rp 1.549.000</span></div><div class="sozo-actions-box">
+<a href="https://api.whatsapp.com/send?phone=6285183174835&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Hair%20Treatment%20di%20Sozo%20%5Bsrc%3AORG-HT%5D" target="_blank" class="sozo-btn-primary">Reservasi Sekarang</a>
+<a href="https://sozoskinclinic.com/hair-treatment/hair-grow-booster-treatment/" class="sozo-btn-outline">Lihat Selengkapnya</a></div></div></div></div><div class="sozo-card" data-category="kerontokan"><div class="sozo-image-area">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/07/LP-PRP-Hair-scaled.webp" alt="PRP Hair" loading="lazy" decoding="async">
+<span class="sozo-badge">Kerontokan</span></div><div class="sozo-info-area"><div class="sozo-body-content"><h3 class="sozo-name">PRP Hair</h3><p class="sozo-desc">Menggunakan serum PRP yang mengandung konsentrat growth factor tinggi untuk menstimulasi pertumbuhan dan menyehatkan rambut.</p><div class="sozo-meta-row">
+<span class="sozo-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 60 menit</span>
+<span class="sozo-frequency"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> 1x sebulan</span></div></div><div class="sozo-footer-content"><div class="sozo-price-box">
+<span class="sozo-price-value">Rp 1.799.000</span></div><div class="sozo-actions-box">
+<a href="https://api.whatsapp.com/send?phone=6285183174835&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Hair%20Treatment%20di%20Sozo%20%5Bsrc%3AORG-HT%5D" target="_blank" class="sozo-btn-primary">Reservasi Sekarang</a>
+<a href="https://sozoskinclinic.com/hair-treatment/prp-hair-treatment/" class="sozo-btn-outline">Lihat Selengkapnya</a></div></div></div></div><div class="sozo-card" data-category="kerontokan"><div class="sozo-image-area">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/07/LP-Biolight-Hair-scaled.webp" alt="Biolight Hair" loading="lazy" decoding="async">
+<span class="sozo-badge">Kerontokan</span></div><div class="sozo-info-area"><div class="sozo-body-content"><h3 class="sozo-name">Biolight Hair</h3><p class="sozo-desc">Terapi Red Light yang bertujuan untuk membantu regenerasi sel kulit kepala, melancarkan sirkulasi darah, dan merangsang pertumbuhan rambut.</p><div class="sozo-meta-row">
+<span class="sozo-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 70 menit</span>
+<span class="sozo-frequency"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> 4x sebulan</span></div></div><div class="sozo-footer-content"><div class="sozo-price-box">
+<span class="sozo-price-value">Rp 205.000</span></div><div class="sozo-actions-box">
+<a href="https://api.whatsapp.com/send?phone=6285183174835&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Hair%20Treatment%20di%20Sozo%20%5Bsrc%3AORG-HT%5D" target="_blank" class="sozo-btn-primary">Reservasi Sekarang</a>
+<a href="https://sozoskinclinic.com/hair-treatment/biolight-hair-treatment/" class="sozo-btn-outline">Lihat Selengkapnya</a></div></div></div></div><div class="sozo-card" data-category="kerontokan kulit-kepala"><div class="sozo-image-area">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/07/LP-Salmon-DNA-Hair-scaled.webp" alt="Salmon DNA Hair" loading="lazy" decoding="async">
+<span class="sozo-badge">Multifungsi</span></div><div class="sozo-info-area"><div class="sozo-body-content"><h3 class="sozo-name">Salmon DNA Hair</h3><p class="sozo-desc">Prosedur microneedling dengan pengaplikasian serum PDRN untuk memperbaiki jaringan kulit kepala, dan merangsang pertumbuhan rambut baru.</p><div class="sozo-meta-row">
+<span class="sozo-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 80 menit</span>
+<span class="sozo-frequency"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> 1x sebulan</span></div></div><div class="sozo-footer-content"><div class="sozo-price-box">
+<span class="sozo-price-value">Rp 2.199.000</span></div><div class="sozo-actions-box">
+<a href="https://api.whatsapp.com/send?phone=6285183174835&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Hair%20Treatment%20di%20Sozo%20%5Bsrc%3AORG-HT%5D" target="_blank" class="sozo-btn-primary">Reservasi Sekarang</a>
+<a href="https://sozoskinclinic.com/hair-treatment/salmon-dna-hair/" class="sozo-btn-outline">Lihat Selengkapnya</a></div></div></div></div><div class="sozo-card" data-category="kerontokan"><div class="sozo-image-area">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/07/LP-Exosome-Hair-5cc-scaled.webp" alt="Exosome Hair 5cc" loading="lazy" decoding="async">
+<span class="sozo-badge">Kerontokan</span></div><div class="sozo-info-area"><div class="sozo-body-content"><h3 class="sozo-name">Exosome Hair 5cc</h3><p class="sozo-desc">Menggunakan teknik microneedling dengan aplikasi exosome. Bermanfaat untuk merangsang pertumbuhan rambut, menyehatkan kulit kepala.</p><div class="sozo-meta-row">
+<span class="sozo-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 80 menit</span>
+<span class="sozo-frequency"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> 1x sebulan</span></div></div><div class="sozo-footer-content"><div class="sozo-price-box">
+<span class="sozo-price-value">Rp 7.598.000</span></div><div class="sozo-actions-box">
+<a href="https://api.whatsapp.com/send?phone=6285183174835&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Hair%20Treatment%20di%20Sozo%20%5Bsrc%3AORG-HT%5D" target="_blank" class="sozo-btn-primary">Reservasi Sekarang</a>
+<a href="https://sozoskinclinic.com/hair-treatment/exosome-hair-treatment/" class="sozo-btn-outline">Lihat Selengkapnya</a></div></div></div></div><div class="sozo-card" data-category="kulit-kepala"><div class="sozo-image-area">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/08/express-hair-therapy-scaled.webp" alt="Express Hair Therapy" loading="lazy" decoding="async">
+<span class="sozo-badge">Kulit Kepala</span></div><div class="sozo-info-area"><div class="sozo-body-content"><h3 class="sozo-name">Express Hair Therapy</h3><p class="sozo-desc">Pembersihan kulit kepala untuk menghilangkan kotoran, minyak berlebih, serta merangsang kesehatan kulit kepala dan folikel rambut.</p><div class="sozo-meta-row">
+<span class="sozo-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 45 menit</span>
+<span class="sozo-frequency"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> 1x sebulan</span></div></div><div class="sozo-footer-content"><div class="sozo-price-box">
+<span class="sozo-price-value">Rp 699.000</span></div><div class="sozo-actions-box">
+<a href="https://api.whatsapp.com/send?phone=6285183174835&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Hair%20Treatment%20di%20Sozo%20%5Bsrc%3AORG-HT%5D" target="_blank" class="sozo-btn-primary">Reservasi Sekarang</a>
+<a href="https://sozoskinclinic.com/hair-treatment/express-hair-therapy/" class="sozo-btn-outline">Lihat Selengkapnya</a></div></div></div></div><div class="sozo-card" data-category="alis-jenggot"><div class="sozo-image-area">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/07/LP-Brow-Grow-scaled.webp" alt="Brow Grow" loading="lazy" decoding="async">
+<span class="sozo-badge">Alis & Janggut</span></div><div class="sozo-info-area"><div class="sozo-body-content"><h3 class="sozo-name">Brow Grow</h3><p class="sozo-desc">Menggunakan teknik microneedling untuk merangsang pertumbuhan, mempertebal, dan memperbaiki rambut di area alis.</p><div class="sozo-meta-row">
+<span class="sozo-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 80 menit</span>
+<span class="sozo-frequency"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> 1x sebulan</span></div></div><div class="sozo-footer-content"><div class="sozo-price-box">
+<span class="sozo-price-value">Rp 899.000</span></div><div class="sozo-actions-box">
+<a href="https://api.whatsapp.com/send?phone=6285183174835&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Hair%20Treatment%20di%20Sozo%20%5Bsrc%3AORG-HT%5D" target="_blank" class="sozo-btn-primary">Reservasi Sekarang</a>
+<a href="https://sozoskinclinic.com/hair-treatment/treatment-alis-brow-grow/" class="sozo-btn-outline">Lihat Selengkapnya</a></div></div></div></div><div class="sozo-card" data-category="alis-jenggot"><div class="sozo-image-area">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/07/LP-Beard-Grow-scaled.webp" alt="Beard Grow" loading="lazy" decoding="async">
+<span class="sozo-badge">Alis & Janggut</span></div><div class="sozo-info-area"><div class="sozo-body-content"><h3 class="sozo-name">Beard Grow</h3><p class="sozo-desc">Menggunakan teknik microneedling untuk meningkatkan kepadatan dan kualitas pertumbuhan rambut di area janggut dan kumis.</p><div class="sozo-meta-row">
+<span class="sozo-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 80 menit</span>
+<span class="sozo-frequency"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> 1x sebulan</span></div></div><div class="sozo-footer-content"><div class="sozo-price-box">
+<span class="sozo-price-value">Rp 999.000</span></div><div class="sozo-actions-box">
+<a href="https://api.whatsapp.com/send?phone=6285183174835&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Hair%20Treatment%20di%20Sozo%20%5Bsrc%3AORG-HT%5D" target="_blank" class="sozo-btn-primary">Reservasi Sekarang</a>
+<a href="https://sozoskinclinic.com/hair-treatment/beard-grow-treatment/" class="sozo-btn-outline">Lihat Selengkapnya</a></div></div></div></div></div><div class="sozo-pagination" id="sozoPaginationControls"></div><div class="sozo-view-all-container">
+<a href="https://sozoskinclinic.com/treatment/" class="sozo-view-all-btn">
+Lihat Semua Treatment Lebih Lengkap
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+</a></div></div><style>/* Base Variables & Isolasi Global Elementor */
+  .sozo-services-wrapper {
+    --primary-color: #1A2080;
+    --primary-hover: #262d9c;
+    --bg-light: #f8fafc;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --card-bg: #ffffff;
+    
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px !important;
+  }
+
+  .sozo-services-wrapper * {
+    box-sizing: border-box !important;
+  }
+  
+  .sozo-services-wrapper h2, 
+  .sozo-services-wrapper h3, 
+  .sozo-services-wrapper p {
+    margin: 0;
+    padding: 0;
+    line-height: normal;
+  }
+
+  .sozo-services-wrapper a {
+    text-decoration: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Header Design */
+  .sozo-services-wrapper .sozo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    text-align: left;
+    gap: 20px;
+  }
+
+  .sozo-services-wrapper .sozo-header-text {
+    flex: 1;
+  }
+
+  .sozo-services-wrapper .sozo-title {
+    color: var(--primary-color) !important;
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    margin: 0 0 8px 0 !important;
+    letter-spacing: -0.5px !important;
+  }
+
+  .sozo-services-wrapper .sozo-subtitle {
+    color: var(--text-muted) !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+  }
+
+  .sozo-services-wrapper .sozo-header-view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--primary-color) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .sozo-services-wrapper .sozo-header-view-all:hover {
+    color: var(--primary-hover) !important;
+    transform: translateX(4px);
+  }
+
+  /* Filter Section */
+  .sozo-services-wrapper .sozo-filters-container {
+    margin-bottom: 30px;
+  }
+
+  .sozo-services-wrapper .sozo-filters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .sozo-services-wrapper .sozo-filter-btn {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-muted) !important;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+
+  .sozo-services-wrapper .sozo-filter-btn:hover {
+    background-color: #f1f5f9 !important;
+    border-color: var(--primary-color) !important;
+    color: var(--primary-color) !important;
+  }
+
+  .sozo-services-wrapper .sozo-filter-btn.active {
+    background-color: var(--primary-color) !important;
+    color: #ffffff !important;
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 4px 10px rgba(26, 32, 128, 0.2) !important;
+  }
+
+  /* Grid Layout (Desktop 4 Kolom Sempurna) */
+  .sozo-services-wrapper .sozo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  /* Card Layout Structure */
+  .sozo-services-wrapper .sozo-card {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04) !important;
+  }
+
+  .sozo-services-wrapper .sozo-card:hover {
+    box-shadow: 0 12px 24px rgba(26, 32, 128, 0.1) !important;
+    transform: translateY(-4px);
+    border-color: var(--primary-color) !important;
+  }
+
+  .sozo-services-wrapper .sozo-image-area {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    background-color: var(--bg-light);
+  }
+
+  .sozo-services-wrapper .sozo-image-area img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    display: block;
+  }
+
+  .sozo-services-wrapper .sozo-card:hover .sozo-image-area img {
+    transform: scale(1.05);
+  }
+
+  .sozo-services-wrapper .sozo-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(4px);
+    color: var(--primary-color);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .sozo-services-wrapper .sozo-info-area {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .sozo-services-wrapper .sozo-body-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .sozo-services-wrapper .sozo-name {
+    color: var(--primary-color) !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    margin: 0 0 8px 0 !important;
+    line-height: 1.3 !important;
+  }
+
+  .sozo-services-wrapper .sozo-desc {
+    color: var(--text-muted) !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    margin: 0 0 16px 0 !important;
+    flex-grow: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Meta Row (Waktu & Frekuensi) */
+  .sozo-services-wrapper .sozo-meta-row {
+    display: flex !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+    margin: 14px 0 16px 0 !important;
+  }
+
+  .sozo-services-wrapper .sozo-duration,
+  .sozo-services-wrapper .sozo-frequency {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 4px 8px !important;
+    border-radius: 8px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+
+  .sozo-services-wrapper .sozo-duration {
+    background: #f1f5f9 !important;
+    color: var(--text-dark) !important;
+  }
+
+  .sozo-services-wrapper .sozo-frequency {
+    background: #EEF2FF !important;
+    color: var(--primary-color) !important;
+    border: 1px solid #e0e7ff !important;
+  }
+
+  .sozo-services-wrapper .sozo-duration svg,
+  .sozo-services-wrapper .sozo-frequency svg {
+    flex-shrink: 0 !important;
+    display: inline-block !important;
+  }
+
+  .sozo-services-wrapper .sozo-footer-content {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Price Area Aligned */
+  .sozo-services-wrapper .sozo-price-box {
+    min-height: 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    margin-bottom: 14px;
+  }
+
+  .sozo-services-wrapper .sozo-price-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .sozo-services-wrapper .sozo-price-value {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary-color);
+  }
+
+  /* Actions Area Matrix */
+  .sozo-services-wrapper .sozo-actions-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 94px;
+    justify-content: flex-start;
+  }
+
+  .sozo-services-wrapper .sozo-btn-primary, 
+  .sozo-services-wrapper .sozo-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px !important;
+    border-radius: 8px !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    transition: all 0.3s ease !important;
+    width: 100% !important;
+    height: 42px;
+  }
+
+  .sozo-services-wrapper .sozo-btn-primary {
+    background-color: var(--primary-color) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--primary-color) !important;
+  }
+
+  .sozo-services-wrapper .sozo-btn-primary:hover {
+    background-color: var(--primary-hover) !important;
+    border-color: var(--primary-hover) !important;
+  }
+
+  .sozo-services-wrapper .sozo-btn-outline {
+    background-color: transparent !important;
+    color: var(--primary-color) !important;
+    border: 1px solid var(--primary-color) !important;
+  }
+
+  .sozo-services-wrapper .sozo-btn-outline:hover {
+    background-color: var(--primary-color) !important;
+    color: #ffffff !important;
+  }
+
+  .sozo-services-wrapper .sozo-btn-placeholder {
+    height: 42px;
+    display: block;
+  }
+
+  /* Pagination Bar */
+  .sozo-services-wrapper .sozo-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 32px;
+  }
+
+  .sozo-services-wrapper .page-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-muted);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .sozo-services-wrapper .page-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+  }
+
+  .sozo-services-wrapper .page-btn.active {
+    background: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+  }
+
+  /* Bottom View All Button */
+  .sozo-services-wrapper .sozo-view-all-container {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .sozo-services-wrapper .sozo-view-all-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--primary-color) !important;
+    color: #ffffff !important;
+    padding: 14px 32px !important;
+    border: 2px solid var(--primary-color) !important;
+    border-radius: 30px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 14px rgba(26, 32, 128, 0.25) !important;
+  }
+
+  .sozo-services-wrapper .sozo-view-all-btn:hover {
+    background-color: #ffffff !important;
+    color: var(--primary-color) !important;
+    transform: translateY(-2px);
+  }
+
+  /* ==========================================================
+      RESPONSIVE BREAKPOINTS (TABLET & MOBILE 2-KOLOM)
+      ========================================================== */
+  @media (max-width: 1024px) {
+    .sozo-services-wrapper {
+      padding: 24px 20px !important;
+    }
+
+    .sozo-services-wrapper .sozo-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .sozo-services-wrapper {
+      padding: 24px 16px !important;
+    }
+
+    .sozo-services-wrapper .sozo-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .sozo-services-wrapper .sozo-title { font-size: 22px !important; }
+    .sozo-services-wrapper .sozo-subtitle { font-size: 13px !important; }
+    .sozo-services-wrapper .sozo-header-view-all { font-size: 13px !important; }
+
+    /* Filter scroll halus tembus tepi layar */
+    .sozo-services-wrapper .sozo-filters {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin-left: -16px;
+      margin-right: -16px;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+    
+    .sozo-services-wrapper .sozo-filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sozo-services-wrapper .sozo-filter-btn {
+      flex: 0 0 auto;
+      font-size: 13px !important;
+      padding: 6px 14px !important;
+    }
+
+    .sozo-services-wrapper .sozo-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .sozo-services-wrapper .sozo-card {
+      border-radius: 12px !important;
+    }
+
+    .sozo-services-wrapper .sozo-image-area {
+      aspect-ratio: 1/1;
+    }
+
+    .sozo-services-wrapper .sozo-info-area {
+      padding: 12px !important;
+    }
+
+    .sozo-services-wrapper .sozo-name {
+      font-size: 14px !important;
+      margin-bottom: 6px !important;
+    }
+
+    .sozo-services-wrapper .sozo-desc {
+      font-size: 12px !important;
+      margin-bottom: 12px !important;
+      -webkit-line-clamp: 2;
+    }
+
+    .sozo-services-wrapper .sozo-meta-row {
+      gap: 4px !important;
+      margin: 10px 0 12px 0 !important;
+    }
+
+    .sozo-services-wrapper .sozo-duration,
+    .sozo-services-wrapper .sozo-frequency {
+      font-size: 9.5px !important;
+      padding: 3px 6px !important;
+      border-radius: 6px !important;
+      gap: 4px !important;
+    }
+
+    .sozo-services-wrapper .sozo-duration svg,
+    .sozo-services-wrapper .sozo-frequency svg {
+      width: 11px !important;
+      height: 11px !important;
+    }
+
+    .sozo-services-wrapper .sozo-price-box {
+      min-height: 38px;
+      margin-bottom: 10px;
+    }
+
+    .sozo-services-wrapper .sozo-price-label { font-size: 10px; }
+    .sozo-services-wrapper .sozo-price-value { font-size: 13px; }
+
+    .sozo-services-wrapper .sozo-actions-box {
+      min-height: 76px;
+      gap: 6px;
+    }
+
+    .sozo-services-wrapper .sozo-btn-primary, 
+    .sozo-services-wrapper .sozo-btn-outline {
+      padding: 6px !important;
+      font-size: 11px !important;
+      height: 35px;
+      border-radius: 6px !important;
+    }
+
+    .sozo-services-wrapper .sozo-btn-placeholder {
+      height: 35px;
+    }
+
+    .sozo-services-wrapper .sozo-badge {
+      font-size: 9px !important;
+      padding: 3px 8px !important;
+      top: 8px !important;
+      left: 8px !important;
+    }
+
+    .sozo-services-wrapper .sozo-view-all-btn {
+      width: 100% !important;
+      font-size: 14px !important;
+      padding: 12px 20px !important;
+    }
+  }
+
+  @media (max-width: 375px) {
+    .sozo-services-wrapper .sozo-name { font-size: 13px !important; }
+    .sozo-services-wrapper .sozo-price-value { font-size: 12px; }
+    .sozo-services-wrapper .sozo-btn-primary, 
+    .sozo-services-wrapper .sozo-btn-outline { font-size: 10px !important; height: 32px; }
+    .sozo-services-wrapper .sozo-actions-box { min-height: 70px; }
+    .sozo-services-wrapper .sozo-btn-placeholder { height: 32px; }
+  }</style><script>let sozoCurrentCategory='all';let sozoCurrentPage=1;let sozoResizeTimer;let sozoWindowWidth=window.innerWidth;function sozoRenderCards(){const isMobile=window.innerWidth<=768;const itemsPerPage=isMobile?4:8;const allCards=Array.from(document.querySelectorAll('.sozo-card'));const filteredCards=sozoCurrentCategory==='all'?allCards:allCards.filter(card=>{const catList=card.getAttribute('data-category').split(' ');return catList.includes(sozoCurrentCategory)});const totalPages=Math.ceil(filteredCards.length/itemsPerPage);if(sozoCurrentPage>totalPages)sozoCurrentPage=totalPages||1;const startIndex=(sozoCurrentPage-1)*itemsPerPage;const endIndex=startIndex+itemsPerPage;allCards.forEach(card=>{card.style.display='none';card.style.opacity='0'});filteredCards.slice(startIndex,endIndex).forEach(card=>{card.style.display='flex';setTimeout(()=>{card.style.transition='opacity 0.4s ease';card.style.opacity='1'},50)});sozoRenderPagination(totalPages)}
+function sozoRenderPagination(totalPages){const container=document.getElementById('sozoPaginationControls');if(!container)return;container.innerHTML='';if(totalPages<=1)return;for(let i=1;i<=totalPages;i++){const btn=document.createElement('button');btn.className=`page-btn ${i === sozoCurrentPage ? 'active' : ''}`;btn.innerText=i;btn.onclick=()=>{sozoCurrentPage=i;sozoRenderCards();document.getElementById('sozoServicesGrid').scrollIntoView({behavior:'smooth',block:'start'})};container.appendChild(btn)}}
+function sozoFilterServices(category){sozoCurrentCategory=category;sozoCurrentPage=1;const buttons=document.querySelectorAll('.sozo-filter-btn');buttons.forEach(btn=>btn.classList.remove('active'));const targetBtn=document.querySelector(`.sozo-filter-btn[data-filter="${category}"]`);if(targetBtn)targetBtn.classList.add('active');sozoRenderCards()}
+window.addEventListener('resize',()=>{if(window.innerWidth!==sozoWindowWidth){sozoWindowWidth=window.innerWidth;clearTimeout(sozoResizeTimer);sozoResizeTimer=setTimeout(sozoRenderCards,250)}});setTimeout(sozoRenderCards,150)</script>
+
+<style>.sz-doctor-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 72px 24px;
+  font-family: 'Manrope', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #0f172a;
+  box-sizing: border-box;
+}
+
+.sz-doctor-section *,
+.sz-doctor-section *::before,
+.sz-doctor-section *::after {
+  box-sizing: inherit;
+}
+
+/* ── Header (title left, button right) ──────────────── */
+.sz-doctor-section .sz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.sz-doctor-section .sz-title {
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #1A2080;
+  margin: 0;
+}
+
+/* ── Grid: 3 / 2 / 1 cols responsive ────────────────── */
+.sz-doctor-section .sz-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+@media (max-width: 900px) {
+  .sz-doctor-section .sz-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .sz-doctor-section .sz-grid {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+}
+
+/* ── Card (max-width constrained, square feel) ──────── */
+.sz-doctor-section .sz-doctor-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  text-align: center;
+  max-width: 280px;
+  margin: 0 auto;
+  transition: opacity 0.2s ease;
+}
+
+.sz-doctor-section .sz-doctor-card:hover {
+  opacity: 0.65;
+}
+
+.sz-doctor-section .sz-doctor-card:focus-visible {
+  outline: 2px solid #1A2080;
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+/* ── Photo (1:1 square) ─────────────────────────────── */
+.sz-doctor-section .sz-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  /* Default: 22% dari atas (untuk foto portrait normal) */
+  object-position: center 22%;
+  border-radius: 12px;
+  background: #f8fafc;
+  display: block;
+  margin: 0 0 14px;
+}
+
+/* Override: foto dengan kepala lebih tinggi di frame */
+.sz-doctor-section .sz-photo--head-up {
+  object-position: center 8%;
+}
+
+/* ── Text (biru sesuai brand) ───────────────────────── */
+.sz-doctor-section .sz-name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1A2080;
+  margin: 0 0 4px;
+}
+
+.sz-doctor-section .sz-role {
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(26, 32, 128, 0.7);
+  margin: 0;
+}
+
+/* ── Button (di header, kanan) ──────────────────────── */
+.sz-doctor-section .sz-button {
+  display: inline-block;
+  background: #1A2080;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding: 14px 32px;
+  /* Transparent border default biar gak ada layout shift pas hover */
+  border: 2px solid transparent;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.sz-doctor-section .sz-button:hover {
+  background: #ffffff;
+  color: #1A2080;
+  border-color: #1A2080;
+  transform: translateY(-1px);
+}
+
+.sz-doctor-section .sz-button:focus-visible {
+  outline: 2px solid #1A2080;
+  outline-offset: 4px;
+}
+
+/* ── Mobile (stack title + button vertikal) ─────────── */
+@media (max-width: 600px) {
+  .sz-doctor-section {
+    padding: 56px 20px;
+  }
+
+  /* Header: title left, button right (sejajar horizontal) */
+  .sz-doctor-section .sz-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  /* Title: lebih kecil di mobile biar muat satu baris sama button */
+  .sz-doctor-section .sz-title {
+    font-size: 20px;
+    line-height: 1.25;
+  }
+
+  /* Button: compact version */
+  .sz-doctor-section .sz-button {
+    font-size: 13px;
+    padding: 10px 18px;
+    flex-shrink: 0;
+  }
+
+  /* Cards: jadi horizontal slider */
+  .sz-doctor-section .sz-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 20px;
+    gap: 16px;
+    grid-template-columns: none;
+    margin: 0 -20px;
+    padding: 4px 20px 16px;
+    max-width: none;
+    scrollbar-width: none;       /* Hide scrollbar (Firefox) */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Hide scrollbar (WebKit) */
+  .sz-doctor-section .sz-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Card: lebar fixed dengan peek next card, snap ke start */
+  .sz-doctor-section .sz-doctor-card {
+    flex: 0 0 calc(100vw - 72px);
+    max-width: 320px;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+}
+
+/* ── Reduced motion ─────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .sz-doctor-section .sz-doctor-card,
+  .sz-doctor-section .sz-button {
+    transition: none;
+  }
+  .sz-doctor-section .sz-button:hover {
+    transform: none;
+  }
+}</style><section class="sz-doctor-section" aria-labelledby="sz-doctor-section-title"><div class="sz-header"><h2 id="sz-doctor-section-title" class="sz-title">Tim Dokter Spesialis Sozo</h2>
+<a href="/tim-dokter-sozo-skin/" class="sz-button">Lihat Selengkapnya</a></div><div class="sz-grid">
+<a href="/tim-dokter-sozo-skin/elisabeth-ryan/" class="sz-doctor-card">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/07/dr-eli.webp" loading="lazy"
+        class="sz-photo sz-photo--head-up"
+        alt="dr. Elisabeth Ryan, Sp.D.V.E, Dokter Spesialis Dermatologi Sozo Skin Clinic"
+        loading="lazy"
+        decoding="async"
+        width="400"
+        height="400"
+      /><h3 class="sz-name">dr. Elisabeth Ryan, Sp.D.V.E</h3><p class="sz-role">Dermatologi, Venereologi, &amp; Estetika</p>
+</a><a href="/tim-dokter-sozo-skin/gesha-kautzar-putri/" class="sz-doctor-card">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/07/dr.-Gesha-Kautzar-Putri-M.Biomed-AAM.webp" loading="lazy"
+        class="sz-photo"
+        alt="dr. Gesha Kautzar Putri, M.Biomed (AAM), Dokter Spesialis Anti-Aging Sozo Skin Clinic"
+        loading="lazy"
+        decoding="async"
+        width="400"
+        height="400"
+      /><h3 class="sz-name">dr. Gesha Kautzar Putri, M.Biomed (AAM)</h3><p class="sz-role">Anti-Aging &amp; Estetika</p>
+</a><a href="/tim-dokter-sozo-skin/audi-sugiharto/" class="sz-doctor-card">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/07/dr.-Audi-Sugiharto-Sp.D.V.E.webp" loading="lazy"
+        class="sz-photo"
+        alt="dr. Audi Sugiharto, Sp.D.V.E, Dokter Spesialis Dermatologi Sozo Skin Clinic"
+        loading="lazy"
+        decoding="async"
+        width="400"
+        height="400"
+      /><h3 class="sz-name">dr. Audi Sugiharto, Sp.D.V.E</h3><p class="sz-role">Dermatologi, Venereologi, &amp; Estetika</p>
+</a></div>
+
+<style>@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+  .sozo-ba-slider {
+    --navy: #1A2080;
+    --navy-deep: #10154f;
+    --navy-tint: #EAEDFA;
+    --bg: #FBFBFE;
+    position: relative !important;
+    width: 100% !important;
+    background: var(--bg) !important;
+    padding: 72px 5% 64px !important;
+    -webkit-font-smoothing: antialiased !important;
+  }
+  .sozo-ba-slider, .sozo-ba-slider * { box-sizing: border-box !important; }
+  .sozo-ba-slider h2, .sozo-ba-slider p { margin: 0 !important; }
+
+  .sozo-ba-slider__inner {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    opacity: 0 !important;
+    transform: translateY(24px) !important;
+    transition: opacity .7s ease, transform .7s ease !important;
+  }
+  .sozo-ba-slider__inner.is-visible { opacity: 1 !important; transform: translateY(0) !important; }
+
+  .sozo-ba-slider__head { text-align: center !important; margin-bottom: 48px !important; }
+  .sozo-ba-slider__eyebrow {
+    display: inline-block !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 600 !important;
+    font-size: 12.5px !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    color: var(--navy) !important;
+    margin-bottom: 10px !important;
+  }
+  .sozo-ba-slider__title {
+    font-family: 'Poppins', sans-serif !important;
+    color: var(--navy) !important;
+    font-weight: 700 !important;
+    font-size: clamp(24px, 3.2vw, 36px) !important;
+    line-height: 1.25 !important;
+  }
+
+  .sozo-ba-slider__viewport {
+    position: relative !important;
+    width: 100% !important;
+  }
+  .sozo-ba-slider__track {
+    display: flex !important;
+    gap: 24px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    scroll-behavior: smooth !important;
+    padding-bottom: 8px !important;
+  }
+  .sozo-ba-slider__track::-webkit-scrollbar { display: none !important; }
+
+  .sozo-ba-slider__slide {
+    position: relative !important;
+    flex: 0 0 calc((100% - 48px) / 3) !important;
+    scroll-snap-align: start !important;
+    aspect-ratio: 16 / 10 !important;
+    border-radius: 22px !important;
+    overflow: hidden !important;
+    background: var(--navy-tint) !important;
+    box-shadow: 0 10px 30px -10px rgba(26,32,128,.15) !important;
+  }
+  .sozo-ba-slider__slide img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+
+  /* Nav Arrows - FIX: posisi inside viewport biar tidak ke-clip Elementor */
+  .sozo-ba-slider__nav {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    border: none !important;
+    background: #fff !important;
+    box-shadow: 0 4px 16px rgba(26,32,128,.15) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    z-index: 2 !important;
+    color: var(--navy) !important;
+    padding: 0 !important;
+    line-height: 0 !important;
+    transition: background .2s ease, transform .2s ease !important;
+  }
+  .sozo-ba-slider__nav:hover { background: var(--navy) !important; color: #fff !important; }
+  .sozo-ba-slider__nav--prev { left: 12px !important; }
+  .sozo-ba-slider__nav--next { right: 12px !important; }
+  .sozo-ba-slider__nav svg {
+    width: 20px !important;
+    height: 20px !important;
+    display: block !important;
+    flex-shrink: 0 !important;
+    stroke: currentColor !important;
+    fill: none !important;
+  }
+  .sozo-ba-slider__nav svg path { stroke: currentColor !important; }
+
+  .sozo-ba-slider__dots {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    margin-top: 28px !important;
+  }
+  .sozo-ba-slider__dot {
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 50% !important;
+    border: none !important;
+    background: var(--navy-tint) !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    transition: background .2s ease, width .2s ease, border-radius .2s ease !important;
+  }
+  .sozo-ba-slider__dot.is-active {
+    background: var(--navy) !important;
+    width: 22px !important;
+    border-radius: 5px !important;
+  }
+
+  @media (max-width: 991px) {
+    .sozo-ba-slider { padding: 52px 6% 48px !important; }
+    .sozo-ba-slider__head { margin-bottom: 32px !important; }
+    .sozo-ba-slider__slide {
+      flex: 0 0 100% !important;
+      border-radius: 16px !important;
+    }
+    .sozo-ba-slider__nav { width: 38px !important; height: 38px !important; }
+    .sozo-ba-slider__nav--prev { left: 8px !important; }
+    .sozo-ba-slider__nav--next { right: 8px !important; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sozo-ba-slider__inner { transition: none !important; opacity: 1 !important; transform: none !important; }
+    .sozo-ba-slider__track { scroll-behavior: auto !important; }
+  }</style><section class="sozo-ba-slider"><div class="sozo-ba-slider__inner" id="sozoBaInner"><div class="sozo-ba-slider__head">
+<span class="sozo-ba-slider__eyebrow">Hasil Pasien</span><h2 class="sozo-ba-slider__title">HASIL NYATA HAIR TREATMENT DI HAIR CLINIC SOZO</h2></div><div class="sozo-ba-slider__viewport">
+<button class="sozo-ba-slider__nav sozo-ba-slider__nav--prev" id="sozoBaPrev" aria-label="Sebelumnya">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+</button><div class="sozo-ba-slider__track" id="sozoBaTrack"><div class="sozo-ba-slider__slide">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Hair_Before-After-1-1.webp" decoding="async" alt="Hasil sebelum dan sesudah Hair Treatment 1" loading="lazy"></div><div class="sozo-ba-slider__slide">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Hair_Before-After-2-2.webp" decoding="async" alt="Hasil sebelum dan sesudah Hair Treatment 2" loading="lazy"></div><div class="sozo-ba-slider__slide">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Hair_Before-After-3-1.webp" decoding="async" alt="Hasil sebelum dan sesudah Hair Treatment 3" loading="lazy"></div><div class="sozo-ba-slider__slide">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Hair_Before-After-5-1.webp" decoding="async" alt="Hasil sebelum dan sesudah Hair Treatment 4" loading="lazy"></div><div class="sozo-ba-slider__slide">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Hair_Before-After-4-1.webp" decoding="async" alt="Hasil sebelum dan sesudah Hair Treatment 5" loading="lazy"></div><div class="sozo-ba-slider__slide">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/05/LP-Mockup-KV-Hair-Before-After-3.webp" decoding="async" alt="Hasil sebelum dan sesudah Hair Treatment 6" loading="lazy"></div><div class="sozo-ba-slider__slide">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/05/LP-Mockup-KV-Hair-Before-After-2.webp" decoding="async" alt="Hasil sebelum dan sesudah Hair Treatment 7" loading="lazy"></div></div><button class="sozo-ba-slider__nav sozo-ba-slider__nav--next" id="sozoBaNext" aria-label="Selanjutnya">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</button></div><div class="sozo-ba-slider__dots" id="sozoBaDots"></div></div></section><script>(function(){var wrap=document.getElementById('sozoBaInner');var track=document.getElementById('sozoBaTrack');var dotsWrap=document.getElementById('sozoBaDots');var prevBtn=document.getElementById('sozoBaPrev');var nextBtn=document.getElementById('sozoBaNext');var slides=track.querySelectorAll('.sozo-ba-slider__slide');slides.forEach(function(_,i){var dot=document.createElement('button');dot.type='button';dot.className='sozo-ba-slider__dot';dot.setAttribute('aria-label','Ke slide '+(i+1));dot.addEventListener('click',function(){slides[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})});dotsWrap.appendChild(dot)});var dots=dotsWrap.querySelectorAll('.sozo-ba-slider__dot');function getActiveIndex(){var slideWidth=slides[0].offsetWidth+24;return Math.round(track.scrollLeft/slideWidth)}
+function setActive(i){var idx=Math.max(0,Math.min(i,slides.length-1));dots.forEach(function(d,j){d.classList.toggle('is-active',j===idx)})}
+function scrollToIndex(i){var idx=Math.max(0,Math.min(i,slides.length-1));slides[idx].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})}
+prevBtn.addEventListener('click',function(){scrollToIndex(getActiveIndex()-1)});nextBtn.addEventListener('click',function(){scrollToIndex(getActiveIndex()+1)});var ticking=!1;track.addEventListener('scroll',function(){if(ticking)return;ticking=!0;requestAnimationFrame(function(){setActive(getActiveIndex());ticking=!1})});setActive(0);if('IntersectionObserver' in window){var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){wrap.classList.add('is-visible');observer.disconnect()}})},{threshold:0.1});observer.observe(wrap)}else{wrap.classList.add('is-visible')}})()</script>
+
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript><style>/* ==========================================================
+     CSS OPTIMIZED WHY CHOOSE US (Content-Visibility & Performance)
+     ========================================================== */
+  .sozo-why-section {
+    font-family: 'Poppins', sans-serif;
+    background-color: #1A2080;
+    color: #ffffff;
+    padding: 80px 20px;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    /* PAGE SPEED: Browser menunda render jika elemen belum masuk area viewport scroll */
+    content-visibility: auto;
+    contain-intrinsic-size: 0 500px;
+  }
+
+  .sozo-why-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -10%;
+    width: 50%;
+    height: 150%;
+    background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .sozo-why-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .sozo-why-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px auto;
+  }
+
+  .sozo-why-header h2 {
+    font-size: clamp(28px, 4vw, 36px);
+    color: #ffffff;
+    margin: 0 0 16px 0;
+    font-weight: 700;
+  }
+
+  .sozo-why-header p {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9); /* Dioptimasi untuk kontras teks */
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .sozo-why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+
+  .sozo-why-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px 30px;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    will-change: transform; /* Optimalisasi animasi via GPU */
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+    backdrop-filter: blur(10px);
+  }
+
+  .sozo-why-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .sozo-why-icon {
+    width: 65px;
+    height: 65px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #ffffff;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+  }
+
+  .sozo-why-card:hover .sozo-why-icon {
+    background: #ffffff;
+    color: #1A2080;
+    transform: scale(1.1);
+  }
+
+  /* SEO & SEMANTIK: Mengganti H3 menjadi class text utility */
+  .sozo-why-card-title {
+    font-size: 20px;
+    color: #ffffff;
+    margin: 0 0 12px 0;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .sozo-why-card-text {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.88); /* Kontras warna dinaikkan agar lolos audit Lighthouse */
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 991px) {
+    .sozo-why-card {
+      flex-direction: column;
+      text-align: center;
+      align-items: center;
+      padding: 30px 20px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .sozo-why-section {
+      padding: 60px 15px;
+    }
+    .sozo-why-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .sozo-why-card {
+      flex-direction: row;
+      text-align: left;
+      align-items: flex-start;
+      padding: 25px 20px;
+      gap: 15px;
+    }
+    .sozo-why-icon {
+      width: 50px;
+      height: 50px;
+      font-size: 22px;
+      border-radius: 12px;
+    }
+    .sozo-why-card-title {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .sozo-why-card-text {
+      font-size: 13px;
+    }
+  }</style><section class="sozo-why-section"><div class="sozo-why-container"><div class="sozo-why-header"><h2>Mengapa Memilih SOZO untuk Hair Treatment?</h2><p>Komitmen kami adalah menjadi hair clinic treatment terbaik dan memberikan hasil yang terbukti secara klinis dan aman untuk mengembalikan kepercayaan diri Anda.</p></div><div class="sozo-why-grid"><article class="sozo-why-card"><div class="sozo-why-icon" aria-hidden="true">
+<i class="fa-solid fa-microscope"></i></div><div class="sozo-why-content">
+<strong class="sozo-why-card-title" style="display:block;">Diagnosis Berbasis Trichoscopy</strong><p class="sozo-why-card-text">Kami tidak sekadar menebak. Setiap pasien akan menjalani analisa kulit kepala menggunakan alat pembesar medis (trichoscopy) untuk melihat langsung kondisi pori-pori dan folikel rambut.</p></div></article><article class="sozo-why-card"><div class="sozo-why-icon" aria-hidden="true">
+<i class="fa-solid fa-clipboard-user"></i></div><div class="sozo-why-content">
+<strong class="sozo-why-card-title" style="display:block;">Protokol Medis yang Terkustomisasi</strong><p class="sozo-why-card-text">Perawatan Anda disesuaikan dengan derajat keparahan alopecia dan profil klinis Anda, bukan sekadar one-size-fits-all.</p></div></article><article class="sozo-why-card"><div class="sozo-why-icon" aria-hidden="true">
+<i class="fa-solid fa-user-doctor"></i></div><div class="sozo-why-content">
+<strong class="sozo-why-card-title" style="display:block;">Ditangani Dokter Ahli Tersertifikasi</strong><p class="sozo-why-card-text">Seluruh tindakan injeksi (Booster, PRP, Exosome) dilakukan secara eksklusif oleh tim dokter estetik yang berpengalaman, steril, dan aman.</p></div></article><article class="sozo-why-card"><div class="sozo-why-icon" aria-hidden="true">
+<i class="fa-solid fa-award"></i></div><div class="sozo-why-content">
+<strong class="sozo-why-card-title" style="display:block;">Pelayanan & Hasil Medis Terbaik</strong><p class="sozo-why-card-text">Kami berorientasi pada kepuasan pasien dengan komitmen memberikan hasil perawatan rambut yang terbukti secara klinis dan memuaskan.</p></div></article></div></div>
+
+<style>/* ==========================================================
+     CSS OPTIMIZED PROCEDURE SECTION (Content-Visibility & CLS Fix)
+     ========================================================== */
+  .sozo-proc-section {
+    font-family: 'Poppins', sans-serif;
+    background: transparent;
+    padding: 80px 20px;
+    width: 100%;
+    box-sizing: border-box;
+    /* PERFORMANCE: Menahan beban render sebelum elemen masuk ke area layar scroll */
+    content-visibility: auto;
+    contain-intrinsic-size: 0 600px;
+  }
+
+  .sozo-proc-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .sozo-proc-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px auto;
+  }
+
+  .sozo-proc-header h2 {
+    font-size: clamp(28px, 4vw, 36px);
+    color: #1A2080;
+    margin: 0 0 16px 0;
+    font-weight: 700;
+  }
+
+  .sozo-proc-header p {
+    font-size: 16px;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Grid Styling - Diubah menjadi 4 kolom untuk desktop */
+  .sozo-proc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+  }
+
+  /* Card Styling */
+  .sozo-proc-card {
+    background: #ffffff;
+    border-radius: 32px;
+    padding: 30px 20px; /* Padding sedikit dikurangi agar pas untuk 4 kolom */
+    border: 1px solid #E2E8F0;
+    /* PERFORMANCE: Menggunakan transform teroptimasi GPU */
+    will-change: transform;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    position: relative;
+  }
+
+  .sozo-proc-card:hover {
+    transform: translateY(-8px);
+    border-color: #1A2080;
+    box-shadow: 0 20px 40px rgba(26, 32, 128, 0.12);
+  }
+
+  /* Image Wrapper */
+  .sozo-proc-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    background: #F0F4F8;
+  }
+
+  .sozo-proc-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .sozo-proc-card:hover .sozo-proc-img img {
+    transform: scale(1.04);
+  }
+
+  /* Number Badge */
+  .sozo-proc-badge {
+    background: #1A2080;
+    color: #ffffff;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+    box-shadow: 0 4px 10px rgba(26, 32, 128, 0.3);
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 2;
+  }
+
+  /* SEO SEMANTIK: Mengganti H3 menjadi class text utility */
+  .sozo-proc-card-title {
+    color: #1A2080;
+    font-size: 18px; /* Ukuran font disesuaikan sedikit untuk 4 kolom */
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    line-height: 1.3;
+  }
+
+  .sozo-proc-content p {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 1024px) {
+    .sozo-proc-grid { 
+      grid-template-columns: repeat(2, 1fr); 
+    }
+  }
+
+  @media (max-width: 767px) {
+    .sozo-proc-section { 
+      padding: 60px 15px; 
+    }
+    .sozo-proc-grid { 
+      grid-template-columns: 1fr; 
+      gap: 30px; 
+    }
+    .sozo-proc-card { 
+      padding: 30px 20px; 
+      border-radius: 24px;
+    }
+    .sozo-proc-badge {
+      width: 38px;
+      height: 38px;
+      font-size: 16px;
+      top: 15px;
+      right: 15px;
+    }
+  }</style><section class="sozo-proc-section"><div class="sozo-proc-container"><div class="sozo-proc-header"><h2>Bagaimana Hair Treatment Clinic Sozo Membantu Anda?</h2><p>Langkah demi langkah penanganan medis profesional di Sozo Skin Clinic untuk memastikan Anda mendapatkan hasil terbaik.</p></div><div class="sozo-proc-grid"><article class="sozo-proc-card"><div class="sozo-proc-badge">1</div><div class="sozo-proc-img">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/01/21881.webp" loading="lazy" decoding="async" 
+               alt="Konsultasi Dokter Kulit Kepala" 
+               width="338" 
+               height="254" 
+               loading="lazy"></div><div class="sozo-proc-content">
+<strong class="sozo-proc-card-title" style="display:block;">Konsultasi Dokter</strong><p>Penilaian klinis mendalam terkait riwayat kerontokan dan gaya hidup Anda.</p></div></article><article class="sozo-proc-card"><div class="sozo-proc-badge">2</div><div class="sozo-proc-img">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/01/2149404688.webp" loading="lazy" decoding="async" 
+               alt="Pemilihan Terapi Hair Treatment" 
+               width="338" 
+               height="254" 
+               loading="lazy"></div><div class="sozo-proc-content">
+<strong class="sozo-proc-card-title" style="display:block;">Pemilihan Terapi yang Tepat</strong><p>Dokter akan menentukan apakah Anda membutuhkan PRP, Exosome, atau terapi kombinasi.</p></div></article><article class="sozo-proc-card"><div class="sozo-proc-badge">3</div><div class="sozo-proc-img">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/01/2149404688.webp" loading="lazy" decoding="async" 
+               alt="Tindakan Medis Steril" 
+               width="338" 
+               height="254" 
+               loading="lazy"></div><div class="sozo-proc-content">
+<strong class="sozo-proc-card-title" style="display:block;">Tindakan Medis Steril</strong><p>Proses microneedling atau injeksi mikro yang dilakukan dengan krim anestesi agar Anda merasa sangat nyaman.</p></div></article><article class="sozo-proc-card"><div class="sozo-proc-badge">4</div><div class="sozo-proc-img">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/01/Gemini_Generated_Image_wtyfcqwtyfcqwtyf.webp" loading="lazy" decoding="async" 
+               alt="Evaluasi & Pemeliharaan Rambut" 
+               width="338" 
+               height="254" 
+               loading="lazy"></div><div class="sozo-proc-content">
+<strong class="sozo-proc-card-title" style="display:block;">Evaluasi & Pemeliharaan</strong><p>Sesi evaluasi berkala untuk memantau progres pertumbuhan baby hair dan penebalan helai rambut Anda.</p></div></article></div></div>
+
+<style>/* ==========================================================
+     CSS OPTIMIZED PRODUCTS SECTION (Content-Visibility & CLS Fix)
+     ========================================================== */
+  .sozo-prod-section {
+    font-family: 'Poppins', sans-serif;
+    background: transparent;
+    padding: 80px 20px;
+    width: 100%;
+    box-sizing: border-box;
+    /* PERFORMANCE: Menunda proses render elemen sebelum user melakukan scroll ke area ini */
+    content-visibility: auto;
+    contain-intrinsic-size: 0 600px;
+  }
+
+  .sozo-prod-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .sozo-prod-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px auto;
+  }
+
+  .sozo-prod-header h2 {
+    font-size: clamp(28px, 4vw, 36px);
+    color: #1A2080;
+    margin: 0 0 16px 0;
+    font-weight: 700;
+  }
+
+  .sozo-prod-header p {
+    font-size: 16px;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Grid Styling */
+  .sozo-prod-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  /* Card Styling */
+  .sozo-prod-card {
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    /* PERFORMANCE: Mengalihkan beban transisi translasi ke GPU */
+    will-change: transform;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s, box-shadow 0.3s;
+    border: 1px solid #E2E8F0;
+  }
+
+  .sozo-prod-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(26, 32, 128, 0.1);
+    border-color: #1A2080;
+  }
+
+  /* Image Area */
+  .sozo-prod-img-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #F8FAFC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  /* Badge Medis */
+  .sozo-prod-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #1A2080;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    z-index: 2;
+  }
+
+  .sozo-prod-img-wrapper img {
+    max-width: 85%;
+    max-height: 85%;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .sozo-prod-card:hover .sozo-prod-img-wrapper img {
+    transform: scale(1.06);
+  }
+
+  /* Card Content */
+  .sozo-prod-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    text-align: center;
+  }
+
+  .sozo-prod-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  /* SEO SEMANTIK: Mengganti tag h3 menjadi class text-utility */
+  .sozo-prod-card-title {
+    display: block;
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.3;
+  }
+
+  .sozo-prod-body p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #475569;
+    margin: 0 0 20px 0;
+  }
+
+  /* Footer & Button */
+  .sozo-prod-footer {
+    margin-top: auto;
+    width: 100%;
+  }
+
+  .sozo-prod-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background-color: #ffffff;
+    color: #1A2080;
+    padding: 12px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    border: 2px solid #1A2080;
+    gap: 8px;
+    box-sizing: border-box;
+  }
+
+  .sozo-prod-btn:hover {
+    background-color: #1A2080;
+    color: #ffffff;
+  }
+  
+  .sozo-waba-icon {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 991px) {
+    .sozo-prod-grid { 
+      grid-template-columns: repeat(2, 1fr); 
+    }
+  }
+
+  @media (max-width: 767px) {
+    .sozo-prod-section { 
+      padding: 60px 15px; 
+    }
+    .sozo-prod-grid { 
+      grid-template-columns: 1fr; 
+      gap: 25px; 
+    }
+    .sozo-prod-card {
+      border-radius: 16px;
+    }
+    .sozo-prod-content {
+      padding: 20px;
+    }
+    .sozo-prod-card-title {
+      font-size: 18px;
+    }
+  }</style><section class="sozo-prod-section"><div class="sozo-prod-container"><div class="sozo-prod-header"><h2>Rangkaian Produk Hair Treatment di Rumah</h2><p>Gunakan produk formulasi medis khusus untuk memaksimalkan hasil dari hair treatment pasca tindakan di klinik (Homecare).</p></div><div class="sozo-prod-grid"><article class="sozo-prod-card"><div class="sozo-prod-img-wrapper"><div class="sozo-prod-badge">Doctor Formulated</div>
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/01/Sec2-Custom-Hair-Serum.webp" loading="lazy" decoding="async" 
+               alt="Custom Hair Serum untuk melengkapi Hair Treatment Sozo" 
+               width="300" 
+               height="300" 
+               loading="lazy"></div><div class="sozo-prod-content"><div class="sozo-prod-body">
+<strong class="sozo-prod-card-title">Custom Hair Serum</strong><p>Serum rambut khusus pendukung program <strong>hair treatment</strong> Anda, diformulasikan spesifik sesuai kondisi klinis kulit kepala.</p></div><div class="sozo-prod-footer">
+<a href="https://api.whatsapp.com/send?phone=6285183174835&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Hair%20Treatment%20di%20Sozo%20%5Bsrc%3AORG-HT%5D" target="_blank" rel="noopener" class="sozo-prod-btn">
+<svg class="sozo-waba-icon" viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+Tanya Produk Ini
+</a></div></div></article><article class="sozo-prod-card"><div class="sozo-prod-img-wrapper"><div class="sozo-prod-badge">Dermatologist Tested</div>
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/01/Sec2-Shampoo-Anti-Dandruff.webp" loading="lazy" decoding="async" 
+               alt="Shampoo Anti Ketombe untuk pendukung program hair care" 
+               width="300" 
+               height="300" 
+               loading="lazy"></div><div class="sozo-prod-content"><div class="sozo-prod-body">
+<strong class="sozo-prod-card-title">Shampoo Anti Ketombe</strong><p>Formulasi ketoconazole esensial untuk melengkapi aktivitas <strong>hair care</strong> harian, efektif basmi akar ketombe jamur dan minyak.</p></div><div class="sozo-prod-footer">
+<a href="https://api.whatsapp.com/send?phone=6285183174835&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Hair%20Treatment%20di%20Sozo%20%5Bsrc%3AORG-HT%5D" target="_blank" rel="noopener" class="sozo-prod-btn">
+<svg class="sozo-waba-icon" viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+Tanya Produk Ini
+</a></div></div></article><article class="sozo-prod-card"><div class="sozo-prod-img-wrapper"><div class="sozo-prod-badge">Klinik Rekomendasi</div>
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/01/Sec2-Hair-Vitamin.webp" loading="lazy" decoding="async" 
+               alt="Vitamin Nutrisi Esensial Rambut" 
+               width="300" 
+               height="300" 
+               loading="lazy"></div><div class="sozo-prod-content"><div class="sozo-prod-body">
+<strong class="sozo-prod-card-title">Vitamin Rambut</strong><p>Suplemen nutrisi internal esensial guna memperkuat jangkar folikel dan mendukung laju pertumbuhan akar rambut.</p></div><div class="sozo-prod-footer">
+<a href="https://api.whatsapp.com/send?phone=6285183174835&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Hair%20Treatment%20di%20Sozo%20%5Bsrc%3AORG-HT%5D" target="_blank" rel="noopener" class="sozo-prod-btn">
+<svg class="sozo-waba-icon" viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+Tanya Produk Ini
+</a></div></div></article></div></div>
+
+<style>/* ==========================================================
+     CSS OPTIMIZED TESTIMONIAL (Content-Visibility & CLS Fix)
+     ========================================================== */
+  .sozo-testi-section {
+    font-family: 'Poppins', sans-serif;
+    background: #F8FAFC;
+    padding: 80px 20px;
+    width: 100%;
+    box-sizing: border-box;
+    /* PERFORMANCE: Browser melewatkan beban render kartu sebelum area ter-scroll */
+    content-visibility: auto;
+    contain-intrinsic-size: 0 600px;
+  }
+
+  .sozo-testi-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .sozo-testi-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px auto;
+  }
+
+  .sozo-testi-header h2 {
+    font-size: clamp(28px, 4vw, 36px);
+    color: #1A2080;
+    margin: 0 0 16px 0;
+    font-weight: 700;
+  }
+
+  .sozo-testi-header p {
+    font-size: 16px;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Grid Styling */
+  .sozo-testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  /* Card Styling */
+  .sozo-testi-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 35px 30px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    will-change: transform;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s, box-shadow 0.3s;
+    border: 1px solid #E2E8F0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sozo-testi-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(26, 32, 128, 0.08);
+    border-color: #1A2080;
+  }
+
+  /* SPEED FIX: Mengganti FontAwesome Pseudo-element dengan hiasan latar belakang SVG inline */
+  .sozo-bg-quote {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    color: rgba(26, 32, 128, 0.04);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Stars Container */
+  .sozo-testi-stars {
+    color: #FFB800;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 4px;
+  }
+  
+  .sozo-star-svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+  }
+
+  /* Text Content */
+  .sozo-testi-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #334155;
+    font-style: italic;
+    margin: 0 0 30px 0;
+    flex-grow: 1;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* User Profile */
+  .sozo-testi-user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid #F1F5F9;
+    padding-top: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .sozo-testi-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #F0F4F8;
+    background: #E2E8F0;
+    flex-shrink: 0;
+  }
+
+  .sozo-testi-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .sozo-testi-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sozo-testi-info-name {
+    display: block;
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1A2080;
+  }
+
+  .sozo-testi-info p {
+    margin: 0;
+    font-size: 13px;
+    color: #64748B;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sozo-check-svg {
+    width: 12px;
+    height: 12px;
+    color: #1A2080;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 991px) {
+    .sozo-testi-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .sozo-testi-section {
+      padding: 60px 15px;
+    }
+    .sozo-testi-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .sozo-testi-card {
+      padding: 25px 20px;
+    }
+    .sozo-bg-quote {
+      width: 45px;
+      height: 45px;
+      top: 15px;
+      right: 15px;
+    }
+  }</style><section class="sozo-testi-section"><div class="sozo-testi-container"><div class="sozo-testi-header"><h2>Testimoni Hair Clinic Treatment Sozo</h2><p>Simak testimoni tulus dari pasien yang telah merasakan perubahan nyata setelah mempercayakan program <strong>hair care</strong> mereka di Sozo Skin Clinic.</p></div><div class="sozo-testi-grid"><article class="sozo-testi-card">
+<svg class="sozo-bg-quote" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.122 14.335C11.122 17.462 8.583 20 5.456 20 2.329 20 0 17.462 0 14.335s2.329-5.674 5.456-5.674c.485 0 .952.062 1.399.176C6.183 6.444 8.167 4 11.002 4c.334 0 .604.27.604.604 0 .248-.152.47-.384.56-1.954.761-3.238 2.502-3.468 4.607.72-.257 1.498-.396 2.311-.396 3.127 0 5.666 2.538 5.666 5.665h-.609zm12.274 0c0 3.127-2.538 5.665-5.665 5.665-3.127 0-5.666-2.538-5.666-5.665s2.329-5.674 5.456-5.674c.485 0 .951.062 1.398.176-.671-2.393 1.313-4.837 4.148-4.837.334 0 .604.27.604.604 0 .248-.152.47-.384.56-1.954.761-3.238 2.502-3.468 4.607.72-.257 1.498-.396 2.311-.396 3.127 0 5.665 2.538 5.665 5.665z"/></svg><div class="sozo-testi-stars" aria-label="Rating 5 Bintang">
+<svg class="sozo-star-svg" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.784 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.133 9.21l8.2-1.192z"/></svg>
+<svg class="sozo-star-svg" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.784 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.133 9.21l8.2-1.192z"/></svg>
+<svg class="sozo-star-svg" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.784 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.133 9.21l8.2-1.192z"/></svg>
+<svg class="sozo-star-svg" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.784 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.133 9.21l8.2-1.192z"/></svg>
+<svg class="sozo-star-svg" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.784 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.133 9.21l8.2-1.192z"/></svg></div><p class="sozo-testi-text">"Rambutku rontok parah dari umur 20-an, cobain banyak cara tapi tidak ada hasil. Akhirnya coba <strong>hair care treatment</strong> di Sozo. Setelah konsultasi intensif dengan dokter, saya diberikan program Express Hair Therapy dan custom serum rutin. Sekarang akar rambut jadi sangat kuat dan bebas rontok!"</p><div class="sozo-testi-user"><div class="sozo-testi-avatar">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Rizka-Purnadi.webp" loading="lazy" decoding="async" alt="Testimoni Express Hair Therapy dari Rizka Purnadi" width="51" height="51" loading="lazy"></div><div class="sozo-testi-info">
+<strong class="sozo-testi-info-name">Rizka Purnadi</strong><p>
+<svg class="sozo-check-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+Express Hair Therapy</p></div></div></article><article class="sozo-testi-card">
+<svg class="sozo-bg-quote" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.122 14.335C11.122 17.462 8.583 20 5.456 20 2.329 20 0 17.462 0 14.335s2.329-5.674 5.456-5.674c.485 0 .952.062 1.399.176C6.183 6.444 8.167 4 11.002 4c.334 0 .604.27.604.604 0 .248-.152.47-.384.56-1.954.761-3.238 2.502-3.468 4.607.72-.257 1.498-.396 2.311-.396 3.127 0 5.666 2.538 5.666 5.665h-.609zm12.274 0c0 3.127-2.538 5.665-5.665 5.665-3.127 0-5.666-2.538-5.666-5.665s2.329-5.674 5.456-5.674c.485 0 .951.062 1.398.176-.671-2.393 1.313-4.837 4.148-4.837.334 0 .604.27.604.604 0 .248-.152.47-.384.56-1.954.761-3.238 2.502-3.468 4.607.72-.257 1.498-.396 2.311-.396 3.127 0 5.665 2.538 5.665 5.665z"/></svg><div class="sozo-testi-stars" aria-label="Rating 5 Bintang">
+<svg class="sozo-star-svg" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.784 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.133 9.21l8.2-1.192z"/></svg>
+<svg class="sozo-star-svg" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.784 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.133 9.21l8.2-1.192z"/></svg>
+<svg class="sozo-star-svg" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.784 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.133 9.21l8.2-1.192z"/></svg>
+<svg class="sozo-star-svg" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.784 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.133 9.21l8.2-1.192z"/></svg>
+<svg class="sozo-star-svg" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.784 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.133 9.21l8.2-1.192z"/></svg></div><p class="sozo-testi-text">"Saya mengalami masalah kebotakan di area belakang kepala yang melebar. Sempat cemas, akhirnya saya coba opsi medis <strong>hair treatment</strong> di Sozo. Setelah rutin menjalani terapi PRP Hair, banyak sekali rambut baru yang tumbuh sehat. Sangat puas dengan hasilnya!"</p><div class="sozo-testi-user"><div class="sozo-testi-avatar">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/JUNE.webp" loading="lazy" decoding="async" alt="Testimoni PRP Hair dari June" width="51" height="51" loading="lazy"></div><div class="sozo-testi-info">
+<strong class="sozo-testi-info-name">June</strong><p>
+<svg class="sozo-check-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+PRP Hair</p></div></div></article><article class="sozo-testi-card">
+<svg class="sozo-bg-quote" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.122 14.335C11.122 17.462 8.583 20 5.456 20 2.329 20 0 17.462 0 14.335s2.329-5.674 5.456-5.674c.485 0 .952.062 1.399.176C6.183 6.444 8.167 4 11.002 4c.334 0 .604.27.604.604 0 .248-.152.47-.384.56-1.954.761-3.238 2.502-3.468 4.607.72-.257 1.498-.396 2.311-.396 3.127 0 5.666 2.538 5.666 5.665h-.609zm12.274 0c0 3.127-2.538 5.665-5.665 5.665-3.127 0-5.666-2.538-5.666-5.665s2.329-5.674 5.456-5.674c.485 0 .951.062 1.398.176-.671-2.393 1.313-4.837 4.148-4.837.334 0 .604.27.604.604 0 .248-.152.47-.384.56-1.954.761-3.238 2.502-3.468 4.607.72-.257 1.498-.396 2.311-.396 3.127 0 5.665 2.538 5.665 5.665z"/></svg><div class="sozo-testi-stars" aria-label="Rating 5 Bintang">
+<svg class="sozo-star-svg" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.784 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.133 9.21l8.2-1.192z"/></svg>
+<svg class="sozo-star-svg" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.784 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.133 9.21l8.2-1.192z"/></svg>
+<svg class="sozo-star-svg" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.784 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.133 9.21l8.2-1.192z"/></svg>
+<svg class="sozo-star-svg" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.784 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.133 9.21l8.2-1.192z"/></svg>
+<svg class="sozo-star-svg" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.784 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.133 9.21l8.2-1.192z"/></svg></div><p class="sozo-testi-text">"Banyak teman merekomendasikan penanganan rambut tipis di Sozo. Akhirnya saya bareng pacar coba ambil paket Hair Grow Combo. Hanya butuh beberapa minggu, rambut baru mulai tumbuh lebat. Rekomendasi klinik kecantikan terbaik!"</p><div class="sozo-testi-user"><div class="sozo-testi-avatar">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Dianca.webp" loading="lazy" decoding="async" alt="Testimoni Hair Grow Combo dari Dianca" width="51" height="51" loading="lazy"></div><div class="sozo-testi-info">
+<strong class="sozo-testi-info-name">Dianca</strong><p>
+<svg class="sozo-check-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+Hair Grow Combo</p></div></div></article></div></div>
+
+<style>.sozo-bottom-content{
+    --sozo-blue:#1A2080;
+    --sozo-blue-hover:#131861;
+    --sozo-cyan:#3AB4F2;
+    --sozo-text:#333333;
+    --sozo-muted:#475569;
+    --sozo-border:#e5e7eb;
+    --sozo-light:#F4F8FA;
+    max-width:1160px !important;
+    margin:48px auto !important;
+    padding:0 20px !important;
+    box-sizing:border-box !important;
+    font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif !important;
+    -webkit-font-smoothing:antialiased !important;
+  }
+  .sozo-bottom-content *{box-sizing:border-box !important;}
+  .sozo-bottom-content__card{
+    background:#fff !important;
+    border:1px solid var(--sozo-border) !important;
+    border-radius:16px !important;
+    padding:32px 28px !important;
+  }
+  /* header label kecil opsional */
+  .sozo-bottom__eyebrow{
+    display:inline-flex !important;
+    align-items:center !important;
+    gap:8px !important;
+    font-size:11px !important;
+    font-weight:700 !important;
+    letter-spacing:.14em !important;
+    text-transform:uppercase !important;
+    color:var(--sozo-blue) !important;
+    margin:0 0 10px 0 !important;
+  }
+  .sozo-bottom__eyebrow::before{
+    content:"" !important;
+    width:18px !important; height:2px !important;
+    background:var(--sozo-cyan) !important;
+    border-radius:2px !important;
+    display:inline-block !important;
+  }
+  /* collapsible */
+  .sozo-bottom__collapsible{
+    position:relative !important;
+    max-height:340px !important;
+    overflow:hidden !important;
+    transition:max-height .45s cubic-bezier(.4,0,.2,1) !important;
+  }
+  .sozo-bottom__collapsible.is-expanded{
+    max-height:4200px !important;
+  }
+  .sozo-bottom__collapsible::after{
+    content:"" !important;
+    position:absolute !important;
+    left:0 !important; right:0 !important; bottom:0 !important;
+    height:140px !important;
+    background:linear-gradient(to bottom, rgba(255,255,255,0) 0%, #fff 85%) !important;
+    pointer-events:none !important;
+    transition:opacity .3s ease !important;
+  }
+  .sozo-bottom__collapsible.is-expanded::after{opacity:0 !important;}
+  /* typography */
+  .sozo-bottom__h2{
+    font-family:'Poppins',system-ui,sans-serif !important;
+    font-size:clamp(20px,2.4vw,26px) !important;
+    font-weight:700 !important;
+    line-height:1.3 !important;
+    color:var(--sozo-blue) !important;
+    margin:0 0 14px 0 !important;
+    letter-spacing:-.01em !important;
+  }
+  .sozo-bottom__p{
+    font-size:15px !important;
+    line-height:1.75 !important;
+    color:var(--sozo-muted) !important;
+    margin:0 0 18px 0 !important;
+  }
+  .sozo-bottom__h3{
+    font-family:'Poppins',system-ui,sans-serif !important;
+    font-size:18px !important;
+    font-weight:700 !important;
+    line-height:1.35 !important;
+    color:var(--sozo-blue) !important;
+    margin:28px 0 12px 0 !important;
+  }
+  .sozo-bottom__h3:first-of-type{margin-top:6px !important;}
+  .sozo-bottom__list{
+    margin:0 0 20px 0 !important;
+    padding:0 !important;
+    list-style:none !important;
+  }
+  .sozo-bottom__list li{
+    position:relative !important;
+    padding-left:22px !important;
+    font-size:14.5px !important;
+    line-height:1.7 !important;
+    color:var(--sozo-muted) !important;
+    margin:0 0 12px 0 !important;
+  }
+  .sozo-bottom__list li::before{
+    content:"" !important;
+    position:absolute !important;
+    left:0 !important; top:9px !important;
+    width:8px !important; height:8px !important;
+    border-radius:50% !important;
+    background:var(--sozo-cyan) !important;
+    opacity:.9 !important;
+  }
+  .sozo-bottom__list li strong{
+    color:var(--sozo-text) !important;
+    font-weight:600 !important;
+  }
+  .sozo-bottom__list--check li::before{
+    width:18px !important; height:18px !important;
+    top:3px !important;
+    background:var(--sozo-light) !important;
+    border:1px solid #dbeafe !important;
+    /* check icon */
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A2080' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 10-10'/%3E%3C/svg%3E") !important;
+    background-repeat:no-repeat !important;
+    background-position:center !important;
+    background-size:12px 12px !important;
+  }
+  .sozo-bottom__list--check li{padding-left:28px !important;}
+  /* toggle */
+  .sozo-bottom__toggle-wrap{
+    display:flex !important;
+    justify-content:center !important;
+    margin-top:18px !important;
+  }
+  .sozo-bottom__toggle{
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:8px !important;
+    background:#fff !important;
+    border:1.5px solid var(--sozo-blue) !important;
+    color:var(--sozo-blue) !important;
+    padding:10px 22px !important;
+    border-radius:999px !important;
+    font-size:14px !important;
+    font-weight:600 !important;
+    font-family:'Inter',system-ui,sans-serif !important;
+    cursor:pointer !important;
+    transition:all .2s ease !important;
+    appearance:none !important;
+    -webkit-appearance:none !important;
+  }
+  .sozo-bottom__toggle:hover{
+    background:var(--sozo-blue) !important;
+    color:#fff !important;
+    transform:translateY(-1px) !important;
+  }
+  .sozo-bottom__toggle svg{
+    width:16px !important; height:16px !important;
+    stroke:currentColor !important; fill:none !important;
+    stroke-width:2.2 !important;
+    transition:transform .3s ease !important;
+    flex-shrink:0 !important;
+  }
+  .sozo-bottom__toggle[aria-expanded="true"] svg{transform:rotate(180deg) !important;}
+  @media(max-width:768px){
+    .sozo-bottom-content{margin:32px auto !important; padding:0 16px !important;}
+    .sozo-bottom-content__card{padding:22px 18px !important; border-radius:14px !important;}
+    .sozo-bottom__h2{font-size:20px !important;}
+    .sozo-bottom__h3{font-size:16.5px !important; margin-top:22px !important;}
+    .sozo-bottom__p{font-size:14px !important;}
+    .sozo-bottom__list li{font-size:14px !important;}
+    .sozo-bottom__collapsible{max-height:380px !important;}
+  }</style><section class="sozo-bottom-content" aria-label="Panduan Hair Treatment Sozo Clinic"><div class="sozo-bottom-content__card"><div class="sozo-bottom__eyebrow">Hair Treatment Guide</div><div class="sozo-bottom__collapsible" id="sozoBottomContent"><h2 class="sozo-bottom__h2">Panduan Lengkap Hair Treatment Medis di Sozo Clinic</h2><p class="sozo-bottom__p">
+Masalah kerontokan dan kulit kepala kronis seringkali tidak bisa diselesaikan hanya dengan produk perawatan rambut biasa atau sekadar menebak-nebak penyebabnya. Di Sozo Clinic, layanan hair treatment dirancang menggunakan pendekatan medis berbasis bukti (<em>evidence-based</em>) untuk mengembalikan kesehatan ekosistem kulit kepala Anda secara menyeluruh.</p><h3 class="sozo-bottom__h3">Apa Itu Hair Treatment?</h3><p class="sozo-bottom__p">
+Hair treatment adalah prosedur perawatan rambut dan kulit kepala yang dilakukan secara klinis untuk mendiagnosa, mengobati, dan memulihkan kondisi folikel rambut yang bermasalah. Berbeda dengan perawatan salon yang bersifat kosmetik, penanganan di klinik medis berfokus pada akar permasalahan di tingkat seluler.</p><p class="sozo-bottom__p">
+Melalui tahap diagnosa <strong>trichoscopy</strong> (analisa pembesaran folikel berteknologi tinggi), dokter ahli akan memetakan secara presisi penyebab kerusakan rambut Anda. Dari hasil pemetaan ini, program perawatan akan dirancang 100% secara personal, mulai dari kontrol sebum (minyak berlebih), pembasmian ketombe membandel, hingga terapi regenerasi seluler untuk menumbuhkan kembali area yang mengalami kebotakan.</p><h3 class="sozo-bottom__h3">4 Pemicu Utama Masalah Rambut &amp; Kebotakan Dini</h3><p class="sozo-bottom__p">
+Kerontokan parah bukanlah sekadar masalah estetika, melainkan indikasi klinis dari kondisi folikel di bawah permukaan kulit kepala. Berikut adalah pemicu utama yang sering ditemukan:</p><ul class="sozo-bottom__list"><li><strong>Faktor Genetik &amp; Hormonal (Androgenetic Alopecia):</strong> Sensitivitas folikel terhadap hormon DHT (Dihydrotestosterone) yang menyebabkan ukuran folikel menyusut secara perlahan (miniaturisasi) hingga rambut berhenti tumbuh sama sekali.</li><li><strong>Stres Fisik &amp; Mental (Telogen Effluvium):</strong> Tekanan stres ekstrem, trauma, atau pasca-penyakit berat yang memaksa akar rambut masuk ke fase istirahat (fase telogen) secara prematur dan rontok secara massal.</li><li><strong>Kekurangan Nutrisi Tingkat Seluler:</strong> Sirkulasi darah yang buruk di area kulit kepala menyebabkan folikel kekurangan suplai oksigen, protein, dan zat besi yang krusial untuk memproduksi helai rambut baru yang kuat.</li><li><strong>Trauma Bahan Kimia:</strong> Kerusakan kutikula dan mikrotrauma pada kulit kepala akibat paparan bahan kimia keras dari proses styling panas, bleaching, atau pewarnaan rambut yang terlalu agresif.</li></ul><h3 class="sozo-bottom__h3">Manfaat Utama Melakukan Hair Treatment di Klinik Medis</h3><p class="sozo-bottom__p">Menjalani perawatan rambut di bawah pengawasan dokter memberikan dampak pemulihan yang terukur. Beberapa manfaat utamanya meliputi:</p><ul class="sozo-bottom__list sozo-bottom__list--check"><li><strong>Meregenerasi Sel Folikel:</strong> Merangsang folikel yang tidur untuk kembali aktif memproduksi helaian rambut baru.</li><li><strong>Memperkuat Akar Rambut:</strong> Memperbaiki sirkulasi darah di kulit kepala agar nutrisi terserap maksimal, membuat rambut tumbuh lebih tebal dan kuat dari akarnya.</li><li><strong>Menyeimbangkan Ekosistem Kulit Kepala:</strong> Membersihkan penumpukan residu di pori-pori, mengontrol produksi minyak berlebih, dan menghilangkan ketombe kronis.</li><li><strong>Mencegah Kebotakan Permanen:</strong> Menghentikan proses penyusutan folikel akibat hormon DHT sebelum kebotakan meluas.</li></ul><h3 class="sozo-bottom__h3">Siapa yang Membutuhkan Perawatan Ini?</h3><p class="sozo-bottom__p">Layanan hair treatment medis sangat direkomendasikan bagi individu yang mengalami kondisi berikut:</p><ul class="sozo-bottom__list"><li>Mengalami kerontokan rambut lebih dari 100 helai per hari secara terus-menerus.</li><li>Mulai melihat tanda-tanda penipisan rambut, garis rambut yang mundur (<em>receding hairline</em>), atau pitak di area puncak kepala.</li><li>Memiliki riwayat kebotakan genetik di dalam keluarga dan ingin melakukan tindakan pencegahan dini.</li><li>Menderita masalah kulit kepala kronis seperti gatal parah, iritasi, kemerahan, atau ketombe bersisik yang tidak kunjung sembuh.</li><li>Mengalami kerusakan rambut parah pasca perawatan kimia di salon.</li></ul></div><div class="sozo-bottom__toggle-wrap">
+<button type="button" class="sozo-bottom__toggle" id="sozoBottomToggle" aria-expanded="false" aria-controls="sozoBottomContent">
+<span>Lihat Selengkapnya</span>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</button></div></div></section><script>(function(){const btn=document.getElementById('sozoBottomToggle');const content=document.getElementById('sozoBottomContent');if(!btn||!content)return;btn.addEventListener('click',function(){const isExpanded=content.classList.toggle('is-expanded');btn.setAttribute('aria-expanded',isExpanded?'true':'false');const label=btn.querySelector('span');if(label)label.textContent=isExpanded?'Tampilkan Lebih Sedikit':'Lihat Selengkapnya'})})()</script>
+
+<style>/* Section FAQ Sozo Hair */
+    .sozo-faq-wrapper {
+        padding: 80px 20px;
+        font-family: 'Poppins', sans-serif;
+        max-width: 900px;
+        margin: 0 auto;
+        background-color: #ffffff;
+    }
+
+    .sozo-faq-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .sozo-faq-header h2 {
+        color: #1A2080;
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .sozo-faq-header p {
+        color: #555e7d;
+        font-size: 16px;
+    }
+
+    /* Accordion Styling */
+    .sozo-faq-item {
+        margin-bottom: 15px;
+        border: 1px solid #f0f0f5;
+        border-radius: 16px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .sozo-faq-question {
+        padding: 20px 25px;
+        background: #ffffff;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background 0.3s ease;
+    }
+
+    .sozo-faq-question h3 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        color: #1A2080;
+        line-height: 1.4;
+        padding-right: 20px;
+    }
+
+    .sozo-faq-icon {
+        width: 20px;
+        height: 20px;
+        position: relative;
+        transition: transform 0.3s ease;
+        flex-shrink: 0;
+    }
+
+    .sozo-faq-icon::before,
+    .sozo-faq-icon::after {
+        content: '';
+        position: absolute;
+        background-color: #1A2080;
+        transition: all 0.3s ease;
+    }
+
+    /* Horizontal line */
+    .sozo-faq-icon::before {
+        width: 100%;
+        height: 2px;
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+    }
+
+    /* Vertical line */
+    .sozo-faq-icon::after {
+        width: 2px;
+        height: 100%;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .sozo-faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+        background: #fcfcff;
+    }
+
+    .sozo-faq-answer-inner {
+        padding: 0 25px 25px 25px;
+        color: #555e7d;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    /* Format teks dalam jawaban */
+    .sozo-faq-answer-inner p {
+        margin-top: 0;
+        margin-bottom: 12px;
+    }
+
+    .sozo-faq-answer-inner p:last-child {
+        margin-bottom: 0;
+    }
+
+    .sozo-faq-answer-inner ul {
+        margin-top: 0;
+        margin-bottom: 15px;
+        padding-left: 20px;
+    }
+
+    .sozo-faq-answer-inner li {
+        margin-bottom: 8px;
+    }
+
+    /* Active State */
+    .sozo-faq-item.active {
+        border-color: #1A2080;
+        box-shadow: 0 10px 25px rgba(26, 32, 128, 0.05);
+    }
+
+    .sozo-faq-item.active .sozo-faq-answer {
+        max-height: 1200px; /* Diperbesar sedikit agar konten list tidak terpotong */
+        transition: max-height 0.4s ease-in-out;
+    }
+
+    .sozo-faq-item.active .sozo-faq-icon {
+        transform: rotate(45deg);
+    }
+
+    .sozo-faq-item.active .sozo-faq-icon::after,
+    .sozo-faq-item.active .sozo-faq-icon::before {
+        background-color: #1A2080;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 767px) {
+        .sozo-faq-header h2 { font-size: 26px; }
+        .sozo-faq-wrapper { padding: 50px 20px; }
+        .sozo-faq-question h3 { font-size: 15px; }
+    }</style><section class="sozo-faq-wrapper"><div class="sozo-faq-header"><h2>Pertanyaan Seputar Hair Treatment</h2><p>Temukan jawaban untuk solusi masalah rambut rontok dan kebotakan Anda.</p></div><div class="sozo-faq-container"><div class="sozo-faq-item"><div class="sozo-faq-question" onclick="toggleFaq(this)"><h3>Apa itu Hair Treatment dan apa Manfaatnya?</h3><div class="sozo-faq-icon"></div></div><div class="sozo-faq-answer"><div class="sozo-faq-answer-inner"><p>Hair treatment adalah prosedur perawatan rambut dan kulit kepala profesional yang berfokus pada penyelesaian masalah langsung dari akarnya. Berbeda dengan perawatan rambut di salon, hair treatment di klinik kecantikan menggunakan pendekatan medis, teknologi terkini (seperti microneedling dan red light therapy), serta serum berstandar tinggi yang diawasi langsung oleh dokter. Tujuannya adalah untuk memperbaiki ekosistem kulit kepala, menutrisi folikel, dan memberikan solusi pasti untuk masalah kerontokan parah, penipisan, hingga kebotakan.</p><p>Apa manfaat utama melakukan Hair Treatment?</p><ul><li><b>Stimulasi Pertumbuhan Rambut:</b> Bahan aktif dan teknologi medis merangsang folikel untuk memproduksi rambut baru yang lebih tebal dan bervolume secara cepat.</li><li><b>Akar dan Helaian Lebih Kuat:</b> Memperbaiki struktur rambut yang rusak dan menutrisinya dari dalam, membuat rambut tidak mudah patah, sehat, dan berkilau alami.</li><li><b>Kulit Kepala Sehat:</b> Mengatasi peradangan atau inflamasi pada kulit kepala yang sering kali menjadi biang kerok kerontokan.</li><li><b>Pengalaman Perawatan yang Aman & Nyaman:</b> Seluruh prosedur dilakukan secara higienis, aman, dan minim rasa sakit oleh tim profesional berpengalaman, sehingga Anda bisa bersantai sambil merawat kesehatan rambut.</li></ul></div></div></div><div class="sozo-faq-item"><div class="sozo-faq-question" onclick="toggleFaq(this)"><h3>Apa saja penyebab utama rambut rontok yang sering terjadi?</h3><div class="sozo-faq-icon"></div></div><div class="sozo-faq-answer"><div class="sozo-faq-answer-inner"><p>Rambut rontok dapat dipicu oleh berbagai faktor, di antaranya tingkat stres yang tinggi, pola hidup dan pola makan yang kurang seimbang, perubahan hormon, hingga faktor genetik. Penggunaan produk perawatan yang tidak tepat juga bisa menjadi pemicu.</p><p>Jika dibiarkan tanpa penanganan medis, kondisi ini dapat berujung pada penipisan rambut yang parah hingga kebotakan.</p></div></div></div><div class="sozo-faq-item"><div class="sozo-faq-question" onclick="toggleFaq(this)"><h3>Apa saja jenis Hair Treatment yang tersedia di Sozo Skin Clinic?</h3><div class="sozo-faq-icon"></div></div><div class="sozo-faq-answer"><div class="sozo-faq-answer-inner"><p>Kami menyediakan berbagai perawatan yang dirancang khusus dan disesuaikan dengan kondisi kulit kepala Anda:</p><ul><li><a href="https://sozoskinclinic.com/hair-treatment/hair-grow-booster-treatment/"><b>Hair Grow Booster:</b></a> Mengkombinasikan teknik microneedling dengan serum penumbuh rambut konsentrasi tinggi. Berfungsi untuk menutrisi kulit kepala secara mendalam, mengurangi kerontokan, dan mempercepat pertumbuhan rambut.</li><li><a href="https://sozoskinclinic.com/hair-treatment/prp-hair-treatment/"><b>PRP Hair Treatment:</b></a> Memanfaatkan trombosit dari darah pasien sendiri yang sangat kaya akan growth factor. Perawatan ini merangsang folikel rambut yang lemah dan meningkatkan aliran darah ke kulit kepala secara alami.</li><li><b>Anti Hair Fall:</b> Perawatan menggunakan obat anti-peradangan yang difokuskan untuk mengatasi kerontokan akibat inflamasi pada kulit kepala atau kondisi autoimun.</li><li><b>Biolight Hair:</b> Terapi Red Light (cahaya merah) yang bekerja meregenerasi sel kulit kepala dan melancarkan sirkulasi darah. Sangat efektif digunakan sebagai pendamping treatment utama.</li></ul></div></div></div><div class="sozo-faq-item"><div class="sozo-faq-question" onclick="toggleFaq(this)"><h3>Apa perbedaan utama Hair Grow Booster dan PRP Hair?</h3><div class="sozo-faq-icon"></div></div><div class="sozo-faq-answer"><div class="sozo-faq-answer-inner"><p>Perbedaan utama terletak pada bahan aktif yang digunakan. <b>Hair Grow Booster</b> berfokus pada injeksi serum medis berbahan alami ke dalam kulit kepala menggunakan microneedling.</p><p>Sementara itu, <b>Plasma Hair Treatment (PRP)</b> menggunakan plasma darah Anda sendiri, menjadikannya solusi alami yang sangat kuat untuk memperbaiki struktur folikel rambut yang sudah mulai melemah.</p></div></div></div><div class="sozo-faq-item"><div class="sozo-faq-question" onclick="toggleFaq(this)"><h3>Bagaimana cara kerja Hair Treatment dalam menumbuhkan rambut?</h3><div class="sozo-faq-icon"></div></div><div class="sozo-faq-answer"><div class="sozo-faq-answer-inner"><p>Proses perawatan ini berfokus pada perbaikan lingkungan kulit kepala dan stimulasi folikel. Pertama, teknologi medis kami akan menormalkan kondisi kulit kepala agar ideal untuk pertumbuhan rambut.</p><p>Selanjutnya, serum aktif atau plasma darah dimasukkan untuk merangsang folikel agar memproduksi rambut baru dengan lebih cepat. Hasilnya, siklus pertumbuhan rambut menjadi stabil, dan rambut baru yang tumbuh akan jauh lebih kuat, tebal, serta berkilau.</p></div></div></div><div class="sozo-faq-item"><div class="sozo-faq-question" onclick="toggleFaq(this)"><h3>Mengapa saya harus memilih perawatan rambut di Sozo Skin Clinic?</h3><div class="sozo-faq-icon"></div></div><div class="sozo-faq-answer"><div class="sozo-faq-answer-inner"><p>Sozo menawarkan pengalaman perawatan yang aman, nyaman, dan terukur dengan keunggulan berikut:</p><ul><li><b>Ditangani Dokter Ahli:</b> Perawatan didampingi langsung oleh tim dokter berpengalaman yang akan menganalisis masalah rambut Anda secara akurat.</li><li><b>Teknologi & Serum Medis:</b> Kami menggunakan teknologi terbaru dan bahan alami terbaik yang terbukti efektif tanpa efek samping berbahaya.</li><li><b>Pendekatan Personal:</b> Setiap perawatan disesuaikan dengan riwayat gaya hidup dan kondisi kulit kepala spesifik masing-masing pasien.</li><li><b>Konsultasi Gratis:</b> Kami memberikan layanan konsultasi awal secara gratis untuk memastikan Anda mendapatkan treatment yang paling tepat sasaran.</li></ul></div></div></div><div class="sozo-faq-item"><div class="sozo-faq-question" onclick="toggleFaq(this)"><h3>Kapan waktu yang tepat untuk berkonsultasi ke dokter terkait kerontokan?</h3><div class="sozo-faq-icon"></div></div><div class="sozo-faq-answer"><div class="sozo-faq-answer-inner"><p>Jangan menunggu hingga kebotakan terjadi. Jika Anda sudah mencoba berbagai produk sampo atau tonik di rumah namun belum melihat hasil signifikan, atau jika kerontokan sudah mulai menyebabkan area kulit kepala tampak kosong (pitak), segeralah jadwalkan konsultasi untuk mendapatkan analisis medis yang tepat.</p></div></div></div><div class="sozo-faq-item"><div class="sozo-faq-question" onclick="toggleFaq(this)"><h3>Di mana saya bisa melakukan perawatan Hair Treatment ini?</h3><div class="sozo-faq-icon"></div></div><div class="sozo-faq-answer"><div class="sozo-faq-answer-inner"><p>Anda bisa melakukan perawatan rambut rontok seperti Hair Grow Booster, Plasma, maupun Biolight Hair di seluruh cabang Sozo Skin Clinic yang terdekat dari lokasi Anda. Kami menawarkan harga yang terjangkau dengan promo menarik bagi Anda yang ingin segera mengembalikan volume dan kesehatan rambut.</p></div></div></div><div class="sozo-faq-item"><div class="sozo-faq-question" onclick="toggleFaq(this)"><h3>Berapa harga hair treatment di Sozo Skin Clinic?</h3><div class="sozo-faq-icon"></div></div><div class="sozo-faq-answer"><div class="sozo-faq-answer-inner"><p>Biaya perawatan rambut di Sozo Skin Clinic sangat bervariasi dan terjangkau, disesuaikan dengan jenis treatment yang dibutuhkan oleh kondisi kulit kepala Anda. Harga hair treatment dimulai dari Rp 199.000. Kami sangat menyarankan Anda untuk mengikuti sesi konsultasi gratis terlebih dahulu dengan dokter kami untuk mendapatkan estimasi biaya yang paling akurat sesuai program perawatan Anda.</p></div></div></div><div class="sozo-faq-item"><div class="sozo-faq-question" onclick="toggleFaq(this)"><h3>Apakah hair treatment di Sozo Skin Clinic sakit?</h3><div class="sozo-faq-icon"></div></div><div class="sozo-faq-answer"><div class="sozo-faq-answer-inner"><p>Tidak perlu khawatir, seluruh prosedur hair treatment di Sozo Skin Clinic dirancang agar minim rasa sakit (painless) dan sangat nyaman. Untuk treatment yang menggunakan injeksi atau microneedling seperti Hair Grow Booster atau PRP Hair, dokter akan selalu mengaplikasikan krim anestesi lokal pada kulit kepala Anda sebelum tindakan dimulai. Sebagian besar pasien kami merasa sangat rileks selama perawatan berlangsung.</p></div></div></div><div class="sozo-faq-item"><div class="sozo-faq-question" onclick="toggleFaq(this)"><h3>Perawatan rambut rontok apa yang paling ampuh di Sozo?</h3><div class="sozo-faq-icon"></div></div><div class="sozo-faq-answer"><div class="sozo-faq-answer-inner"><p>Tingkat keampuhan sangat bergantung pada akar penyebab kerontokan Anda. Jika kerontokan disebabkan oleh folikel yang melemah, PRP Hair Treatment adalah opsi paling kuat karena menggunakan growth factor dari tubuh Anda sendiri. Namun, jika Anda membutuhkan nutrisi intensif untuk menumbuhkan rambut dengan cepat, Hair Grow Booster adalah pilihan utamanya. Konsultasikan dengan dokter kami untuk mengetahui mana yang "paling ampuh" untuk kasus spesifik Anda.</p></div></div></div><div class="sozo-faq-item"><div class="sozo-faq-question" onclick="toggleFaq(this)"><h3>Hair treatment apa yang cocok untuk pria dan wanita?</h3><div class="sozo-faq-icon"></div></div><div class="sozo-faq-answer"><div class="sozo-faq-answer-inner"><p>Seluruh hair treatment di Sozo Skin Clinic (Plasma Hair, Hair Grow Booster, Anti Hair Fall, dan Biolight) terbukti efektif dan aman dilakukan oleh pria maupun wanita. Pendekatan medis kami tidak membedakan gender, melainkan berfokus langsung pada penyebab medisnya, baik itu karena faktor genetik pria (Male Pattern Baldness), kerontokan pasca-melahirkan pada wanita, hormon, maupun stres.</p></div></div></div><div class="sozo-faq-item"><div class="sozo-faq-question" onclick="toggleFaq(this)"><h3>Apakah hair treatment bisa mengatasi kebotakan permanen?</h3><div class="sozo-faq-icon"></div></div><div class="sozo-faq-answer"><div class="sozo-faq-answer-inner"><p>Hair treatment di klinik sangat efektif untuk mengatasi penipisan rambut parah dan kebotakan selama folikel rambut (akar rambut) masih hidup atau dalam kondisi tertidur (dorman). Jika folikel rambut sudah benar-benar mati atau tertutup lapisan kulit halus licin (kebotakan permanen/mati total), maka perawatan injeksi serum tidak bisa menumbuhkan rambut baru di area tersebut. Oleh karena itu, penanganan sedini mungkin sangat krusial sebelum folikel rambut mati sepenuhnya.</p></div></div></div></div></section><script>function toggleFaq(element){const item=element.parentElement;const isActive=item.classList.contains('active');document.querySelectorAll('.sozo-faq-item').forEach(el=>{el.classList.remove('active')});if(!isActive){item.classList.add('active')}}</script>

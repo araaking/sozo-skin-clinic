@@ -78,7 +78,7 @@ Berikan data berikut ke AI sebelum meminta kode:
 - [ ] DPL Treatment (`https://sozoskinclinic.com/hair-removal-treatment/dpl-treatment/`) — *sub-treatment baru, schema belum dibuat*
 
 ### 🦱 3. Hair Treatment (Category Hub & Subs)
-- [x] **Main Hub: Hair Treatment** (`https://sozoskinclinic.com/hair-treatment/`)[cite: 1]
+- [x] **Main Hub: Hair Treatment** (`https://sozoskinclinic.com/hair-treatment/`) — 8 SKU, mulai Rp 205.000 (schema digabung di `index.html`)
 - [ ] Perawatan Rambut Rontok (`https://sozoskinclinic.com/hair-treatment/perawatan-rambut-rontok/`)
 - [x] Hair Growth Booster (`https://sozoskinclinic.com/hair-treatment/hair-grow-booster-treatment/`)
 - [x] PRP Hair Treatment (`https://sozoskinclinic.com/hair-treatment/prp-hair-treatment/`)
