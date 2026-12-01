@@ -621,10 +621,71 @@
     outline-offset: 2px !important;
   }
 
-  /* Dua tombol ditumpuk, lebar penuh. Kartu tanpa halaman detail
-     tetap punya tombol WA lebar penuh, jadi semua kartu sejajar. */
-  .sozo-botox .soz-cat-card-footer {
+  /* Kartu dengan halaman detail (--link): stretched link. <a> tetap di nama
+     treatment (anchor text untuk internal link SEO), ::after memperluas area klik
+     ke seluruh kartu. Footer di atas lapisan link supaya tombol tetap bisa diklik. */
+  .sozo-botox .soz-cat-card--link {
+    position: relative !important;
+    transition:
+      transform var(--duration-card) var(--ease-standard),
+      box-shadow var(--duration-card) var(--ease-standard),
+      border-color var(--duration-card) var(--ease-standard) !important;
+  }
+
+  .sozo-botox .soz-cat-card--link .soz-cat-card-title a::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 1 !important;
+  }
+
+  .sozo-botox .soz-cat-card--link .soz-cat-card-footer {
+    position: relative !important;
+    z-index: 2 !important;
+  }
+
+  .sozo-botox .soz-cat-card-img img {
+    transition: transform var(--duration-media) var(--ease-standard) !important;
+  }
+
+  @media (hover: hover) {
+    .sozo-botox .soz-cat-card--link:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: var(--shadow-lg) !important;
+      border-color: var(--color-border-strong) !important;
+    }
+
+    .sozo-botox .soz-cat-card--link:hover .soz-cat-card-img img {
+      transform: scale(1.04) !important;
+    }
+  }
+
+  /* Harga kartu SKU: margin-top auto mendorong harga + tombol ke bawah
+     supaya sejajar antar kartu. */
+  .sozo-botox .soz-cat-card-price {
     margin-top: auto !important;
+    margin-bottom: var(--space-3) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+  }
+
+  .sozo-botox .soz-cat-card-price-label {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+    color: var(--color-text-muted) !important;
+  }
+
+  .sozo-botox .soz-cat-card-price-amount {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  /* Satu tombol WA lebar penuh */
+  .sozo-botox .soz-cat-card-footer {
     border-top: 1px solid var(--color-border) !important;
     padding-top: var(--space-3) !important;
     display: flex !important;
@@ -1107,6 +1168,18 @@
       font-size: 16px !important;
     }
 
+    .sozo-botox .soz-cat-card-price {
+      margin-bottom: var(--space-2) !important;
+    }
+
+    .sozo-botox .soz-cat-card-price-label {
+      font-size: 10px !important;
+    }
+
+    .sozo-botox .soz-cat-card-price-amount {
+      font-size: 15px !important;
+    }
+
     .sozo-botox .sozo-promo-header {
       flex-direction: column !important;
       align-items: flex-start !important;
@@ -1156,7 +1229,7 @@
 
   /* ============================================================
      TIDAK DIPAKAI DI HALAMAN INI (dibiarkan apa adanya, belum dinormalisasi
-     ke design system): meta/harga kartu SKU dan Before/After slider.
+     ke design system): meta kartu SKU dan Before/After slider.
      ============================================================ */
   .sozo-botox .soz-cat-card-meta {
     font-size: 0.78rem !important;
@@ -1173,26 +1246,6 @@
   }
 
   .sozo-botox .soz-cat-card-meta i {
-    color: #1A2080 !important;
-  }
-
-  .sozo-botox .soz-cat-card-price {
-    margin-bottom: 14px !important;
-    display: flex !important;
-    flex-direction: column !important;
-  }
-
-  .sozo-botox .soz-cat-price-label {
-    font-size: 0.7rem !important;
-    color: #64748B !important;
-    font-weight: 500 !important;
-    margin-bottom: 2px !important;
-  }
-
-  .sozo-botox .soz-cat-price-main {
-    font-family: var(--sozo-font-heading) !important;
-    font-size: 1.05rem !important;
-    font-weight: 800 !important;
     color: #1A2080 !important;
   }
 
@@ -1872,15 +1925,15 @@
     <div class="soz-cat-body">
       <div class="soz-cat-track" tabindex="0" aria-label="Daftar pilihan Infus Whitening">
 
-        <article class="soz-cat-card">
+        <article class="soz-cat-card soz-cat-card--link">
           <div class="soz-cat-card-img">
             <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2023/11/perawatan-assetwhiteinfusion.webp" alt="Immune Glow Injection" width="800" height="600" loading="lazy">
           </div>
           <div class="soz-cat-card-body">
             <h3 class="soz-cat-card-title"><a href="https://sozoskinclinic.com/injectable-treatment/infus-whitening-treatment/infus-vitamin-c-immune-glow-injection/">Immune Glow Injection</a></h3>
+            <p class="soz-cat-card-price"><span class="soz-cat-card-price-label">Mulai dari</span><span class="soz-cat-card-price-amount">Rp 199.000</span></p>
             <div class="soz-cat-card-footer">
               <a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Infusion%20di%20Sozo%20%5Bsrc%3AORG-Infusion%5D" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm btn--block"><i class="fa-brands fa-whatsapp btn__icon" aria-hidden="true"></i><span>Buat Jadwal</span></a>
-              <a href="https://sozoskinclinic.com/injectable-treatment/infus-whitening-treatment/infus-vitamin-c-immune-glow-injection/" class="btn btn--outline btn--sm btn--block">Lihat Selengkapnya</a>
             </div>
           </div>
         </article>
@@ -1891,21 +1944,22 @@
           </div>
           <div class="soz-cat-card-body">
             <h3 class="soz-cat-card-title">Immune Glow Infusion</h3>
+            <p class="soz-cat-card-price"><span class="soz-cat-card-price-label">Mulai dari</span><span class="soz-cat-card-price-amount">Rp 599.000</span></p>
             <div class="soz-cat-card-footer">
               <a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Infusion%20di%20Sozo%20%5Bsrc%3AORG-Infusion%5D" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm btn--block"><i class="fa-brands fa-whatsapp btn__icon" aria-hidden="true"></i><span>Buat Jadwal</span></a>
             </div>
           </div>
         </article>
 
-        <article class="soz-cat-card">
+        <article class="soz-cat-card soz-cat-card--link">
           <div class="soz-cat-card-img">
             <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/09/premium-glow-infussion-scaled.webp" alt="Premium Glow Infusion" width="800" height="600" loading="lazy">
           </div>
           <div class="soz-cat-card-body">
             <h3 class="soz-cat-card-title"><a href="https://sozoskinclinic.com/injectable-treatment/infus-whitening-treatment/premium-glow-infusion/">Premium Glow Infusion</a></h3>
+            <p class="soz-cat-card-price"><span class="soz-cat-card-price-label">Mulai dari</span><span class="soz-cat-card-price-amount">Rp 1.299.000</span></p>
             <div class="soz-cat-card-footer">
               <a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Infusion%20di%20Sozo%20%5Bsrc%3AORG-Infusion%5D" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm btn--block"><i class="fa-brands fa-whatsapp btn__icon" aria-hidden="true"></i><span>Buat Jadwal</span></a>
-              <a href="https://sozoskinclinic.com/injectable-treatment/infus-whitening-treatment/premium-glow-infusion/" class="btn btn--outline btn--sm btn--block">Lihat Selengkapnya</a>
             </div>
           </div>
         </article>
