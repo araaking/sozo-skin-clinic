@@ -3,22 +3,22 @@
  * SOZO SKIN - KATALOG TREATMENT (/treatment/)
  * File    : treatment/index.php
  * Pasang  : WPCode > PHP Snippet > Run Everywhere (Auto Insert).
- *           Snippet hanya mendaftarkan shortcode; tidak mencetak apa pun sampai shortcode dipakai.
+ *           Snippet mendaftarkan shortcode + hook canonical/redirect untuk halaman /treatment/.
  * Pakai   : Elementor > widget "Shortcode" (bukan Text Editor), isi: [sozo_treatment_catalog]
- * Isi     : JSON-LD (WebPage + BreadcrumbList), CSS, hero, katalog 90 kartu, pagination, CTA, JS.
+ * Isi     : Hook SEO (self-referencing canonical + redirect 301 ?halaman invalid),
+ *           JSON-LD dinamis (WebPage + BreadcrumbList), CSS !important (Elementor Safe),
+ *           hero, katalog server-side 12 kartu/halaman, pagination <a href>, CTA, JS filter instan.
  * Data    : sozo_tc_treatments() di bawah. Tambah/ubah treatment cukup edit satu baris array.
  *           'url' kosong = belum ada halaman SKU (judul tanpa link).
  *
- * SEO
- * - Semua kartu dicetak server (PHP), jadi link SKU terbaca crawler tanpa render JS.
- * - Pagination memakai ?halaman=n. Jangan ganti ke ?page=n: WordPress me-redirect ?page=2 (301) ke /treatment/.
- * - Setiap ?halaman=n berisi HTML yang sama (90 kartu), Yoast memberi canonical /treatment/.
- * - Per halaman: 12 kartu di desktop/tablet, 6 di mobile (<=768px). Nomor ?halaman mengikuti layar,
- *   jadi ?halaman=3 di HP dan di desktop berisi kartu berbeda. Tidak berpengaruh ke SEO (canonical sama).
- * - Server membaca ?halaman=n dan menyembunyikan kartu di luar halaman itu (atribut hidden),
- *   jadi halaman yang dibuka langsung tidak berkedip ke halaman 1 dulu.
- * - Tombol pagination berupa <button>, sehingga crawler tidak menemukan URL ?halaman duplikat.
- * - Filter (cari, keluhan, kategori) tidak ditulis ke URL, jadi tidak ada variasi URL yang terindeks.
+ * SEO PAGINATION (Google Search Central Best Practices)
+ * - Server (PHP) hanya mencetak 12 kartu sesuai ?halaman=n (sama di desktop & mobile untuk Mobile-First Indexing).
+ * - Pagination memakai <a href> sequential (‹ sebelumnya, angka halaman, › berikutnya) dan selalu menautkan
+ *   kembali ke halaman 1 (/treatment/).
+ * - Setiap halaman pagination memiliki URL unik (?halaman=2..N) dan self-referencing canonical via wpseo_canonical.
+ * - ?halaman=1, ?halaman=0, non-numerik, atau melebihi total halaman di-redirect 301 ke /treatment/.
+ * - Filter (cari, keluhan, kategori) berjalan di sisi klien tanpa menulis parameter ke URL (zero filter index bloat).
+ * - Catatan LiteSpeed Cache: pastikan parameter 'halaman' TIDAK dimasukkan ke daftar "Drop Query Strings".
  */
 
 if (!defined('ABSPATH')) {
@@ -28,14 +28,21 @@ if (!defined('ABSPATH')) {
 // Jangan daftar dua kali kalau snippet kepasang ganda.
 if (!function_exists('sozo_tc_shortcode')) {
 
-    // Kartu per halaman. Desktop/tablet 12 (grid 4 & 3 kolom), mobile <=768px 6 (grid 2 kolom).
-    // Server tidak tahu ukuran layar, jadi HTML awal memakai angka desktop; JS memangkas ke 6 di mobile.
+    // Jumlah kartu per halaman seragam (12) di desktop & mobile agar HTML konsisten untuk Mobile-First Indexing.
     function sozo_tc_page_size() {
         return 12;
     }
 
-    function sozo_tc_page_size_mobile() {
-        return 6;
+    function sozo_tc_base_url() {
+        return 'https://sozoskinclinic.com/treatment/';
+    }
+
+    function sozo_tc_page_url($page) {
+        $page = (int) $page;
+        if ($page <= 1) {
+            return sozo_tc_base_url();
+        }
+        return add_query_arg('halaman', $page, sozo_tc_base_url());
     }
 
     function sozo_tc_wa_url() {
@@ -84,32 +91,32 @@ if (!function_exists('sozo_tc_shortcode')) {
             array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Whitening Booster', 'url' => '', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/K-Glow-DNA-boost.webp', 'duration' => '60 Menit', 'price' => 'Rp 899.000', 'badge' => 'Baru', 'concerns' => 'kusam', 'search' => 'whitening booster skin booster skin booster treatment skin booster whitening brightening'),
             array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Vitaran H', 'url' => '', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Rejuran-Healer1.webp', 'duration' => '75 Menit', 'price' => 'Rp 7.598.000', 'badge' => 'Baru', 'concerns' => 'penuaan', 'search' => 'vitaran h skin booster skin booster treatment skin booster anti aging regenerasi'),
             array('cat' => 'facial-treatment', 'label' => 'Facial', 'title' => 'Korean LHALA Peel', 'url' => '', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2022/05/P1123791-Peeling-2-scaled.webp', 'duration' => '60 Menit', 'price' => 'Rp 599.000', 'badge' => 'Baru', 'concerns' => 'kusam', 'search' => 'korean lhala peel facial facial treatment facial treatment peel brightening'),
-            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Rejuran Healer', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/rejuran-healer/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Rejuran-Healer1.webp', 'duration' => '90 Menit', 'price' => 'Rp 6.499.000', 'badge' => '', 'concerns' => 'penuaan', 'search' => 'rejuran healer skin booster skin booster treatment skin booster anti aging regenerasi'),
+            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Rejuran Healer', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/rejuran-healer/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Rejuran-Healer1.webp', 'duration' => '120 Menit', 'price' => 'Rp 6.499.000', 'badge' => '', 'concerns' => 'penuaan', 'search' => 'rejuran healer skin booster skin booster treatment skin booster anti aging regenerasi'),
             array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Rejuran Skin Booster', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/rejuran-skin-booster/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Rejuran-Scar1.webp', 'duration' => '90 Menit', 'price' => 'Rp 2.999.000', 'badge' => '', 'concerns' => '', 'search' => 'rejuran skin booster skin booster skin booster treatment skin booster hidrasi'),
             array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Rejuran HB', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/rejuran-hb-treatment/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Rejuran-HB.webp', 'duration' => '90 Menit', 'price' => 'Rp 8.198.000', 'badge' => '', 'concerns' => '', 'search' => 'rejuran hb skin booster skin booster treatment skin booster hidrasi maksimal'),
             array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Jalupro', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/jalupro-treatment/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/09/jalupro.webp', 'duration' => '60 Menit', 'price' => 'Rp 8.598.000', 'badge' => '', 'concerns' => 'penuaan', 'search' => 'jalupro skin booster skin booster treatment skin booster kolagen mata panda'),
-            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Profhilo', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/profhilo/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/12/profhilo-treatment-1.webp', 'duration' => '75 Menit', 'price' => 'Rp 6.999.000', 'badge' => '', 'concerns' => 'penuaan', 'search' => 'profhilo skin booster skin booster treatment skin booster remodeling kulit lifting'),
+            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Profhilo', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/profhilo/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2026/11/DSC05386-edit-profhilo-scaled.webp', 'duration' => '75 Menit', 'price' => 'Rp 6.999.000', 'badge' => '', 'concerns' => 'penuaan', 'search' => 'profhilo skin booster skin booster treatment skin booster remodeling kulit lifting'),
             array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'DNA Glow (DNA Salmon)', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/dna-glow/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/K-Glow-DNA-boost.webp', 'duration' => '75 Menit', 'price' => 'Rp 1.599.000', 'badge' => '', 'concerns' => 'kusam', 'search' => 'dna glow (dna salmon) skin booster skin booster treatment skin booster dna salmon cerah'),
-            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Glass Skin Booster', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster/glass-skin-booster/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Glass-Skin-Skinbooster1.webp', 'duration' => '75 Menit', 'price' => 'Rp 2.099.000', 'badge' => '', 'concerns' => 'kusam pori', 'search' => 'glass skin booster skin booster skin booster treatment skin booster glowing pori-pori'),
-            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Exosome Face', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster/exosome-skin-booster/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Exosome-Face.webp', 'duration' => '90 Menit', 'price' => 'Rp 8.398.000', 'badge' => '', 'concerns' => '', 'search' => 'exosome face skin booster skin booster treatment skin booster exosome sensitif'),
-            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Xela Rederm', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster/xela-rederm-treatment/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Xela-Rederm1.webp', 'duration' => '75 Menit', 'price' => 'Rp 8.598.000', 'badge' => '', 'concerns' => 'penuaan', 'search' => 'xela rederm skin booster skin booster treatment skin booster anti aging'),
-            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Juvelook', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster/juvelook/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/09/juvelook.webp', 'duration' => '75 Menit', 'price' => 'Rp 11.198.000', 'badge' => '', 'concerns' => 'penuaan', 'search' => 'juvelook skin booster skin booster treatment skin booster volume kolagen'),
-            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Nucleofill', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster/nucleofil-treatment/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2024/07/nucleofill-skinbooster-treatment.webp', 'duration' => '80 Menit', 'price' => 'Rp 6.499.000', 'badge' => '', 'concerns' => '', 'search' => 'nucleofill skin booster skin booster treatment skin booster regenerasi'),
-            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Restylane Skinbooster', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster/restylane-skinbooster/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Restylance-Scar.webp', 'duration' => '60 Menit', 'price' => 'Rp 7.798.000', 'badge' => '', 'concerns' => 'penuaan', 'search' => 'restylane skinbooster skin booster skin booster treatment skin booster hidrasi kolagen'),
+            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Glass Skin Booster', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/glass-skin-booster/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Glass-Skin-Skinbooster1.webp', 'duration' => '75 Menit', 'price' => 'Rp 2.099.000', 'badge' => '', 'concerns' => 'kusam pori', 'search' => 'glass skin booster skin booster skin booster treatment skin booster glowing pori-pori'),
+            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Exosome Face', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/exosome-skin-booster/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Exosome-Face.webp', 'duration' => '90 Menit', 'price' => 'Rp 8.398.000', 'badge' => '', 'concerns' => '', 'search' => 'exosome face skin booster skin booster treatment skin booster exosome sensitif'),
+            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Xela Rederm', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/xela-rederm-treatment/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Xela-Rederm1.webp', 'duration' => '75 Menit', 'price' => 'Rp 8.598.000', 'badge' => '', 'concerns' => 'penuaan', 'search' => 'xela rederm skin booster skin booster treatment skin booster anti aging'),
+            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Juvelook', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/juvelook/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/09/juvelook.webp', 'duration' => '75 Menit', 'price' => 'Rp 11.198.000', 'badge' => '', 'concerns' => 'penuaan', 'search' => 'juvelook skin booster skin booster treatment skin booster volume kolagen'),
+            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Nucleofill', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/nucleofil-treatment/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2026/11/nucleofill-treatment-scaled.webp', 'duration' => '120 Menit', 'price' => 'Rp 6.499.000', 'badge' => '', 'concerns' => '', 'search' => 'nucleofill skin booster skin booster treatment skin booster regenerasi'),
+            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Restylane Skinbooster', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/restylane-skinbooster/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Restylance-Scar.webp', 'duration' => '60 Menit', 'price' => 'Rp 7.798.000', 'badge' => '', 'concerns' => 'penuaan', 'search' => 'restylane skinbooster skin booster skin booster treatment skin booster hidrasi kolagen'),
             array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Aqua Shine Skinbooster', 'url' => '', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/09/aquashine.webp', 'duration' => '60 Menit', 'price' => 'Rp 2.599.000', 'badge' => '', 'concerns' => '', 'search' => 'aqua shine skinbooster skin booster skin booster treatment skin booster hidrasi'),
             array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Sozo Pink Bomb', 'url' => '', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/09/sozo-pink-bomb.webp', 'duration' => '60 Menit', 'price' => 'Rp 3.099.000', 'badge' => '', 'concerns' => 'kusam', 'search' => 'sozo pink bomb skin booster skin booster treatment skin booster mencerahkan'),
-            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Rejuran Eye (Rejuran I)', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster/rejuran-eye/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/12/Rejuran-Eye.webp', 'duration' => '45 Menit', 'price' => 'Rp 6.198.000', 'badge' => '', 'concerns' => '', 'search' => 'rejuran eye (rejuran i) skin booster skin booster treatment eye treatment mata panda'),
-            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Panda Eye Booster', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster/eye-booster/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/under-eye-filler-mata-panda-1.webp', 'duration' => '45 Menit', 'price' => 'Rp 2.099.000', 'badge' => '', 'concerns' => '', 'search' => 'panda eye booster skin booster skin booster treatment eye treatment mata panda'),
-            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Pink Lips Booster', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster/pink-lips-booster/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Refreshment-Laser-Treatment_Pink-Lips.webp', 'duration' => '30 Menit', 'price' => 'Rp 1.599.000', 'badge' => '', 'concerns' => '', 'search' => 'pink lips booster skin booster skin booster treatment lip treatment bibir hitam'),
+            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Rejuran Eye (Rejuran I)', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/rejuran-eye/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/12/Rejuran-Eye.webp', 'duration' => '45 Menit', 'price' => 'Rp 6.198.000', 'badge' => '', 'concerns' => '', 'search' => 'rejuran eye (rejuran i) skin booster skin booster treatment eye treatment mata panda'),
+            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Panda Eye Booster', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/eye-booster/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/under-eye-filler-mata-panda-1.webp', 'duration' => '45 Menit', 'price' => 'Rp 2.099.000', 'badge' => '', 'concerns' => '', 'search' => 'panda eye booster skin booster skin booster treatment eye treatment mata panda'),
+            array('cat' => 'skin-booster', 'label' => 'Skin Booster', 'title' => 'Pink Lips Booster', 'url' => 'https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/pink-lips-booster/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Refreshment-Laser-Treatment_Pink-Lips.webp', 'duration' => '30 Menit', 'price' => 'Rp 1.599.000', 'badge' => '', 'concerns' => '', 'search' => 'pink lips booster skin booster skin booster treatment lip treatment bibir hitam'),
             array('cat' => 'injectable-treatment', 'label' => 'Injectable', 'title' => 'Zo-Tox / Botox Standar 10u', 'url' => '', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2024/04/zo-tox-treatment-standar-10u.webp', 'duration' => '50 Menit', 'price' => 'Konsultasikan', 'badge' => '', 'concerns' => 'penuaan', 'search' => 'zo-tox / botox standar 10u injectable injectable treatment botox anti aging kerutan'),
             array('cat' => 'injectable-treatment', 'label' => 'Injectable', 'title' => 'Zo-Tox / Botox Premium 10u', 'url' => '', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2024/04/zo-tox-treatment-premium-10u.webp', 'duration' => '50 Menit', 'price' => 'Konsultasikan', 'badge' => '', 'concerns' => 'penuaan', 'search' => 'zo-tox / botox premium 10u injectable injectable treatment botox anti aging kerutan'),
             array('cat' => 'injectable-treatment', 'label' => 'Injectable', 'title' => 'Botox Underarm', 'url' => '', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Botox-Underarm-Premium-100u.webp', 'duration' => '90 Menit', 'price' => 'Konsultasikan', 'badge' => '', 'concerns' => '', 'search' => 'botox underarm injectable injectable treatment botox hyperhidrosis ketiak'),
-            array('cat' => 'injectable-treatment', 'label' => 'Injectable', 'title' => 'Korean Filler', 'url' => 'https://sozoskinclinic.com/injectable-treatment/filler-treatment/korean-filler/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Korean-Filler.webp', 'duration' => '75 Menit', 'price' => 'Konsultasikan', 'badge' => '', 'concerns' => 'penuaan', 'search' => 'korean filler injectable injectable treatment filler volume wajah kolagen'),
+            array('cat' => 'injectable-treatment', 'label' => 'Injectable', 'title' => 'Korean Filler', 'url' => 'https://sozoskinclinic.com/injectable-treatment/filler-treatment/korean-filler/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Korean-Filler.webp', 'duration' => '50 Menit', 'price' => 'Rp 3.799.000', 'badge' => '', 'concerns' => 'penuaan', 'search' => 'korean filler injectable injectable treatment filler volume wajah kolagen'),
             array('cat' => 'injectable-treatment', 'label' => 'Injectable', 'title' => 'Premium Filler', 'url' => '', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Premium-Filler.webp', 'duration' => '75 Menit', 'price' => 'Konsultasikan', 'badge' => '', 'concerns' => 'penuaan', 'search' => 'premium filler injectable injectable treatment filler anti aging pengencangan'),
-            array('cat' => 'injectable-treatment', 'label' => 'Injectable', 'title' => 'Filler Dagu', 'url' => 'https://sozoskinclinic.com/injectable-treatment/filler-treatment/filler-dagu/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Premium-Filler.webp', 'duration' => '75 Menit', 'price' => 'Konsultasikan', 'badge' => '', 'concerns' => '', 'search' => 'filler dagu injectable injectable treatment filler v-shape kontur dagu'),
+            array('cat' => 'injectable-treatment', 'label' => 'Injectable', 'title' => 'Filler Dagu', 'url' => 'https://sozoskinclinic.com/injectable-treatment/filler-treatment/filler-dagu/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Premium-Filler.webp', 'duration' => '60 Menit', 'price' => 'Rp 3.799.000', 'badge' => '', 'concerns' => '', 'search' => 'filler dagu injectable injectable treatment filler v-shape kontur dagu'),
             array('cat' => 'injectable-treatment', 'label' => 'Injectable', 'title' => 'Facelift (Threadlift)', 'url' => '', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2024/03/facelift-sozo-skin-clinic.webp', 'duration' => '75 Menit', 'price' => 'Konsultasikan', 'badge' => '', 'concerns' => 'penuaan', 'search' => 'facelift (threadlift) injectable injectable treatment threadlift facelift anti aging'),
             array('cat' => 'injectable-treatment', 'label' => 'Injectable', 'title' => 'Perfect Facelift', 'url' => '', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2024/03/perfect-facelift-sozo-skin-clinic.webp', 'duration' => '90 Menit', 'price' => 'Konsultasikan', 'badge' => '', 'concerns' => 'penuaan', 'search' => 'perfect facelift injectable injectable treatment threadlift facelift pengencangan'),
-            array('cat' => 'injectable-treatment', 'label' => 'Injectable', 'title' => 'Nose Job (Threadlift)', 'url' => 'https://sozoskinclinic.com/injectable-treatment/threadlift-treatment/tanam-benang-hidung/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2024/03/nose-job-sozo-skin-clinic.webp', 'duration' => '60 Menit', 'price' => 'Konsultasikan', 'badge' => '', 'concerns' => '', 'search' => 'nose job (threadlift) injectable injectable treatment threadlift hidung nose job'),
+            array('cat' => 'injectable-treatment', 'label' => 'Injectable', 'title' => 'Tanam Benang Hidung', 'url' => 'https://sozoskinclinic.com/injectable-treatment/threadlift-treatment/tanam-benang-hidung/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2024/03/nose-job-sozo-skin-clinic.webp', 'duration' => '75 Menit', 'price' => 'Rp 2.499.000', 'badge' => '', 'concerns' => '', 'search' => 'nose job (threadlift) injectable injectable treatment threadlift hidung nose job'),
             array('cat' => 'injectable-treatment', 'label' => 'Injectable', 'title' => 'Perfect Nose Job', 'url' => '', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2024/03/perfect-nose-job-sozo-skin-clinic.webp', 'duration' => '60 Menit', 'price' => 'Konsultasikan', 'badge' => '', 'concerns' => '', 'search' => 'perfect nose job injectable injectable treatment threadlift hidung nose job'),
             array('cat' => 'injectable-treatment', 'label' => 'Injectable', 'title' => 'Immune Glow Injection', 'url' => 'https://sozoskinclinic.com/injectable-treatment/infus-whitening-treatment/infus-vitamin-c-immune-glow-injection/', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2023/11/perawatan-assetwhiteinfusion.webp', 'duration' => '15 Menit', 'price' => 'Rp 199.000', 'badge' => '', 'concerns' => 'kusam', 'search' => 'immune glow injection injectable injectable treatment infus whitening vitamin c cerah'),
             array('cat' => 'injectable-treatment', 'label' => 'Injectable', 'title' => 'Immune Glow Infusion', 'url' => '', 'img' => 'https://asset.sozoskinclinic.com/wp-content/uploads/2023/11/perawatan-assetwhiteinfusion.webp', 'duration' => '60 Menit', 'price' => 'Mulai Rp 399.000', 'badge' => '', 'concerns' => 'kusam', 'search' => 'immune glow infusion injectable injectable treatment infus whitening imunitas cerah'),
@@ -174,17 +181,96 @@ if (!function_exists('sozo_tc_shortcode')) {
         );
     }
 
+    function sozo_tc_total_pages($total) {
+        return max(1, (int) ceil($total / sozo_tc_page_size()));
+    }
+
     // Halaman aktif dari ?halaman=n, dijepit ke rentang 1..total halaman.
     function sozo_tc_current_page($total) {
-        $pages = max(1, (int) ceil($total / sozo_tc_page_size()));
-        $page  = isset($_GET['halaman']) ? absint(wp_unslash($_GET['halaman'])) : 1;
+        $pages = sozo_tc_total_pages($total);
+        if (!isset($_GET['halaman'])) {
+            return 1;
+        }
+        $raw = trim((string) wp_unslash($_GET['halaman']));
+        if ($raw === '' || !ctype_digit($raw)) {
+            return 1;
+        }
+        $page = (int) $raw;
         return min(max(1, $page), $pages);
     }
 
-    function sozo_tc_render_card($c, $is_hidden) {
+    // Rentang nomor halaman: 1 ... (current-1) current (current+1) ... total
+    function sozo_tc_page_range($current, $total) {
+        $out  = array();
+        $last = 0;
+        for ($i = 1; $i <= $total; $i++) {
+            if ($i === 1 || $i === $total || ($i >= $current - 1 && $i <= $current + 1)) {
+                if ($last && $i - $last === 2) {
+                    $out[] = $last + 1;
+                } elseif ($last && $i - $last > 2) {
+                    $out[] = '…';
+                }
+                $out[] = $i;
+                $last  = $i;
+            }
+        }
+        return $out;
+    }
+
+    // 1. Redirect 301 jika ?halaman invalid (mis. ?halaman=1, ?halaman=0, huruf, atau > total halaman).
+    add_action('template_redirect', 'sozo_tc_guard_pagination_url');
+    function sozo_tc_guard_pagination_url() {
+        if (!is_page('treatment') || !isset($_GET['halaman'])) {
+            return;
+        }
+        $raw   = trim((string) wp_unslash($_GET['halaman']));
+        $total = count(sozo_tc_treatments());
+        $pages = sozo_tc_total_pages($total);
+
+        if ($raw === '' || !ctype_digit($raw)) {
+            wp_safe_redirect(sozo_tc_base_url(), 301);
+            exit;
+        }
+        $num = (int) $raw;
+        if ($num <= 1 || $num > $pages || (string) $num !== $raw) {
+            wp_safe_redirect(sozo_tc_base_url(), 301);
+            exit;
+        }
+    }
+
+    // 2. Self-referencing canonical untuk ?halaman=2..N (Yoast SEO + WordPress core).
+    add_filter('wpseo_canonical', 'sozo_tc_canonical_url', 20);
+    add_filter('get_canonical_url', 'sozo_tc_canonical_url', 20);
+    function sozo_tc_canonical_url($canonical) {
+        if (!is_page('treatment')) {
+            return $canonical;
+        }
+        $total = count(sozo_tc_treatments());
+        $page  = sozo_tc_current_page($total);
+        return sozo_tc_page_url($page);
+    }
+
+    // 3. Link rel="prev" / rel="next" di <head> (membantu search engine lain seperti Bing).
+    add_action('wp_head', 'sozo_tc_rel_prev_next', 5);
+    function sozo_tc_rel_prev_next() {
+        if (!is_page('treatment')) {
+            return;
+        }
+        $total = count(sozo_tc_treatments());
+        $pages = sozo_tc_total_pages($total);
+        $page  = sozo_tc_current_page($total);
+        if ($page > 1) {
+            echo '<link rel="prev" href="' . esc_url(sozo_tc_page_url($page - 1)) . '" />' . "\n";
+        }
+        if ($page < $pages) {
+            echo '<link rel="next" href="' . esc_url(sozo_tc_page_url($page + 1)) . '" />' . "\n";
+        }
+    }
+
+    function sozo_tc_render_card($c) {
         $has_link = $c['url'] !== '';
         ?>
-        <article class="tc-card<?php echo $has_link ? ' tc-card--link' : ''; ?>" data-cat="<?php echo esc_attr($c['cat']); ?>" data-concerns="<?php echo esc_attr($c['concerns']); ?>" data-search="<?php echo esc_attr($c['search']); ?>"<?php echo $is_hidden ? ' hidden' : ''; ?>>
+        <article class="tc-card<?php echo $has_link ? ' tc-card--link' : ''; ?>" data-cat="<?php echo esc_attr($c['cat']); ?>" data-concerns="<?php echo esc_attr($c['concerns']); ?>" data-search="<?php echo esc_attr($c['search']); ?>">
           <div class="tc-card__media">
             <img src="<?php echo esc_url($c['img']); ?>" alt="<?php echo esc_attr($c['title'] . ' di SOZO Skin Clinic'); ?>" width="800" height="600" loading="lazy" decoding="async">
           </div>
@@ -204,43 +290,78 @@ if (!function_exists('sozo_tc_shortcode')) {
         <?php
     }
 
+    function sozo_tc_render_pagination($current, $total_pages) {
+        if ($total_pages <= 1) {
+            return;
+        }
+        $range = sozo_tc_page_range($current, $total_pages);
+        ?>
+      <nav class="tc-pagination" id="tc-pagination" aria-label="Halaman daftar treatment">
+<?php if ($current > 1) : ?>
+        <a href="<?php echo esc_url(sozo_tc_page_url($current - 1)); ?>" class="tc-page tc-page--arrow" rel="prev" aria-label="Halaman sebelumnya">‹</a>
+<?php else : ?>
+        <span class="tc-page tc-page--arrow is-disabled" aria-disabled="true" aria-label="Halaman sebelumnya">‹</span>
+<?php endif; ?>
+<?php foreach ($range as $p) : ?>
+<?php if ($p === '…') : ?>
+        <span class="tc-page tc-page--dots" aria-hidden="true">…</span>
+<?php elseif ((int) $p === $current) : ?>
+        <span class="tc-page" aria-current="page" aria-label="Halaman <?php echo (int) $p; ?>"><?php echo (int) $p; ?></span>
+<?php else : ?>
+        <a href="<?php echo esc_url(sozo_tc_page_url($p)); ?>" class="tc-page" aria-label="Halaman <?php echo (int) $p; ?>"><?php echo (int) $p; ?></a>
+<?php endif; ?>
+<?php endforeach; ?>
+<?php if ($current < $total_pages) : ?>
+        <a href="<?php echo esc_url(sozo_tc_page_url($current + 1)); ?>" class="tc-page tc-page--arrow" rel="next" aria-label="Halaman berikutnya">›</a>
+<?php else : ?>
+        <span class="tc-page tc-page--arrow is-disabled" aria-disabled="true" aria-label="Halaman berikutnya">›</span>
+<?php endif; ?>
+      </nav>
+        <?php
+    }
+
     add_shortcode('sozo_treatment_catalog', 'sozo_tc_shortcode');
 
     function sozo_tc_shortcode() {
-        $cards = sozo_tc_treatments();
-        $total = count($cards);
-        $per   = sozo_tc_page_size();
-        $page  = sozo_tc_current_page($total);
-        $start = ($page - 1) * $per;
-        $end   = min($start + $per, $total);
+        $cards       = sozo_tc_treatments();
+        $total       = count($cards);
+        $per         = sozo_tc_page_size();
+        $total_pages = sozo_tc_total_pages($total);
+        $page        = sozo_tc_current_page($total);
+        $start       = ($page - 1) * $per;
+        $end         = min($start + $per, $total);
+        $page_cards  = array_slice($cards, $start, $per);
+        $current_url = sozo_tc_page_url($page);
+
+        $schema = array(
+            '@context' => 'https://schema.org',
+            '@graph'   => array(
+                array(
+                    '@type'       => 'WebPage',
+                    '@id'         => $current_url . '#webpage',
+                    'url'         => $current_url,
+                    'name'        => 'Treatment Kecantikan di SOZO Skin Clinic',
+                    'description' => 'Daftar treatment SOZO Skin Clinic untuk kulit, wajah, rambut, dan tubuh. Cari berdasarkan nama, keluhan, atau kategori, lengkap dengan durasi dan harga.',
+                    'inLanguage'  => 'id',
+                    'isPartOf'    => array('@id' => 'https://sozoskinclinic.com/#website'),
+                    'about'       => array('@id' => 'https://sozoskinclinic.com/#organization'),
+                    'breadcrumb'  => array('@id' => 'https://sozoskinclinic.com/treatment/#breadcrumb'),
+                ),
+                array(
+                    '@type'           => 'BreadcrumbList',
+                    '@id'             => 'https://sozoskinclinic.com/treatment/#breadcrumb',
+                    'itemListElement' => array(
+                        array('@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => 'https://sozoskinclinic.com/'),
+                        array('@type' => 'ListItem', 'position' => 2, 'name' => 'Treatment'),
+                    ),
+                ),
+            ),
+        );
 
         ob_start();
         ?>
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": "https://sozoskinclinic.com/treatment/#webpage",
-      "url": "https://sozoskinclinic.com/treatment/",
-      "name": "Treatment Kecantikan di SOZO Skin Clinic",
-      "description": "Daftar treatment SOZO Skin Clinic untuk kulit, wajah, rambut, dan tubuh. Cari berdasarkan nama, keluhan, atau kategori, lengkap dengan durasi dan harga.",
-      "inLanguage": "id",
-      "isPartOf": { "@id": "https://sozoskinclinic.com/#website" },
-      "about": { "@id": "https://sozoskinclinic.com/#organization" },
-      "breadcrumb": { "@id": "https://sozoskinclinic.com/treatment/#breadcrumb" }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://sozoskinclinic.com/treatment/#breadcrumb",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://sozoskinclinic.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Treatment" }
-      ]
-    }
-  ]
-}
+<?php echo wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT); ?>
 </script>
 
 <!-- Font resmi Sozo: Poppins 400-800 -->
@@ -880,7 +1001,9 @@ if (!function_exists('sozo_tc_shortcode')) {
     gap: 6px !important;
     margin-top: 24px !important;
   }
-  #sozo-react-app .tc-page {
+  #sozo-react-app .tc-page,
+  #sozo-react-app a.tc-page,
+  #sozo-react-app a.tc-page:visited {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -899,7 +1022,8 @@ if (!function_exists('sozo_tc_shortcode')) {
     cursor: pointer !important;
     transition: background-color 0.2s ease, color 0.2s ease !important;
   }
-  #sozo-react-app .tc-page:hover:not(:disabled):not([aria-current="page"]) {
+  #sozo-react-app .tc-page:hover:not(:disabled):not(.is-disabled):not([aria-current="page"]),
+  #sozo-react-app a.tc-page:hover {
     background-color: var(--color-brand-almond) !important;
     color: var(--color-brand-primary) !important;
   }
@@ -916,7 +1040,8 @@ if (!function_exists('sozo_tc_shortcode')) {
     color: var(--color-brand-primary) !important;
     font-size: 20px !important;
   }
-  #sozo-react-app .tc-page--arrow:disabled {
+  #sozo-react-app .tc-page--arrow:disabled,
+  #sozo-react-app .tc-page--arrow.is-disabled {
     color: var(--color-border) !important;
     cursor: default !important;
   }
@@ -1144,14 +1269,15 @@ if (!function_exists('sozo_tc_shortcode')) {
         Menampilkan <?php echo (int) ($start + 1); ?>–<?php echo (int) $end; ?> dari <?php echo (int) $total; ?> treatment
       </p>
 
-      <!-- Ikon WhatsApp dipakai ulang oleh tombol "Buat Jadwal" di kartu (sama dengan halaman lokasi) -->
+      <!-- Ikon WhatsApp dipakai ulang oleh tombol "Buat Jadwal" di kartu -->
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <symbol id="tc-i-wa" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157.1zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></symbol>
       </svg>
+
       <div class="tc-grid" id="tc-grid">
 <?php
-        foreach ($cards as $i => $c) {
-            sozo_tc_render_card($c, $i < $start || $i >= $end);
+        foreach ($page_cards as $c) {
+            sozo_tc_render_card($c);
         }
         ?>
       </div>
@@ -1165,7 +1291,7 @@ if (!function_exists('sozo_tc_shortcode')) {
         <button type="button" class="btn btn--primary" id="tc-reset">Lihat Semua Treatment</button>
       </div>
 
-      <nav class="tc-pagination" id="tc-pagination" aria-label="Halaman daftar treatment" hidden></nav>
+<?php sozo_tc_render_pagination($page, $total_pages); ?>
     </div>
   </section>
 
@@ -1184,35 +1310,37 @@ if (!function_exists('sozo_tc_shortcode')) {
 
 </div>
 
+<!-- Data JSON katalog untuk fitur cari & filter instan di sisi klien (tidak di-crawl sebagai halaman duplikat) -->
+<script type="application/json" id="tc-catalog-data"><?php echo wp_json_encode($cards, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); ?></script>
+
 <script data-no-optimize="1" data-no-defer="1">
 /* ============================================================
-   KATALOG TREATMENT - perilaku di browser
-   Kartu sudah dicetak server (PHP di atas), script ini hanya
-   menyaring kartu: cari, chip keluhan, tab kategori, dan pagination.
-   Pagination memakai URL ?halaman=n; server juga membaca ?halaman
-   untuk kondisi awal, jadi keduanya harus memakai nama yang sama.
-   ?halaman hanya ditulis saat daftar tidak difilter.
+   KATALOG TREATMENT - filter & cari instan di sisi klien
+   Mode tanpa filter memakai HTML 12 kartu & pagination <a href>
+   yang dicetak PHP (True Multi-Page Pagination untuk SEO).
+   Saat user mengetik pencarian, memilih chip keluhan, atau tab
+   kategori, script menyaring seluruh katalog secara instan tanpa
+   menulis parameter filter ke URL.
    ============================================================ */
 (function () {
   'use strict';
 
-  // Jumlah kartu per halaman: desktop/tablet 12, mobile 6 (grid 2 kolom = 3 baris, kira-kira satu layar).
-  // Breakpoint harus sama dengan @media (max-width: 768px) yang membuat grid 2 kolom di CSS.
-  var PAGE_SIZE_DESKTOP = <?php echo (int) sozo_tc_page_size(); ?>; // dari sozo_tc_page_size()
-  var PAGE_SIZE_MOBILE = <?php echo (int) sozo_tc_page_size_mobile(); ?>; // dari sozo_tc_page_size_mobile()
-  var PAGE_PARAM = 'halaman';
-  var mobileQuery = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
-
-  function pageSize() {
-    return mobileQuery && mobileQuery.matches ? PAGE_SIZE_MOBILE : PAGE_SIZE_DESKTOP;
-  }
+  var PAGE_SIZE = <?php echo (int) sozo_tc_page_size(); ?>;
+  var WA_URL = <?php echo wp_json_encode(sozo_tc_wa_url(), JSON_UNESCAPED_SLASHES); ?>;
 
   function init() {
     var app = document.getElementById('sozo-react-app');
     var grid = document.getElementById('tc-grid');
-    if (!app || !grid || grid.classList.contains('is-ready')) return Boolean(grid);
+    var dataEl = document.getElementById('tc-catalog-data');
+    if (!app || !grid || !dataEl || grid.classList.contains('is-ready')) return Boolean(grid);
 
-    var cards = Array.prototype.slice.call(grid.querySelectorAll('.tc-card'));
+    var allItems = [];
+    try {
+      allItems = JSON.parse(dataEl.textContent || '[]');
+    } catch (e) {
+      allItems = [];
+    }
+
     var input = document.getElementById('tc-search-input');
     var chips = Array.prototype.slice.call(app.querySelectorAll('.tc-chip'));
     var tabs = Array.prototype.slice.call(app.querySelectorAll('.tc-tab'));
@@ -1224,65 +1352,60 @@ if (!function_exists('sozo_tc_shortcode')) {
     var reset = document.getElementById('tc-reset');
     var catalog = document.getElementById('semua-treatment') || grid;
 
-    var state = { q: '', concern: '', cat: 'all', page: 1 };
-    var totalPages = 1;
+    // Simpan tampilan awal dari server supaya bisa dipulihkan utuh saat filter di-reset
+    var initialGridHtml = grid.innerHTML;
+    var initialCountText = count ? count.textContent : '';
+    var initialPagerHtml = pager ? pager.innerHTML : '';
 
-    function matches(card) {
-      if (state.cat !== 'all' && card.getAttribute('data-cat') !== state.cat) return false;
-      if (state.concern && (' ' + card.getAttribute('data-concerns') + ' ').indexOf(' ' + state.concern + ' ') === -1) return false;
-      if (state.q && card.getAttribute('data-search').indexOf(state.q) === -1) return false;
+    var state = { q: '', concern: '', cat: 'all', page: 1 };
+
+    function isFiltered() {
+      return Boolean(state.q || state.concern || state.cat !== 'all');
+    }
+
+    function matches(item) {
+      if (state.cat !== 'all' && item.cat !== state.cat) return false;
+      if (state.concern && (' ' + (item.concerns || '') + ' ').indexOf(' ' + state.concern + ' ') === -1) return false;
+      if (state.q && String(item.search || '').indexOf(state.q) === -1) return false;
       return true;
     }
 
-    function isUnfiltered() {
-      return !state.q && !state.concern && state.cat === 'all';
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    // ---------- URL ?halaman=n ----------
-    function readPageFromUrl() {
-      var n = parseInt(new URLSearchParams(window.location.search).get(PAGE_PARAM), 10);
-      return isFinite(n) && n > 1 ? n : 1;
-    }
-
-    function syncUrl(push) {
-      try {
-        var url = new URL(window.location.href);
-        if (state.page > 1 && isUnfiltered()) url.searchParams.set(PAGE_PARAM, String(state.page));
-        else url.searchParams.delete(PAGE_PARAM);
-        if (url.href === window.location.href) return;
-        window.history[push ? 'pushState' : 'replaceState']({ tcPage: state.page }, '', url.href);
-      } catch (e) {
-        // History API tidak tersedia: pagination tetap jalan tanpa ubah URL
-      }
-    }
-
-    // ---------- Render ----------
-    function render() {
-      var matched = cards.filter(matches);
-      var total = matched.length;
-      var size = pageSize();
-      totalPages = Math.max(1, Math.ceil(total / size));
-      if (state.page > totalPages) state.page = totalPages;
-
-      var start = (state.page - 1) * size;
-      var end = start + size;
-      cards.forEach(function (card) { card.hidden = true; });
-      matched.slice(start, end).forEach(function (card) { card.hidden = false; });
-
-      count.textContent = total
-        ? 'Menampilkan ' + (start + 1) + '–' + Math.min(end, total) + ' dari ' + total + ' treatment'
+    function buildCardHtml(c) {
+      var hasLink = Boolean(c.url);
+      var titleHtml = hasLink
+        ? '<a href="' + esc(c.url) + '">' + esc(c.title) + '</a>'
+        : esc(c.title);
+      var badgeHtml = c.badge
+        ? '<span class="tc-card__badge">' + esc(c.badge) + '</span>'
         : '';
-      empty.hidden = total !== 0;
-      if (!total) {
-        emptyDesc.textContent = state.q
-          ? 'Tidak ada treatment untuk "' + input.value.trim() + '". Coba kata kunci lain atau pilih kategori yang berbeda.'
-          : 'Coba kata kunci lain atau pilih kategori yang berbeda.';
-      }
-      renderPager();
+
+      return '' +
+        '<article class="tc-card' + (hasLink ? ' tc-card--link' : '') + '" data-cat="' + esc(c.cat) + '" data-concerns="' + esc(c.concerns) + '" data-search="' + esc(c.search) + '">' +
+          '<div class="tc-card__media">' +
+            '<img src="' + esc(c.img) + '" alt="' + esc(c.title + ' di SOZO Skin Clinic') + '" width="800" height="600" loading="lazy" decoding="async">' +
+          '</div>' +
+          badgeHtml +
+          '<div class="tc-card__body">' +
+            '<p class="tc-card__category">' + esc(c.label) + '</p>' +
+            '<h3 class="tc-card__title">' + titleHtml + '</h3>' +
+            '<p class="tc-card__meta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>' + esc(c.duration) + '</span></p>' +
+            '<div class="tc-card__footer">' +
+              '<p class="tc-card__price">' + esc(c.price) + '</p>' +
+              '<a href="' + esc(WA_URL) + '" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm btn--block tc-card__action" data-wa-src="organic"><svg class="btn__icon" aria-hidden="true" focusable="false"><use href="#tc-i-wa"></use></svg><span>Buat Jadwal</span></a>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
     }
 
     function pageRange(current, total) {
-      // 1 … (current-1) current (current+1) … total
       var out = [];
       var last = 0;
       for (var i = 1; i <= total; i++) {
@@ -1296,29 +1419,33 @@ if (!function_exists('sozo_tc_shortcode')) {
       return out;
     }
 
-    function pageButton(label, page, opts) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'tc-page' + (opts.arrow ? ' tc-page--arrow' : '');
-      b.textContent = label;
-      b.setAttribute('aria-label', opts.aria);
-      if (opts.current) b.setAttribute('aria-current', 'page');
-      if (opts.disabled) b.disabled = true;
-      b.addEventListener('click', function (e) {
-        // e.detail === 0: diklik lewat keyboard (Enter/Spasi), bukan mouse/tap
-        if (!opts.disabled && !opts.current) goToPage(page, e.detail === 0);
-      });
-      return b;
-    }
-
-    function renderPager() {
+    function renderFilterPager(totalPages) {
+      if (!pager) return;
       pager.textContent = '';
       if (totalPages <= 1) {
         pager.hidden = true;
         return;
       }
       pager.hidden = false;
-      pager.appendChild(pageButton('‹', state.page - 1, { arrow: true, aria: 'Halaman sebelumnya', disabled: state.page === 1 }));
+
+      function mkBtn(label, targetPage, opts) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tc-page' + (opts.arrow ? ' tc-page--arrow' : '');
+        b.textContent = label;
+        b.setAttribute('aria-label', opts.aria);
+        if (opts.current) b.setAttribute('aria-current', 'page');
+        if (opts.disabled) b.disabled = true;
+        b.addEventListener('click', function () {
+          if (opts.disabled || opts.current) return;
+          state.page = targetPage;
+          renderFiltered();
+          scrollToCatalog();
+        });
+        return b;
+      }
+
+      pager.appendChild(mkBtn('‹', state.page - 1, { arrow: true, aria: 'Halaman sebelumnya', disabled: state.page === 1 }));
       pageRange(state.page, totalPages).forEach(function (p) {
         if (p === '…') {
           var dots = document.createElement('span');
@@ -1327,10 +1454,10 @@ if (!function_exists('sozo_tc_shortcode')) {
           dots.textContent = '…';
           pager.appendChild(dots);
         } else {
-          pager.appendChild(pageButton(String(p), p, { aria: 'Halaman ' + p, current: p === state.page }));
+          pager.appendChild(mkBtn(String(p), p, { aria: 'Halaman ' + p, current: p === state.page }));
         }
       });
-      pager.appendChild(pageButton('›', state.page + 1, { arrow: true, aria: 'Halaman berikutnya', disabled: state.page === totalPages }));
+      pager.appendChild(mkBtn('›', state.page + 1, { arrow: true, aria: 'Halaman berikutnya', disabled: state.page === totalPages }));
     }
 
     function scrollToCatalog() {
@@ -1338,30 +1465,52 @@ if (!function_exists('sozo_tc_shortcode')) {
       catalog.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     }
 
-    function goToPage(page, fromKeyboard) {
-      state.page = Math.min(Math.max(1, page), totalPages);
-      render();
-      syncUrl(true);
-      scrollToCatalog();
-      // Pengguna keyboard: fokus pindah ke kartu pertama halaman baru, karena tombol
-      // yang tadi diklik sudah dibuat ulang. Untuk mouse/tap tidak, supaya kartu
-      // tidak tampil ber-outline (:focus-within).
-      if (fromKeyboard) {
-        var first = cards.filter(function (c) { return !c.hidden; })[0];
-        var target = first && (first.querySelector('.tc-card__title a') || first.querySelector('a'));
-        if (target) target.focus({ preventScroll: true });
+    function restoreServerView() {
+      grid.innerHTML = initialGridHtml;
+      if (count) count.textContent = initialCountText;
+      if (empty) empty.hidden = true;
+      if (pager) {
+        pager.innerHTML = initialPagerHtml;
+        pager.hidden = !initialPagerHtml.trim();
       }
     }
 
-    // Filter apa pun selalu kembali ke halaman 1 dan menghapus ?halaman
-    function applyFilter() {
-      state.page = 1;
-      render();
-      syncUrl(false);
+    function renderFiltered() {
+      if (!isFiltered()) {
+        restoreServerView();
+        return;
+      }
+      var matched = allItems.filter(matches);
+      var total = matched.length;
+      var totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      if (state.page > totalPages) state.page = totalPages;
+
+      var start = (state.page - 1) * PAGE_SIZE;
+      var end = start + PAGE_SIZE;
+      var slice = matched.slice(start, end);
+
+      grid.innerHTML = slice.map(buildCardHtml).join('');
+      if (count) {
+        count.textContent = total
+          ? 'Menampilkan ' + (start + 1) + '–' + Math.min(end, total) + ' dari ' + total + ' treatment'
+          : '';
+      }
+      if (empty) empty.hidden = total !== 0;
+      if (!total && emptyDesc) {
+        emptyDesc.textContent = state.q
+          ? 'Tidak ada treatment untuk "' + input.value.trim() + '". Coba kata kunci lain atau pilih kategori yang berbeda.'
+          : 'Coba kata kunci lain atau pilih kategori yang berbeda.';
+      }
+      renderFilterPager(totalPages);
     }
 
-    // ---------- Filter UI ----------
+    function applyFilter() {
+      state.page = 1;
+      renderFiltered();
+    }
+
     function renderFilterDesc(tab) {
+      if (!filterDesc || !tab) return;
       var desc = tab.getAttribute('data-desc');
       var link = tab.getAttribute('data-link');
       var title = tab.getAttribute('data-title');
@@ -1385,13 +1534,15 @@ if (!function_exists('sozo_tc_shortcode')) {
     }
 
     var timer = null;
-    input.addEventListener('input', function () {
-      clearTimeout(timer);
-      timer = setTimeout(function () {
-        state.q = input.value.trim().toLowerCase();
-        applyFilter();
-      }, 120);
-    });
+    if (input) {
+      input.addEventListener('input', function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          state.q = input.value.trim().toLowerCase();
+          applyFilter();
+        }, 120);
+      });
+    }
 
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
@@ -1411,45 +1562,21 @@ if (!function_exists('sozo_tc_shortcode')) {
       });
     });
 
-    reset.addEventListener('click', function () {
-      input.value = '';
-      state = { q: '', concern: '', cat: 'all', page: 1 };
-      setPressed(chips, null);
-      setPressed(tabs, tabs[0]);
-      renderFilterDesc(tabs[0]);
-      applyFilter();
-      input.focus();
-    });
-
-    // Tombol back/forward browser
-    window.addEventListener('popstate', function () {
-      state.page = readPageFromUrl();
-      render();
-      scrollToCatalog();
-    });
-
-    // Layar diputar / di-resize melewati 768px: jumlah per halaman berubah.
-    // Pertahankan kartu pertama yang sedang terlihat, lalu hitung ulang nomor halamannya.
-    var lastSize = pageSize();
-    function onSizeChange() {
-      var size = pageSize();
-      if (size === lastSize) return;
-      var firstIndex = (state.page - 1) * lastSize;
-      lastSize = size;
-      state.page = Math.floor(firstIndex / size) + 1;
-      render();
-      syncUrl(false);
-    }
-    if (mobileQuery) {
-      if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', onSizeChange);
-      else if (mobileQuery.addListener) mobileQuery.addListener(onSizeChange);
+    if (reset) {
+      reset.addEventListener('click', function () {
+        if (input) input.value = '';
+        state = { q: '', concern: '', cat: 'all', page: 1 };
+        setPressed(chips, null);
+        if (tabs[0]) {
+          setPressed(tabs, tabs[0]);
+          renderFilterDesc(tabs[0]);
+        }
+        restoreServerView();
+        if (input) input.focus();
+      });
     }
 
     grid.classList.add('is-ready');
-    // Buka langsung di halaman dari URL; nilai di luar rentang dinormalkan
-    state.page = readPageFromUrl();
-    render();
-    syncUrl(false);
     return true;
   }
 
@@ -1464,6 +1591,7 @@ if (!function_exists('sozo_tc_shortcode')) {
 
   window.addEventListener('elementor/frontend/init', function () {
     if (window.elementorFrontend && window.elementorFrontend.hooks) {
+      window.elementorFrontend.hooks.addAction('frontend/element_ready/shortcode.default', run);
       window.elementorFrontend.hooks.addAction('frontend/element_ready/html.default', run);
     }
   });
