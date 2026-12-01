@@ -1,0 +1,1173 @@
+<style>/* ==========================================================
+     CSS KHUSUS HERO SECTION (Elementor Safe)
+     ========================================================== */
+  .sozo-hero-section {
+    font-family: 'Poppins', sans-serif;
+    background: transparent; /* Diubah menjadi transparent agar menyatu dengan background Elementor */
+    padding: 80px 20px;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .sozo-hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .sozo-hero-content {
+    flex: 1;
+    max-width: 600px;
+  }
+
+  /* Breadcrumb Styling */
+  .sozo-breadcrumb {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+  }
+
+  .sozo-breadcrumb a {
+    color: #64748b;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .sozo-breadcrumb a:hover {
+    color: #1A2080;
+  }
+
+  .sozo-breadcrumb span.separator {
+    color: #cbd5e1;
+    font-size: 10px;
+  }
+
+  .sozo-breadcrumb span.current {
+    color: #1A2080;
+    font-weight: 600;
+  }
+
+  /* Typography */
+  .sozo-hero-content h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.2;
+    color: #1A2080;
+    margin: 0 0 20px 0;
+    font-weight: 800;
+  }
+
+  .sozo-hero-content p {
+    font-size: clamp(16px, 2vw, 18px);
+    color: #475569;
+    line-height: 1.6;
+    margin: 0 0 35px 0;
+  }
+
+  /* Button Styling */
+  .sozo-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1A2080;
+    color: #ffffff !important;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 2px solid #1A2080;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(26, 32, 128, 0.2);
+  }
+
+  .sozo-hero-btn:hover {
+    background-color: transparent;
+    color: #1A2080 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(26, 32, 128, 0.15);
+  }
+
+  .sozo-hero-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+
+  /* Image Area */
+  .sozo-hero-image {
+    flex: 1;
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  }
+
+  .sozo-hero-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 991px) {
+    .sozo-hero-container {
+      flex-direction: column;
+      text-align: center;
+    }
+    .sozo-hero-content {
+      max-width: 100%;
+    }
+    .sozo-breadcrumb {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .sozo-hero-section {
+      padding: 50px 15px;
+    }
+    .sozo-hero-image {
+      border-radius: 16px;
+    }
+  }</style><section class="sozo-hero-section"><div class="sozo-hero-container"><div class="sozo-hero-content"><nav class="sozo-breadcrumb" aria-label="breadcrumb">
+<a href="/">Home</a>
+<span class="separator">►</span>
+<a href="/treatment">Treatment</a>
+<span class="separator">►</span>
+<span class="current">Laser Treatment</span></nav><h1>Solusi Laser Wajah dan Tubuh Terbaik untuk Kulit Glowing & Bebas Noda</h1><p>Kembalikan kepercayaan diri Anda dengan teknologi laser tercanggih. Aman, ditangani dokter ahli, dan hasil terlihat sejak treatment pertama.</p>
+<a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Laser%20di%20Sozo%20%5Bsrc%3AORG-Laser%5D" 
+         target="_blank" 
+         rel="noopener noreferrer" 
+         class="sozo-hero-btn">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+          <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+        </svg>
+Reservasi Sekarang
+</a></div><div class="sozo-hero-image">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2023/11/laser-asset9.webp" decoding="async" alt="Solusi Laser Wajah dan Tubuh Terbaik di Sozo Skin Clinic" loading="lazy"></div></div>
+
+<style>/* ==========================================================
+     CSS KHUSUS PROBLEM SECTION (Elementor Safe)
+     ========================================================== */
+  .sozo-prob-section {
+    font-family: 'Poppins', sans-serif;
+    background: transparent; 
+    padding: 80px 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .sozo-prob-container {
+    max-width: 900px; /* Dipersempit sedikit agar 2 kolom terlihat proporsional */
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .sozo-prob-header h2 {
+    font-size: clamp(28px, 4vw, 36px);
+    color: #1A2080;
+    margin: 0 0 40px 0;
+    font-weight: 700;
+  }
+
+  /* Grid Styling - Diubah menjadi 2 kolom untuk 4 item */
+  .sozo-prob-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  /* Compact Card Design */
+  .sozo-prob-card {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    text-align: left;
+  }
+
+  .sozo-prob-card:hover {
+    border-color: #1A2080;
+    box-shadow: 0 10px 20px rgba(26, 32, 128, 0.1);
+    transform: translateY(-3px);
+  }
+
+  .sozo-prob-icon {
+    width: 45px;
+    height: 45px;
+    background: #F0F4F8;
+    color: #1A2080;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    transition: background 0.3s ease;
+  }
+
+  .sozo-prob-card:hover .sozo-prob-icon {
+    background: #1A2080;
+    color: #ffffff;
+  }
+
+  .sozo-prob-card h3 {
+    font-size: 16px;
+    color: #1e293b;
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* Footer Section */
+  .sozo-prob-footer {
+    max-width: 700px;
+    margin: 0 auto;
+    padding-top: 20px;
+    border-top: 1px solid #E2E8F0;
+  }
+
+  .sozo-prob-footer p {
+    font-size: 16px;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0 0 24px 0;
+    font-style: italic;
+  }
+
+  .sozo-prob-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1A2080;
+    color: #ffffff !important;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(26, 32, 128, 0.2);
+  }
+
+  .sozo-prob-btn:hover {
+    background-color: #ffffff;
+    color: #1A2080 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(26, 32, 128, 0.25);
+    border: 1px solid #1A2080;
+  }
+
+  .sozo-prob-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 767px) {
+    .sozo-prob-section {
+      padding: 60px 15px;
+    }
+    .sozo-prob-grid {
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+    .sozo-prob-card {
+      padding: 15px 20px;
+    }
+  }</style><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><section class="sozo-prob-section"><div class="sozo-prob-container"><div class="sozo-prob-header"><h2>Masalah Kulit yang Menghambat Kepercayaan Diri Anda?</h2></div><div class="sozo-prob-grid"><div class="sozo-prob-card"><div class="sozo-prob-icon"><i class="fa-solid fa-clock-rotate-left"></i></div><h3>Bekas jerawat yang membandel?</h3></div><div class="sozo-prob-card"><div class="sozo-prob-icon"><i class="fa-solid fa-circle-half-stroke"></i></div><h3>Flek hitam atau pigmentasi (Melasma)?</h3></div><div class="sozo-prob-card"><div class="sozo-prob-icon"><i class="fa-solid fa-braille"></i></div><h3>Pori-pori besar dan tekstur kulit tidak rata?</h3></div><div class="sozo-prob-card"><div class="sozo-prob-icon"><i class="fa-solid fa-cloud"></i></div><h3>Kulit kusam yang tampak lelah?</h3></div></div><div class="sozo-prob-footer"><p>Jika Anda mengalami salah satu tanda di atas, ini bisa menjadi indikasi masalah kulit yang perlu ditangani sejak dini.</p>
+<a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Laser%20di%20Sozo%20%5Bsrc%3AORG-Laser%5D" 
+         target="_blank" 
+         rel="noopener noreferrer" 
+         class="sozo-prob-btn">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+          <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+        </svg>
+Konsultasi Sekarang
+</a></div></div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><style>/* ==========================================================
+     GLOBAL VARIABLES (Elementor Safe)
+     ========================================================== */
+  :root {
+    --sozo-primary: #1A2080;
+    --sozo-text-dark: #1e293b;
+    --sozo-text-muted: #475569;
+    --sozo-bg-card: #ffffff;
+    --sozo-border: #E2E8F0;
+  }
+
+  /* ==========================================================
+     SECTION 3: ABOUT TREATMENT
+     ========================================================== */
+  .sozo-about-section {
+    font-family: 'Poppins', sans-serif;
+    background: transparent;
+    padding: 80px 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .sozo-about-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+  }
+
+  .sozo-about-image {
+    flex: 1;
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  }
+
+  .sozo-about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .sozo-about-content {
+    flex: 1;
+  }
+
+  .sozo-about-content h2 {
+    font-size: clamp(28px, 4vw, 36px);
+    color: var(--sozo-primary);
+    margin: 0 0 24px 0;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .sozo-about-content p {
+    font-size: 16px;
+    color: var(--sozo-text-muted);
+    margin: 0 0 20px 0;
+    line-height: 1.8;
+  }
+
+  .sozo-about-content p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ==========================================================
+     MOBILE RESPONSIVE
+     ========================================================== */
+  @media (max-width: 991px) {
+    .sozo-about-container {
+      flex-direction: column;
+      text-align: center;
+      gap: 40px;
+    }
+    .sozo-about-image {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .sozo-about-section {
+      padding: 50px 15px;
+    }
+  }</style><section class="sozo-about-section"><div class="sozo-about-container"><div class="sozo-about-image">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/12/ruang-treatment-klinik-kecantikan-terdekat-sozo-skin-clinic.webp" decoding="async" alt="Laser Treatment di Sozo Skin Clinic"></div><div class="sozo-about-content"><h2>Solusi Meremajakan Kulit dengan Laser Treatment</h2><p>Apakah Anda merasa skincare harian saja tidak cukup untuk menghilangkan noda hitam atau tekstur kulit yang tidak rata? Laser treatment adalah solusi non-invasif paling efektif di dunia estetika saat ini untuk meremajakan kulit secara mendalam.</p><p>Laser wajah di Sozo Skin bekerja dengan cara menstimulasi produksi kolagen alami dan memperbaiki sel kulit yang rusak tanpa memerlukan waktu pemulihan (downtime) yang lama. Mulai dari teknologi Pico Laser hingga Nano Laser, kami berkomitmen memberikan perawatan kelas dunia yang tidak hanya memperbaiki penampilan, tetapi juga meningkatkan kesehatan kulit Anda dari dalam.</p></div></div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><style>/* ==========================================================
+     SOZO CLINIC - E-COMMERCE STYLE COMPACT UI (Laser Treatment)
+     ========================================================== */
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+  #sz-laser-catalog {
+    font-family: 'Poppins', sans-serif !important;
+    background-color: transparent;
+    padding: 60px 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    color: #1f2937;
+  }
+
+  #sz-laser-catalog * {
+    box-sizing: border-box;
+  }
+
+  /* Header Section */
+  .sz-laser-header {
+    text-align: center;
+    margin-bottom: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .sz-laser-header h2 {
+    font-size: clamp(24px, 4vw, 32px) !important;
+    font-weight: 800 !important;
+    color: #1A2080 !important;
+    margin: 0 0 12px 0 !important;
+    line-height: 1.3 !important;
+  }
+  .sz-laser-header p {
+    color: #475569 !important;
+    font-size: 1rem !important;
+    margin: 0 auto !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Grid Layout (3 Columns Desktop) */
+  .sz-laser-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  /* Compact Card Design */
+  .sz-laser-card {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #f3f4f6;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .sz-laser-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(26,32,128,0.08);
+    border-color: #e5e7eb;
+  }
+
+  /* Image Wrap */
+  .sz-card-img {
+    position: relative;
+    aspect-ratio: 4/3; 
+    background: #f0f4f8;
+    overflow: hidden;
+  }
+  .sz-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .sz-laser-card:hover .sz-card-img img {
+    transform: scale(1.05);
+  }
+
+  /* Card Content */
+  .sz-card-body {
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+  
+  .sz-card-title {
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    color: #1A2080 !important;
+    margin: 0 0 8px 0 !important;
+    line-height: 1.3 !important;
+    text-transform: capitalize;
+  }
+
+  /* Expandable Description */
+  .sz-card-desc {
+    font-size: 0.85rem !important;
+    color: #475569 !important;
+    margin: 0 0 4px 0 !important; 
+    line-height: 1.6 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Batas 2 Baris */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  .sz-card-desc.expanded {
+    -webkit-line-clamp: unset; 
+  }
+  
+  /* Read More Button */
+  .sz-read-more-btn {
+    font-size: 0.75rem;
+    color: #1A2080;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 16px;
+    display: inline-block;
+    transition: color 0.2s;
+  }
+  .sz-read-more-btn:hover {
+    color: #12165c;
+    text-decoration: underline;
+  }
+
+  /* Pricing Area */
+  .sz-price-wrapper {
+    margin-top: auto;
+    border-top: 1px dashed #e5e7eb;
+    padding-top: 16px;
+    margin-bottom: 16px;
+  }
+  .sz-price-label {
+    display: block;
+    font-size: 0.75rem;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .sz-price-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sz-price-main {
+    font-size: 1.25rem !important;
+    font-weight: 800 !important;
+    color: #1A2080 !important;
+    line-height: 1 !important;
+  }
+
+  /* Buttons */
+  .sz-btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sz-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px !important;
+    border-radius: 50px !important; 
+    font-family: inherit !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+    line-height: 1.4 !important;
+    box-sizing: border-box;
+    text-align: center;
+  }
+  .sz-btn-primary {
+    background-color: #1A2080 !important;
+    color: #ffffff !important;
+    border: 2px solid #1A2080 !important;
+  }
+  .sz-btn-primary:hover {
+    background-color: #ffffff !important;
+    color: #1A2080 !important;
+  }
+  .sz-btn-primary i {
+    margin-right: 6px;
+  }
+  .sz-btn-outline {
+    background-color: #ffffff !important;
+    color: #1A2080 !important;
+    border: 2px solid #1A2080 !important;
+  }
+  .sz-btn-outline:hover {
+    background-color: #1A2080 !important;
+    color: #ffffff !important;
+  }
+
+  /* ==========================================================
+     MOBILE RESPONSIVE (2 Columns)
+     ========================================================== */
+  @media (max-width: 992px) {
+    .sz-laser-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  }
+
+  @media (max-width: 768px) {
+    #sz-laser-catalog { padding: 40px 12px; }
+    .sz-laser-grid { gap: 12px; }
+    .sz-laser-header { margin-bottom: 32px; }
+    .sz-laser-header h2 { font-size: 1.5rem !important; }
+    .sz-laser-header p { font-size: 0.9rem !important; }
+    
+    .sz-card-body { padding: 12px; }
+    .sz-card-title { font-size: 0.9rem !important; margin-bottom: 6px !important; line-height: 1.2 !important; }
+    .sz-card-desc { font-size: 0.75rem !important; }
+    .sz-read-more-btn { font-size: 0.7rem; margin-bottom: 12px; }
+    
+    .sz-price-wrapper { padding-top: 12px; margin-bottom: 12px; }
+    .sz-price-main { font-size: 1.05rem !important; }
+    
+    .sz-btn { padding: 10px 4px !important; font-size: 0.75rem !important; }
+  }
+
+  @media (max-width: 375px) {
+    .sz-price-main { font-size: 0.95rem !important; }
+    .sz-btn { font-size: 0.65rem !important; padding: 8px 4px !important; }
+  }</style><div id="sz-laser-catalog"><div class="sz-laser-header"><h2>Pilihan Laser Treatment yang Sesuai Dengan Kebutuhan Kulit Anda</h2><p>Miliki kulit yang lebih cerah, bersih dan juga sehat dengan berbagai pilihan laser treatment di Sozo!</p></div><div class="sz-laser-grid"><article class="sz-laser-card"><div class="sz-card-img">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Refreshment-Laser-Treatment_Nano-Laser.webp" decoding="async" alt="Nano Laser" loading="lazy"></div><div class="sz-card-body"><h3 class="sz-card-title">Nano Laser</h3><p class="sz-card-desc">Menggunakan laser Q-switched NdYag. Mengatasi masalah pigmentasi dan meremajakan kulit untuk wajah yang lebih cerah.</p>
+<span class="sz-read-more-btn">Baca selengkapnya</span><div class="sz-price-wrapper">
+<span class="sz-price-label">Mulai dari</span><div class="sz-price-row">
+<span class="sz-price-main">Rp 1.199.000</span></div></div><div class="sz-btn-group">
+<a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Laser%20di%20Sozo%20%5Bsrc%3AORG-Laser%5D" target="_blank" class="sz-btn sz-btn-primary"><i class="fab fa-whatsapp"></i> Reservasi Sekarang</a>
+<a href="https://sozoskinclinic.com/skin-treatment/laser-treatment/nano-laser-treatment/" class="sz-btn sz-btn-outline">Lihat Selengkapnya</a></div></div></article><article class="sz-laser-card"><div class="sz-card-img">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Refreshment-Laser-Treatment_Pico-Laser.webp" decoding="async" alt="Pico Laser" loading="lazy"></div><div class="sz-card-body"><h3 class="sz-card-title">Pico Laser</h3><p class="sz-card-desc">Menggunakan teknologi picosecond, efektif mengatasi pigmentasi, meratakan warna kulit, melasma, atau tanda lahir.</p>
+<span class="sz-read-more-btn">Baca selengkapnya</span><div class="sz-price-wrapper">
+<span class="sz-price-label">Mulai dari</span><div class="sz-price-row">
+<span class="sz-price-main">Rp 1.199.000</span></div></div><div class="sz-btn-group">
+<a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Laser%20di%20Sozo%20%5Bsrc%3AORG-Laser%5D" target="_blank" class="sz-btn sz-btn-primary"><i class="fab fa-whatsapp"></i> Reservasi Sekarang</a>
+<a href="https://sozoskinclinic.com/skin-treatment/laser-treatment/pico-laser-treatment/" class="sz-btn sz-btn-outline">Lihat Selengkapnya</a></div></div></article><article class="sz-laser-card"><div class="sz-card-img">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Refreshment-Laser-Treatment_Laser-CO2.webp" decoding="async" alt="Laser Co2" loading="lazy"></div><div class="sz-card-body"><h3 class="sz-card-title">Laser CO2</h3><p class="sz-card-desc">Memanfaatkan sinar laser dan CO2. Memperbaiki kulit bopeng, kasar, dan pori-pori besar melalui resurfacing kulit.</p>
+<span class="sz-read-more-btn">Baca selengkapnya</span><div class="sz-price-wrapper">
+<span class="sz-price-label">Mulai dari</span><div class="sz-price-row">
+<span class="sz-price-main">Rp 1.199.000</span></div></div><div class="sz-btn-group">
+<a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Laser%20di%20Sozo%20%5Bsrc%3AORG-Laser%5D" target="_blank" class="sz-btn sz-btn-primary"><i class="fab fa-whatsapp"></i> Reservasi Sekarang</a>
+<a href="https://sozoskinclinic.com/skin-treatment/laser-treatment/laser-co2-treatment/" class="sz-btn sz-btn-outline">Lihat Selengkapnya</a></div></div></article><article class="sz-laser-card"><div class="sz-card-img">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Refreshment-Laser-Treatment_Pink-Lips.webp" decoding="async" alt="Pink Lips" loading="lazy"></div><div class="sz-card-body"><h3 class="sz-card-title">Pink Lips Laser</h3><p class="sz-card-desc">Dapatkan bibir pink alami dan atasi masalah bibir yang menghitam atau kering, sekaligus meregenerasi sel kulit bibir.</p>
+<span class="sz-read-more-btn">Baca selengkapnya</span><div class="sz-price-wrapper">
+<span class="sz-price-label">Mulai dari</span><div class="sz-price-row">
+<span class="sz-price-main">Rp 499.000</span></div></div><div class="sz-btn-group">
+<a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Laser%20di%20Sozo%20%5Bsrc%3AORG-Laser%5D" target="_blank" class="sz-btn sz-btn-primary"><i class="fab fa-whatsapp"></i> Reservasi Sekarang</a>
+<a href="https://sozoskinclinic.com/skin-treatment/laser-treatment/pink-lips-laser-treatment/" class="sz-btn sz-btn-outline">Lihat Selengkapnya</a></div></div></article><article class="sz-laser-card"><div class="sz-card-img">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Refreshment-Laser-Treatment_Tatto-Laser.webp" decoding="async" alt="Laser Tattoo Removal" loading="lazy"></div><div class="sz-card-body"><h3 class="sz-card-title">Laser Tattoo Removal</h3><p class="sz-card-desc">Menggunakan teknologi pico laser canggih untuk memudarkan dan menghapus tato pada kulit secara efektif dan aman.</p>
+<span class="sz-read-more-btn">Baca selengkapnya</span><div class="sz-price-wrapper">
+<span class="sz-price-label">Mulai dari</span><div class="sz-price-row">
+<span class="sz-price-main">Rp 499.000</span></div></div><div class="sz-btn-group">
+<a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Laser%20di%20Sozo%20%5Bsrc%3AORG-Laser%5D" target="_blank" class="sz-btn sz-btn-primary"><i class="fab fa-whatsapp"></i> Reservasi Sekarang</a>
+<a href="https://sozoskinclinic.com/skin-treatment/laser-treatment/laser-tattoo-removal-treatment/" class="sz-btn sz-btn-outline">Lihat Selengkapnya</a></div></div></article><article class="sz-laser-card"><div class="sz-card-img">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Refreshment-Laser-Treatment_Nano-Laser.webp" decoding="async" alt="Laser Rejuve" loading="lazy"></div><div class="sz-card-body"><h3 class="sz-card-title">Laser Rejuve</h3><p class="sz-card-desc">Perawatan laser untuk meremajakan kulit, menstimulasi kolagen, dan menyamarkan garis halus agar kulit tampak lebih muda.</p>
+<span class="sz-read-more-btn">Baca selengkapnya</span><div class="sz-price-wrapper">
+<span class="sz-price-label">Mulai dari</span><div class="sz-price-row">
+<span class="sz-price-main">Rp 1.199.000</span></div></div><div class="sz-btn-group">
+<a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Laser%20di%20Sozo%20%5Bsrc%3AORG-Laser%5D" target="_blank" class="sz-btn sz-btn-primary"><i class="fab fa-whatsapp"></i> Reservasi Sekarang</a>
+<a href="https://sozoskinclinic.com/skin-treatment/laser-treatment/laser-rejuve-treatment/" class="sz-btn sz-btn-outline">Lihat Selengkapnya</a></div></div></article></div></div><script>(function(){function initLaserApp(){const readMoreBtns=document.querySelectorAll('#sz-laser-catalog .sz-read-more-btn');if(readMoreBtns.length>0){readMoreBtns.forEach(btn=>{const newBtn=btn.cloneNode(!0);btn.parentNode.replaceChild(newBtn,btn);newBtn.addEventListener('click',function(e){e.preventDefault();const descEl=this.previousElementSibling;if(descEl.classList.contains('expanded')){descEl.classList.remove('expanded');this.innerText='Baca selengkapnya'}else{descEl.classList.add('expanded');this.innerText='Lebih sedikit'}})})}}
+initLaserApp();document.addEventListener('DOMContentLiteSpeedLoaded',initLaserApp);if(typeof window!=='undefined'){window.addEventListener('elementor/frontend/init',function(){if(elementorFrontend&&elementorFrontend.hooks){elementorFrontend.hooks.addAction('frontend/element_ready/html.default',initLaserApp)}});setTimeout(initLaserApp,1000);setTimeout(initLaserApp,2000)}})()</script>
+
+<style>/* ==========================================================
+     CSS KHUSUS BEFORE-AFTER SECTION (Elementor Safe)
+     ========================================================== */
+  .sozo-ba-section {
+    font-family: 'Poppins', sans-serif;
+    background: transparent;
+    padding: 80px 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .sozo-ba-container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .sozo-ba-header {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 50px auto;
+  }
+
+  .sozo-ba-header h2 {
+    font-size: clamp(28px, 4vw, 36px);
+    color: #1A2080;
+    margin: 0 0 16px 0;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .sozo-ba-header p {
+    font-size: 16px;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Grid Styling */
+  .sozo-ba-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+
+  /* Card / Image Wrapper */
+  .sozo-ba-card {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    position: relative;
+    background-color: #ffffff;
+    border: 1px solid #E2E8F0;
+  }
+
+  .sozo-ba-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  /* Hover effect for a premium feel */
+  .sozo-ba-card:hover img {
+    transform: scale(1.03);
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 767px) {
+    .sozo-ba-section { 
+      padding: 60px 15px; 
+    }
+    .sozo-ba-grid { 
+      grid-template-columns: 1fr; 
+      gap: 20px; 
+    }
+    .sozo-ba-header { 
+      margin-bottom: 35px; 
+    }
+    .sozo-ba-card {
+      border-radius: 16px;
+    }
+  }</style><section class="sozo-ba-section"><div class="sozo-ba-container"><div class="sozo-ba-header"><h2>Hasil Nyata Pasien Laser Treatment di SOZO</h2><p>Hasil laser treatment di Sozo Skin membuat kondisi kulit pasien menjadi lebih sehat, glowing, dan bebas noda. Sekarang giliran Anda untuk merasakan hasilnya!</p></div><div class="sozo-ba-grid"><div class="sozo-ba-card">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Refreshment-Laser-Treatment_Before-After-1.webp" decoding="async" alt="Hasil Nyata Before After Laser Treatment Sozo Skin Clinic 1" loading="lazy"></div><div class="sozo-ba-card">
+<img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Refreshment-Laser-Treatment_Before-After-2.webp" decoding="async" alt="Hasil Nyata Before After Laser Treatment Sozo Skin Clinic 2" loading="lazy"></div></div></div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><style>/* ==========================================================
+     CSS KHUSUS MANFAAT & KEUNGGULAN (Elementor Safe)
+     ========================================================== */
+  .sozo-benefit-section {
+    font-family: 'Poppins', sans-serif;
+    background: transparent;
+    padding: 80px 20px 40px 20px; 
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .sozo-benefit-container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .sozo-benefit-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+  }
+
+  .sozo-benefit-header h2 {
+    font-size: clamp(28px, 4vw, 36px);
+    color: #1A2080;
+    margin: 0 0 16px 0;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .sozo-benefit-header p {
+    font-size: 16px;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Grid Layout Manfaat */
+  .sozo-benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+
+  /* Card Styling Manfaat */
+  .sozo-benefit-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 1px solid #E2E8F0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .sozo-benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(26, 32, 128, 0.1);
+    border-color: #1A2080;
+  }
+
+  .sozo-benefit-card h3 {
+    font-size: 24px;
+    color: #1A2080;
+    margin: 0 0 25px 0;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .sozo-benefit-card h3 i {
+    background: #F0F4F8;
+    color: #1A2080;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 20px;
+  }
+
+  .sozo-benefit-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .sozo-benefit-list li {
+    font-size: 15px;
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .sozo-benefit-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  .sozo-benefit-list li i {
+    color: #1A2080;
+    font-size: 16px;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  /* ==========================================================
+     CSS KHUSUS TIPS SLIDER (Elementor Safe)
+     ========================================================== */
+  .sozo-tips-section {
+    font-family: 'Poppins', sans-serif;
+    background: transparent;
+    padding: 40px 20px 80px 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .sozo-tips-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    overflow: hidden; 
+  }
+
+  .sozo-tips-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .sozo-tips-header h2 {
+    font-size: clamp(24px, 3.5vw, 32px);
+    color: #1A2080;
+    margin: 0;
+    font-weight: 700;
+  }
+
+  /* CSS Only Horizontal Slider */
+  .sozo-tips-slider {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 10px 10px 30px 10px; 
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #1A2080 #E2E8F0;
+  }
+
+  .sozo-tips-slider::-webkit-scrollbar {
+    height: 6px;
+  }
+  .sozo-tips-slider::-webkit-scrollbar-track {
+    background: #E2E8F0;
+    border-radius: 10px;
+  }
+  .sozo-tips-slider::-webkit-scrollbar-thumb {
+    background-color: #1A2080;
+    border-radius: 10px;
+  }
+
+  .sozo-tip-card {
+    min-width: 280px;
+    max-width: 300px;
+    flex: 0 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border: 1px solid #E2E8F0;
+    scroll-snap-align: start; 
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .sozo-tip-card:hover {
+    transform: translateY(-5px);
+    border-color: #1A2080;
+  }
+
+  .sozo-tip-icon {
+    width: 50px;
+    height: 50px;
+    background: #F0F4F8;
+    color: #1A2080;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .sozo-tip-card .step {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .sozo-tip-card p {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ==========================================================
+     CSS KHUSUS FAQ SECTION (Elementor Safe)
+     ========================================================== */
+  .sozo-faq-section {
+    font-family: 'Poppins', sans-serif;
+    background: transparent;
+    padding: 80px 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .sozo-faq-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .sozo-faq-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .sozo-faq-header h2 {
+    font-size: clamp(28px, 4vw, 36px);
+    color: #1A2080;
+    margin: 0 0 16px 0;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .sozo-faq-header p {
+    font-size: 16px;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Accordion Styling */
+  .sozo-faq-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .sozo-faq-item {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .sozo-faq-item:hover {
+    border-color: #1A2080;
+    box-shadow: 0 4px 15px rgba(26, 32, 128, 0.05);
+  }
+
+  .sozo-faq-item summary {
+    padding: 20px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: color 0.3s ease;
+  }
+
+  .sozo-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sozo-faq-item summary::after {
+    content: '\f067'; 
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: #1A2080;
+    font-size: 16px;
+    transition: transform 0.3s ease;
+  }
+
+  .sozo-faq-item[open] summary {
+    color: #1A2080;
+    border-bottom: 1px solid #F1F5F9;
+  }
+
+  .sozo-faq-item[open] summary::after {
+    content: '\f068'; 
+    transform: rotate(180deg);
+  }
+
+  .sozo-faq-content {
+    padding: 20px 24px;
+    color: #475569;
+    font-size: 15px;
+    line-height: 1.7;
+    background-color: #FAFAFA;
+  }
+
+  .sozo-faq-content p {
+    margin: 0 0 15px 0;
+  }
+
+  .sozo-faq-content p:last-child {
+    margin: 0;
+  }
+
+  /* ==========================================================
+     MOBILE RESPONSIVE SEMUA SECTION
+     ========================================================== */
+  @media (max-width: 991px) {
+    .sozo-benefit-card { padding: 30px; }
+  }
+
+  @media (max-width: 767px) {
+    /* Manfaat & Tips Responsive */
+    .sozo-benefit-section { padding: 50px 15px 20px 15px; }
+    .sozo-tips-section { padding: 20px 15px 50px 15px; }
+    .sozo-benefit-grid { grid-template-columns: 1fr; gap: 20px; }
+    .sozo-benefit-card { padding: 25px 20px; }
+    .sozo-benefit-card h3 { font-size: 20px; margin-bottom: 20px; }
+    .sozo-benefit-list li { font-size: 14px; margin-bottom: 12px; }
+    .sozo-tip-card { min-width: 250px; }
+    
+    /* FAQ Responsive */
+    .sozo-faq-section { padding: 60px 15px; }
+    .sozo-faq-item summary { padding: 16px 20px; font-size: 15px; }
+    .sozo-faq-content { padding: 16px 20px; font-size: 14px; }
+  }</style><section class="sozo-benefit-section"><div class="sozo-benefit-container"><div class="sozo-benefit-header"><h2>Manfaat & Keunggulan Laser Treatment di Sozo</h2><p>Laser Treatment di Sozo dapat membuat kulit menjadi lebih glowing, cerah dan halus karena menggunakan peralatan medis yang memiliki teknologi terbaik.</p></div><div class="sozo-benefit-grid"><div class="sozo-benefit-card"><h3><i class="fa-solid fa-sparkles"></i> Manfaat</h3><ul class="sozo-benefit-list"><li><i class="fa-solid fa-check-circle"></i> Mengatasi jerawat aktif serta menyamarkan bekas jerawat.</li><li><i class="fa-solid fa-check-circle"></i> Menghilangkan flek hitam atau noda bekas paparan sinar matahari.</li><li><i class="fa-solid fa-check-circle"></i> Mengencangkan kulit, sehingga tampak lebih muda dan kencang.</li><li><i class="fa-solid fa-check-circle"></i> Mengecilkan pori-pori besar serta memperbaiki tekstur kulit kasar.</li><li><i class="fa-solid fa-check-circle"></i> Mengangkat sel kulit mati, kulit wajah lebih cerah alami.</li></ul></div><div class="sozo-benefit-card"><h3><i class="fa-solid fa-star"></i> Keunggulan</h3><ul class="sozo-benefit-list"><li><i class="fa-solid fa-shield-check"></i> Laser premium dengan harga terjangkau.</li><li><i class="fa-solid fa-shield-check"></i> Menggunakan teknologi Nd:YAG sebagai salah satu teknologi laser terbaik.</li><li><i class="fa-solid fa-shield-check"></i> Dilakukan langsung oleh dokter profesional.</li><li><i class="fa-solid fa-shield-check"></i> Perawatan nyaman dan tanpa rasa sakit.</li><li><i class="fa-solid fa-shield-check"></i> Bisa langsung beraktivitas lagi setelah perawatan.</li><li><i class="fa-solid fa-shield-check"></i> Improvement nyata dapat terlihat langsung dalam 1x treatment.</li></ul></div></div></div></section><section class="sozo-tips-section"><div class="sozo-tips-container"><div class="sozo-tips-header"><h2>Tips Sebelum dan Sesudah Laser Treatment</h2></div><div class="sozo-tips-slider"><div class="sozo-tip-card"><div class="sozo-tip-icon"><i class="fa-solid fa-ban"></i></div>
+<span class="step">Sebelum Treatment</span><p>Hentikan penggunaan krim dokter atau exfoliating skincare 24 jam sebelumnya.</p></div><div class="sozo-tip-card"><div class="sozo-tip-icon"><i class="fa-solid fa-pump-medical"></i></div>
+<span class="step">Setelah Treatment</span><p>Jangan gunakan krim dokter, make-up, dan facial scrub 24 jam setelah perawatan.</p></div><div class="sozo-tip-card"><div class="sozo-tip-icon"><i class="fa-solid fa-hand-dots"></i></div>
+<span class="step">Masa Pemulihan</span><p>Akan terjadi pengelupasan. Biarkan mengelupas secara alami dan jangan dikelupas menggunakan tangan.</p></div><div class="sozo-tip-card"><div class="sozo-tip-icon"><i class="fa-solid fa-sun"></i></div>
+<span class="step">Perlindungan</span><p>Selalu gunakan sunscreen (tabir surya) sebelum beraktivitas di luar ruangan.</p></div><div class="sozo-tip-card"><div class="sozo-tip-icon"><i class="fa-solid fa-calendar-check"></i></div>
+<span class="step">Jadwal Rutin</span><p>Lakukan penjadwalan treatment selanjutnya 4 minggu setelah treatment awal.</p></div><div class="sozo-tip-card"><div class="sozo-tip-icon"><i class="fa-solid fa-rotate-right"></i></div>
+<span class="step">Hasil Maksimal</span><p>Ulangi treatment 4-5 kali secara rutin untuk mendapatkan hasil yang lebih maksimal.</p></div></div></div></section><section class="sozo-faq-section"><div class="sozo-faq-container"><div class="sozo-faq-header"><h2>Pertanyaan Seputar Laser Treatment</h2><p>Temukan jawaban untuk pertanyaan yang paling sering diajukan oleh pasien kami.</p></div><div class="sozo-faq-wrapper">
+<details class="sozo-faq-item">
+<summary>Berapa biaya perawatan laser wajah di SOZO?</summary><div class="sozo-faq-content"><p>Biaya perawatan laser wajah di klinik kecantikan bervariasi tergantung pada jenis laser yang digunakan dan luas area perawatan.</p><p>Perawatan laser wajah di SOZO mulai dari <strong>Rp 499.000</strong> saja per titik. Efektif untuk menghilangkan bekas jerawat, kerutan, flek hitam, dan tanda penuaan.</p><p>Kami juga menawarkan potongan diskon Rp 100.000 dan metode cicilan bunga 0%. Ayo reservasi sekarang!</p></div>
+</details><details class="sozo-faq-item">
+<summary>Apakah perawatan laser wajah terasa sakit atau menyebabkan iritasi?</summary><div class="sozo-faq-content"><p>Perawatan laser wajah menggunakan energi cahaya untuk mengangkat sel kulit mati dan merangsang produksi kolagen, menghasilkan kulit wajah yang lebih halus dan cerah.</p><p>Prosedur ini <strong>tidak menimbulkan rasa sakit yang signifikan</strong> karena sebelum perawatan, dokter akan mengaplikasikan krim anestesi untuk mengurangi rasa tidak nyaman selama proses laser berlangsung.</p><p>Setelah perawatan, kulit dapat mengalami kemerahan, pembengkakan, iritasi ringan, serta pengelupasan dan kekeringan yang umumnya bersifat sementara dan bisa diatasi dengan perawatan lanjutan menggunakan krim pereda iritasi atau kortikosteroid dari dokter.</p><p>Singkatnya, perawatan laser wajah aman dan tidak menimbulkan rasa sakit berlebih berkat penggunaan obat bius topikal. Dengan prosedur yang tepat oleh dokter profesional, laser treatment memberikan hasil kulit yang lebih sehat dan bercahaya.</p></div>
+</details><details class="sozo-faq-item">
+<summary>Berapa lama waktu downtime (masa pemulihan) setelah laser wajah?</summary><div class="sozo-faq-content"><p>Waktu pemulihan (downtime) bervariasi tergantung pada jenis laser yang Anda pilih. Sebagian besar perawatan seperti Pico Laser dan Nano Laser memiliki downtime yang sangat minim (kemerahan ringan sekitar 1-3 hari). Anda umumnya dapat langsung kembali beraktivitas normal keesokan harinya, asalkan menggunakan tabir surya (sunscreen) secara rutin.</p></div>
+</details><details class="sozo-faq-item">
+<summary>Berapa kali saya harus melakukan laser treatment untuk melihat hasilnya?</summary><div class="sozo-faq-content"><p>Perbaikan kulit yang nyata biasanya sudah dapat terlihat langsung setelah 1 kali treatment pertama. Namun, untuk masalah kulit yang lebih spesifik seperti melasma membandel, bopeng, atau tato, dokter ahli kami umumnya merekomendasikan pengulangan treatment sekitar 4 hingga 5 kali dengan jarak waktu 3-4 minggu untuk hasil yang maksimal dan tuntas.</p></div>
+</details><details class="sozo-faq-item">
+<summary>Apakah laser wajah aman untuk kulit sensitif?</summary><div class="sozo-faq-content"><p>Ya, sangat aman. Di SOZO Skin Clinic, sebelum melakukan treatment, dokter ahli kami akan melakukan evaluasi dan analisis mendalam terhadap kondisi kulit Anda. Kami akan menyesuaikan jenis laser dan tingkat intensitas energi yang digunakan agar tetap efektif namun aman untuk kulit yang sensitif sekalipun.</p></div>
+</details><details class="sozo-faq-item">
+<summary>Apakah hasil dari perawatan laser bersifat permanen?</summary><div class="sozo-faq-content"><p>Laser treatment memberikan hasil jangka panjang yang sangat baik, terutama untuk menghilangkan bekas luka, bopeng, dan hiperpigmentasi. Meskipun demikian, kulit tetap mengalami proses penuaan alami dan bisa terpengaruh oleh paparan sinar matahari di masa depan. Perawatan rutin sesekali dan penggunaan skincare harian yang tepat disarankan untuk mempertahankan kulit glowing Anda.</p></div>
+</details><details class="sozo-faq-item">
+<summary>Kapan saya bisa kembali menggunakan makeup setelah perawatan?</summary><div class="sozo-faq-content"><p>Kami sangat menyarankan untuk menghindari penggunaan makeup selama 24 jam pertama setelah perawatan. Hal ini bertujuan untuk memberikan waktu bagi kulit Anda untuk bernapas dan memulihkan diri secara alami tanpa risiko pori-pori tersumbat. Setelah 24 jam, Anda dapat menggunakan riasan ringan dengan pastikan alat makeup dalam keadaan bersih.</p></div>
+</details></div></div></section><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Berapa biaya perawatan laser wajah di SOZO?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Biaya perawatan laser wajah di SOZO mulai dari Rp 499.000 saja per titik. Kami juga menawarkan potongan diskon Rp 100.000 dan metode cicilan bunga 0%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apakah perawatan laser wajah terasa sakit atau menyebabkan iritasi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Prosedur ini tidak menimbulkan rasa sakit yang signifikan karena menggunakan krim anestesi. Kemerahan sementara mungkin terjadi, namun aman dengan penanganan dokter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Berapa lama waktu downtime (masa pemulihan) setelah laser wajah?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Downtime sangat minim, biasanya hanya kemerahan ringan 1-3 hari. Anda dapat langsung beraktivitas normal keesokan harinya."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Berapa kali saya harus melakukan laser treatment untuk melihat hasilnya?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Perbaikan terlihat sejak treatment pertama. Namun untuk hasil optimal, disarankan pengulangan 4-5 kali dengan jarak 3-4 minggu."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apakah laser wajah aman untuk kulit sensitif?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ya, aman. Dokter akan melakukan evaluasi kulit dan menyesuaikan jenis laser serta intensitas energi yang paling cocok untuk kondisi kulit sensitif Anda."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apakah hasil dari perawatan laser bersifat permanen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hasilnya bertahan jangka panjang, terutama untuk bekas jerawat dan hiperpigmentasi. Penggunaan skincare rutin disarankan untuk mempertahankan hasilnya."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kapan saya bisa kembali menggunakan makeup setelah perawatan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hindari penggunaan makeup selama 24 jam pertama. Setelah 24 jam, Anda dapat menggunakan riasan ringan."
+      }
+    }
+  ]
+}</script>

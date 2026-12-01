@@ -146,7 +146,7 @@ Berikan data berikut ke AI sebelum meminta kode:
 - [x] **HIFU Treatment Hub** (`https://sozoskinclinic.com/hifu-treatment/`)
     - [x] Liftera HIFU (`https://sozoskinclinic.com/hifu-treatment/liftera-hifu/`) — Rp 699.000
     - [ ] Signature HIFU (`https://sozoskinclinic.com/hifu-treatment/signature-hifu/`) — *sub-treatment baru, schema belum dibuat*
-- [x] **Facial Treatment Hub** (`https://sozoskinclinic.com/skin-treatment/facial-treatment/`)
+- [x] **Facial Treatment Hub** (`https://sozoskinclinic.com/skin-treatment/facial-treatment/`) — 8 SKU, mulai Rp 149.000 (schema digabung di `index.html`)
     - [x] Signature Facial (`https://sozoskinclinic.com/skin-treatment/facial-treatment/signature-facial/`)
     - [x] Mini Facial (`https://sozoskinclinic.com/skin-treatment/facial-treatment/mini-facial-treatment/`)
     - [x] Acne Facial (`https://sozoskinclinic.com/skin-treatment/facial-treatment/acne-clear-facial/`)
@@ -166,7 +166,7 @@ Berikan data berikut ke AI sebelum meminta kode:
     - [x] Dazzling Glow Peel (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/dazling-glow-peel/`) — Rp 889.000
     - [x] Eternal Bloom Peel (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/eternal-bloom-peel/`) — Rp 599.000 (copy + FAQPage 10 pertanyaan diperbarui 2026-11-17)
     - [x] Korean LHALA Peel (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/korean-lhala-peel/`) — Rp 299.000
-- [x] **Laser Treatment Hub (Laser Wajah)** (`https://sozoskinclinic.com/skin-treatment/laser-treatment/`)
+- [x] **Laser Treatment Hub (Laser Wajah)** (`https://sozoskinclinic.com/skin-treatment/laser-treatment/`) — 6 SKU, mulai Rp 499.000 (schema digabung di `index.html`)
     - [x] Laser CO2 (`https://sozoskinclinic.com/skin-treatment/laser-treatment/laser-co2-treatment/`) — mulai Rp 499.000, 15 klinik (schema digabung di `index.html`)
     - [x] Laser Rejuve (`https://sozoskinclinic.com/skin-treatment/laser-treatment/laser-rejuve-treatment/`)
     - [x] Nano Laser (`https://sozoskinclinic.com/skin-treatment/laser-treatment/nano-laser-treatment/`)
