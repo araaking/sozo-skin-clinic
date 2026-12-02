@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preview Opsi 1 (Split Hero) — Acne Patch untuk Jerawat | Sozo Skin Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   MOCK NAVBAR SOZO (khusus preview contoh.html agar proporsi
+   lebar sejajar dengan website live)
+   ========================================================== */
+html, body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #41413E;
+}
+
+.demo-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #DFDBD4;
+}
+
+.demo-navbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    box-sizing: border-box;
+}
+
+.demo-logo {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #1A2080;
+    text-decoration: none;
+}
+
+.demo-logo span {
+    font-weight: 400;
+}
+
+.demo-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.demo-nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1A2080;
+    text-decoration: none;
+}
+
+.demo-nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: #1A2080;
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+@media (max-width: 900px) {
+    .demo-nav-links { display: none; }
+    .demo-navbar-inner { padding: 0 16px; height: 60px; }
+    .demo-nav-cta { min-height: 38px; padding: 0 14px; font-size: 12.5px; }
+}
+</style>
+
+<style id="sz-single-post-v2-css">
+/* ==========================================================
+   SOZO SKIN CLINIC - SINGLE POST (Design System V1.2)
+   OPSI 1: SPLIT HERO 2-KOLOM DI ATAS + 3 KOLOM DI BAWAH
+   ========================================================== */
+
+.sz-single-wrapper,
+.sz-related-section,
+.sz-mobile-cta-float,
+.sz-custom-wa-float {
+    /* Brand Colors (LOCKED) */
+    --color-brand-primary: #1A2080;
+    --color-brand-secondary: #D9C7B1;
+    --color-brand-almond: #E9DFD5;
+    --color-white: #FFFFFF;
+
+    /* Semantic Role Colors */
+    --color-text-primary: #171715;
+    --color-text-secondary: #41413E;
+    --color-text-muted: #777771;
+    --color-text-on-primary: #FFFFFF;
+    --color-border: #DFDBD4;
+    --color-border-strong: #C8C3BA;
+    --color-primary-hover: #151A6D;
+    --color-primary-subtle: rgba(26, 32, 128, 0.05);
+    --color-surface-warm: #F7F5F1;
+
+    /* Typography */
+    --font-family-primary: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --byline-gap: var(--space-1);
+    --text-body: 15px;
+    --text-body-sm: 14px;
+    --text-caption: 12px;
+    --text-label: 12px;
+    --leading-body: 1.65;
+    --leading-caption: 1.40;
+    --tracking-eyebrow: 0.12em;
+    --tracking-badge: 0.02em;
+
+    /* Spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 40px;
+    --space-8: 48px;
+    --space-9: 64px;
+
+    /* Layout Columns */
+    --sz-content-w: 740px;
+    --sz-toc-w: 232px;
+    --sz-sidebar-w: 232px;
+    --sz-layout-gap: 24px;
+    --container-max: 1280px;
+    --container-pad: 24px;
+
+    /* Shape & Elevation */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-full: 999px;
+    --shadow-sm: 0 2px 8px rgba(23, 23, 21, 0.04);
+    --shadow-md: 0 8px 24px rgba(23, 23, 21, 0.07);
+    --shadow-lg: 0 16px 40px rgba(23, 23, 21, 0.10);
+
+    /* Focus & Motion */
+    --focus-ring: 2px solid var(--color-brand-primary);
+    --focus-ring-inverse: 2px solid var(--color-white);
+    --focus-offset: 3px;
+    --duration-fast: 180ms;
+    --duration-card: 220ms;
+    --duration-media: 400ms;
+    --ease-standard: ease;
+
+    box-sizing: border-box !important;
+    font-family: var(--font-family-primary) !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.sz-single-wrapper *,
+.sz-single-wrapper *::before,
+.sz-single-wrapper *::after,
+.sz-related-section *,
+.sz-related-section *::before,
+.sz-related-section *::after,
+.sz-mobile-cta-float *,
+.sz-custom-wa-float * {
+    box-sizing: border-box !important;
+    font-family: var(--font-family-primary) !important;
+}
+
+/* ==========================================================
+   2. Main Wrapper & OPSI 1 SPLIT HERO
+   ========================================================== */
+
+.sz-single-wrapper {
+    width: 100% !important;
+    max-width: var(--container-max) !important;
+    margin: 0 auto !important;
+    padding: var(--space-5) var(--container-pad) var(--space-9) !important;
+    background-color: var(--color-white) !important;
+    color: var(--color-text-secondary) !important;
+    overflow-x: clip !important;
+}
+
+/* Split Hero 2-Kolom sejajar lebar penuh container (sama dengan LP Treatment Sozo) */
+.sz-hero-split {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr) !important;
+    gap: 32px !important;
+    align-items: center !important;
+    padding-bottom: var(--space-6) !important;
+    margin-bottom: var(--space-6) !important;
+    border-bottom: 1px solid var(--color-border) !important;
+}
+
+.sz-hero-split.sz-hero-no-img {
+    grid-template-columns: minmax(0, var(--sz-content-w)) !important;
+    justify-content: center !important;
+}
+
+.sz-single-header {
+    width: 100% !important;
+    margin: 0 !important;
+    text-align: left !important;
+}
+
+/* Breadcrumb (3 level: Blog / Kategori / Judul Artikel dengan CSS ellipsis) */
+.sz-breadcrumb {
+    margin: 0 0 14px 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+}
+
+.sz-breadcrumb-list {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: var(--space-2) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    font-size: 13px !important;
+    line-height: var(--leading-caption) !important;
+    min-width: 0 !important;
+}
+
+.sz-breadcrumb-list li {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: var(--space-2) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+}
+
+.sz-breadcrumb-list li:last-child {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+}
+
+.sz-breadcrumb-list li + li::before {
+    content: "/" !important;
+    color: var(--color-border-strong) !important;
+    flex-shrink: 0 !important;
+}
+
+.sz-breadcrumb a {
+    color: var(--color-text-muted) !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    transition: color var(--duration-fast) var(--ease-standard) !important;
+}
+
+.sz-breadcrumb a:hover {
+    color: var(--color-brand-primary) !important;
+}
+
+.sz-breadcrumb-current {
+    display: block !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    color: var(--color-brand-primary) !important;
+    font-weight: 600 !important;
+}
+
+/* Meta Top */
+.sz-single-meta-top {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    margin: 0 0 14px 0 !important;
+    font-size: 13px !important;
+    line-height: var(--leading-caption) !important;
+}
+
+.sz-single-meta-top .sz-cat-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 28px !important;
+    padding: 0 12px !important;
+    border-radius: var(--radius-full) !important;
+    background-color: var(--color-brand-almond) !important;
+    color: var(--color-brand-primary) !important;
+    font-size: var(--text-label) !important;
+    font-weight: 600 !important;
+    letter-spacing: var(--tracking-badge) !important;
+    text-decoration: none !important;
+    transition: background-color var(--duration-fast) var(--ease-standard) !important;
+}
+
+.sz-single-meta-top .sz-cat-link:hover {
+    background-color: var(--color-brand-secondary) !important;
+    color: var(--color-brand-primary) !important;
+}
+
+.sz-single-meta-top time,
+.sz-single-meta-top .sz-read-time {
+    color: var(--color-text-muted) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+}
+
+.sz-dot {
+    color: var(--color-border-strong) !important;
+    user-select: none;
+}
+
+/* Article H1 */
+.sz-single-wrapper .sz-single-title {
+    margin: 0 0 14px 0 !important;
+    padding: 0 !important;
+    font-size: clamp(24px, 2.4vw, 32px) !important;
+    font-weight: 700 !important;
+    line-height: 1.24 !important;
+    letter-spacing: -0.015em !important;
+    color: var(--color-brand-primary) !important;
+    text-wrap: balance;
+}
+
+/* Ringkasan singkat artikel di hero split (bikin kolom kiri seimbang penuh dengan foto kanan) */
+.sz-hero-excerpt {
+    margin: 0 0 18px 0 !important;
+    font-size: 14.5px !important;
+    line-height: 1.6 !important;
+    color: var(--color-text-secondary) !important;
+    max-width: 60ch !important;
+}
+
+/* Editorial Byline */
+.sz-editorial-byline {
+    display: block !important;
+    text-align: left !important;
+    padding: 10px 14px !important;
+    border: 1px solid var(--color-border) !important;
+    background-color: var(--color-surface-warm) !important;
+    border-radius: var(--radius-md) !important;
+    margin: 0 !important;
+}
+
+.sz-byline-info {
+    font-size: 11.5px !important;
+    line-height: 1.55 !important;
+    color: var(--color-text-secondary) !important;
+}
+
+.sz-byline-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 4px 6px !important;
+}
+
+.sz-byline-item {
+    display: inline-flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: var(--byline-gap) !important;
+}
+
+.sz-byline-check {
+    display: inline-flex !important;
+    align-items: center !important;
+    color: var(--color-brand-primary) !important;
+    flex-shrink: 0 !important;
+}
+
+.sz-byline-info a {
+    color: var(--color-brand-primary) !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    text-underline-offset: 3px !important;
+}
+
+.sz-byline-info a:hover {
+    color: var(--color-primary-hover) !important;
+    text-decoration: underline !important;
+}
+
+.sz-byline-separator {
+    color: var(--color-border-strong) !important;
+    user-select: none;
+}
+
+.sz-byline-updated {
+    color: var(--color-text-secondary) !important;
+    font-weight: 500 !important;
+}
+
+/* Hero Featured Image (kolom kanan Split Hero) */
+.sz-single-wrapper .sz-single-hero-img {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.sz-single-hero-inner {
+    border-radius: var(--radius-lg) !important;
+    overflow: hidden !important;
+    background-color: var(--color-brand-almond) !important;
+    border: 1px solid var(--color-border) !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.sz-single-hero-img img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 10 !important;
+    object-fit: cover !important;
+    display: block !important;
+    margin: 0 !important;
+}
+
+/* ==========================================================
+   6. Article 3-Column Editorial Grid
+   ========================================================== */
+
+.sz-article-layout {
+    width: 100% !important;
+    margin: 0 auto !important;
+    display: grid !important;
+    align-items: start !important;
+    justify-content: center !important;
+    column-gap: var(--sz-layout-gap) !important;
+    row-gap: var(--space-6) !important;
+}
+
+.sz-article-layout > * {
+    min-width: 0 !important;
+}
+
+.sz-article-layout.sz-has-toc {
+    grid-template-columns: minmax(190px, var(--sz-toc-w)) minmax(0, var(--sz-content-w)) minmax(190px, var(--sz-sidebar-w)) !important;
+}
+
+.sz-single-article {
+    min-width: 0 !important;
+    width: 100% !important;
+}
+
+/* ==========================================================
+   7. Table of Contents
+   ========================================================== */
+
+.sz-toc-sidebar {
+    width: 100% !important;
+    position: sticky !important;
+    top: 96px !important;
+    align-self: start !important;
+    margin: 0 !important;
+}
+
+.sz-toc-details {
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-lg) !important;
+    background-color: var(--color-white) !important;
+    overflow: hidden !important;
+}
+
+.sz-toc-summary {
+    padding: 12px 16px !important;
+    background-color: var(--color-surface-warm) !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    color: var(--color-brand-primary) !important;
+    cursor: pointer !important;
+    list-style: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    transition: background-color var(--duration-fast) var(--ease-standard) !important;
+}
+
+.sz-toc-summary:hover {
+    background-color: var(--color-brand-almond) !important;
+}
+
+.sz-toc-summary::-webkit-details-marker {
+    display: none !important;
+}
+
+.sz-toc-summary::after {
+    content: "" !important;
+    margin-left: auto !important;
+    width: 7px !important;
+    height: 7px !important;
+    border-right: 2px solid var(--color-brand-primary) !important;
+    border-bottom: 2px solid var(--color-brand-primary) !important;
+    transform: rotate(45deg) translateY(-2px) !important;
+    transition: transform var(--duration-fast) var(--ease-standard) !important;
+    flex-shrink: 0 !important;
+}
+
+.sz-toc-details[open] .sz-toc-summary::after {
+    transform: rotate(-135deg) translateY(-1px) !important;
+}
+
+.sz-toc-icon {
+    display: inline-flex !important;
+    align-items: center !important;
+    color: var(--color-brand-primary) !important;
+    flex-shrink: 0 !important;
+}
+
+.sz-toc-list {
+    margin: 0 !important;
+    padding: 8px !important;
+    list-style: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    border-top: 1px solid var(--color-border) !important;
+    max-height: calc(100vh - 180px) !important;
+    overflow-y: auto !important;
+}
+
+.sz-toc-item a {
+    display: block !important;
+    padding: 7px 10px !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--color-text-secondary) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    text-decoration: none !important;
+    transition:
+        color var(--duration-fast) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard) !important;
+}
+
+.sz-toc-item a:hover {
+    color: var(--color-brand-primary) !important;
+    background-color: var(--color-surface-warm) !important;
+}
+
+.sz-toc-item a.is-active {
+    color: var(--color-brand-primary) !important;
+    background-color: var(--color-brand-almond) !important;
+    font-weight: 600 !important;
+    box-shadow: inset 3px 0 0 var(--color-brand-primary) !important;
+}
+
+.sz-toc-item.sz-toc-level-3 a {
+    padding-left: 20px !important;
+    font-size: 12.5px !important;
+    font-weight: 400 !important;
+}
+
+/* ==========================================================
+   8. Article Editorial Content
+   ========================================================== */
+
+.sz-single-content {
+    width: 100% !important;
+    font-size: var(--text-body) !important;
+    font-weight: 400 !important;
+    line-height: var(--leading-body) !important;
+    color: var(--color-text-secondary) !important;
+    overflow-wrap: break-word !important;
+}
+
+.sz-single-content > *:first-child {
+    margin-top: 0 !important;
+}
+
+.sz-single-content p {
+    margin: 0 0 14px 0 !important;
+    padding: 0 !important;
+    font-size: var(--text-body) !important;
+    line-height: var(--leading-body) !important;
+    color: var(--color-text-secondary) !important;
+    text-align: left !important;
+    text-wrap: pretty;
+}
+
+.sz-single-content strong {
+    font-weight: 600 !important;
+    color: var(--color-text-primary) !important;
+}
+
+.sz-single-content h2 {
+    margin: 28px 0 var(--space-2) 0 !important;
+    padding: 0 !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    letter-spacing: -0.01em !important;
+    color: var(--color-brand-primary) !important;
+    scroll-margin-top: 100px !important;
+}
+
+.sz-single-content h3 {
+    margin: 22px 0 6px 0 !important;
+    padding: 0 !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    color: var(--color-text-primary) !important;
+    scroll-margin-top: 100px !important;
+}
+
+.sz-single-content a {
+    color: var(--color-brand-primary) !important;
+    font-weight: 500 !important;
+    text-decoration: underline !important;
+    text-decoration-color: rgba(26, 32, 128, 0.35) !important;
+    text-underline-offset: 3px !important;
+}
+
+.sz-single-content ul,
+.sz-single-content ol {
+    margin: 0 0 14px 0 !important;
+    padding-left: 22px !important;
+}
+
+.sz-single-content li {
+    margin: 0 0 5px 0 !important;
+    font-size: var(--text-body) !important;
+    line-height: var(--leading-body) !important;
+}
+
+.sz-single-content li::marker {
+    color: var(--color-brand-primary) !important;
+    font-weight: 600 !important;
+}
+
+/* Tables */
+.sz-single-content .sz-table-box {
+    width: 100% !important;
+    margin: var(--space-5) 0 !important;
+}
+
+.sz-single-content .sz-table-scroll-wrap {
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-md) !important;
+    background-color: var(--color-white) !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.sz-single-content table {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+    margin: 0 !important;
+}
+
+.sz-single-content th {
+    background-color: var(--color-brand-primary) !important;
+    color: var(--color-text-on-primary) !important;
+    font-size: var(--text-body-sm) !important;
+    font-weight: 600 !important;
+    padding: 13px 16px !important;
+    text-align: left !important;
+    border-bottom: 2px solid var(--color-brand-secondary) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+.sz-single-content th:last-child { border-right: 0 !important; }
+
+.sz-single-content td {
+    padding: 13px 16px !important;
+    vertical-align: top !important;
+    background-color: var(--color-white) !important;
+    color: var(--color-text-secondary) !important;
+    border-bottom: 1px solid var(--color-border) !important;
+    border-right: 1px solid var(--color-border) !important;
+}
+
+.sz-single-content td:last-child { border-right: 0 !important; }
+.sz-single-content tbody tr:last-child td { border-bottom: 0 !important; }
+.sz-single-content tbody tr:nth-child(even) td { background-color: var(--color-surface-warm) !important; }
+.sz-single-content tbody tr:hover td { background-color: var(--color-brand-almond) !important; }
+.sz-single-content tbody td:first-child { color: var(--color-brand-primary) !important; font-weight: 600 !important; }
+
+/* References, Tags, Trust Panel */
+.sz-references-accordion {
+    margin: var(--space-6) 0 0 0 !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-lg) !important;
+    background-color: var(--color-white) !important;
+    overflow: hidden !important;
+}
+
+.sz-references-accordion summary {
+    padding: 14px 18px !important;
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    color: var(--color-brand-primary) !important;
+    cursor: pointer !important;
+    list-style: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.sz-references-accordion summary span {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 26px !important;
+    height: 26px !important;
+    padding: 0 8px !important;
+    border-radius: var(--radius-full) !important;
+    background-color: var(--color-brand-almond) !important;
+    color: var(--color-brand-primary) !important;
+    font-size: 12px !important;
+    margin-left: auto !important;
+}
+
+.sz-references-accordion ol {
+    margin: 0 !important;
+    padding: 12px 20px 18px 38px !important;
+    border-top: 1px solid var(--color-border) !important;
+    font-size: 13px !important;
+}
+
+.sz-post-tags {
+    margin: var(--space-5) 0 0 0 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: var(--space-2) !important;
+}
+
+.sz-post-tags a {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 32px !important;
+    padding: 0 14px !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-full) !important;
+    color: var(--color-text-secondary) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+}
+
+.sz-trust-panel {
+    margin: var(--space-7) 0 0 0 !important;
+    background-color: var(--color-surface-warm) !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 24px !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px !important;
+    position: relative !important;
+}
+
+.sz-trust-panel::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 24px !important;
+    bottom: 24px !important;
+    left: 50% !important;
+    width: 1px !important;
+    background-color: var(--color-border) !important;
+}
+
+.sz-trust-col h4 {
+    margin: 0 0 14px 0 !important;
+    font-size: var(--text-label) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: var(--tracking-eyebrow) !important;
+    color: var(--color-brand-primary) !important;
+}
+
+.sz-trust-profile { display: flex !important; align-items: flex-start !important; gap: 14px !important; }
+.sz-trust-profile img { width: 52px !important; height: 52px !important; border-radius: 999px !important; object-fit: cover !important; object-position: center 25% !important; border: 2px solid #FFFFFF !important; box-shadow: var(--shadow-sm) !important; }
+.sz-trust-profile-info h3 { margin: 0 0 4px 0 !important; font-size: 15px !important; font-weight: 700 !important; }
+.sz-trust-profile-info h3 a { color: var(--color-text-primary) !important; text-decoration: none !important; }
+.sz-trust-profile-info p { margin: 0 0 10px 0 !important; font-size: 13px !important; color: var(--color-text-secondary) !important; }
+.sz-profile-link { font-size: 13px !important; font-weight: 600 !important; color: var(--color-brand-primary) !important; text-decoration: none !important; }
+
+/* ==========================================================
+   10. Right Sidebar
+   ========================================================== */
+
+.sz-side-sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+    width: 100% !important;
+}
+
+.sz-cta-banner {
+    background-color: var(--color-brand-primary) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 22px 18px !important;
+    text-align: center !important;
+    color: var(--color-text-on-primary) !important;
+    box-shadow: var(--shadow-md) !important;
+}
+
+.sz-cta-banner-title {
+    margin: 0 0 8px 0 !important;
+    font-size: 15.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    color: var(--color-text-on-primary) !important;
+}
+
+.sz-cta-banner-text {
+    margin: 0 0 16px 0 !important;
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.sz-cta-banner-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    padding: 10px 16px !important;
+    border-radius: var(--radius-full) !important;
+    background-color: var(--color-white) !important;
+    color: var(--color-brand-primary) !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    box-shadow: 0 4px 12px rgba(23, 23, 21, 0.16) !important;
+    transition: background-color 180ms ease, transform 180ms ease !important;
+}
+
+.sz-cta-banner-button:hover {
+    background-color: var(--color-brand-almond) !important;
+    transform: translateY(-1px) !important;
+}
+
+.sz-recent-posts {
+    background-color: var(--color-white) !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 16px !important;
+}
+
+.sz-recent-posts-title {
+    margin: 0 !important;
+    font-size: var(--text-body-sm) !important;
+    font-weight: 700 !important;
+    color: var(--color-brand-primary) !important;
+}
+
+.sz-recent-posts-title::before {
+    content: "" !important;
+    display: block !important;
+    width: 24px !important;
+    height: 2px !important;
+    border-radius: var(--radius-full) !important;
+    background-color: var(--color-brand-secondary) !important;
+    margin-bottom: 8px !important;
+}
+
+.sz-recent-posts-list {
+    margin: 12px 0 0 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+}
+
+.sz-recent-post-item { display: flex !important; align-items: flex-start !important; gap: 10px !important; }
+.sz-recent-post-thumb { flex-shrink: 0 !important; width: 48px !important; height: 48px !important; border-radius: 6px !important; overflow: hidden !important; background: var(--color-brand-almond) !important; }
+.sz-recent-post-thumb img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
+.sz-recent-post-body time { display: block !important; font-size: 11px !important; color: var(--color-text-muted) !important; margin-bottom: 2px !important; }
+.sz-recent-post-body h4 { margin: 0 !important; font-size: 12.5px !important; line-height: 1.35 !important; }
+.sz-recent-post-body h4 a { color: var(--color-text-primary) !important; font-weight: 600 !important; text-decoration: none !important; display: -webkit-box !important; -webkit-line-clamp: 2 !important; -webkit-box-orient: vertical !important; overflow: hidden !important; }
+
+.sz-sidebar-promo-banner {
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-lg) !important;
+    overflow: hidden !important;
+    line-height: 0 !important;
+}
+.sz-sidebar-promo-banner img { width: 100% !important; height: auto !important; aspect-ratio: 4 / 5 !important; object-fit: cover !important; display: block !important; }
+
+/* ==========================================================
+   11. Related Articles & Kategori Artikel
+   ========================================================== */
+
+.sz-related-section {
+    background-color: var(--color-white) !important;
+    border-top: 1px solid var(--color-border) !important;
+    padding: var(--space-8) var(--container-pad) var(--space-9) !important;
+}
+
+.sz-related-container { max-width: 960px !important; margin: 0 auto !important; }
+.sz-related-header, .sz-cat-header { padding-bottom: 12px !important; margin-bottom: 20px !important; border-bottom: 1px solid var(--color-border) !important; }
+.sz-related-container h2 { margin: 0 !important; font-size: 20px !important; font-weight: 700 !important; color: var(--color-brand-primary) !important; }
+
+.sz-related-slider-wrap { position: relative !important; }
+.sz-article-grid { display: flex !important; gap: 20px !important; overflow-x: auto !important; scroll-snap-type: x mandatory !important; scroll-behavior: smooth !important; scrollbar-width: none !important; }
+.sz-article-grid::-webkit-scrollbar { display: none !important; }
+.sz-card { position: relative !important; flex: 0 0 calc((100% - 40px) / 3) !important; scroll-snap-align: start !important; display: flex !important; flex-direction: column !important; }
+.sz-card-img { display: block !important; width: 100% !important; aspect-ratio: 16 / 9 !important; border-radius: var(--radius-md) !important; overflow: hidden !important; background: var(--color-brand-almond) !important; }
+.sz-card-img img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; transition: transform 400ms ease !important; }
+.sz-card:hover .sz-card-img img { transform: scale(1.03) !important; }
+.sz-card-body { display: flex !important; flex-direction: column !important; flex-grow: 1 !important; padding: 12px 0 0 0 !important; }
+.sz-card-cat { display: inline-flex !important; width: fit-content !important; padding: 3px 10px !important; margin: 0 0 8px 0 !important; border-radius: 6px !important; background: var(--color-brand-primary) !important; color: #FFFFFF !important; font-size: 11px !important; font-weight: 600 !important; }
+.sz-card-body h3 { margin: 0 0 8px 0 !important; font-size: 15px !important; line-height: 1.4 !important; font-weight: 700 !important; }
+.sz-card-body h3 a { color: var(--color-text-primary) !important; text-decoration: none !important; display: -webkit-box !important; -webkit-line-clamp: 2 !important; -webkit-box-orient: vertical !important; overflow: hidden !important; }
+.sz-card-body h3 a::after { content: "" !important; position: absolute !important; inset: 0 !important; }
+.sz-card:hover .sz-card-body h3 a { color: var(--color-brand-primary) !important; }
+.sz-meta { margin-top: auto !important; font-size: 12px !important; color: var(--color-text-muted) !important; display: flex !important; flex-wrap: wrap !important; gap: 4px 6px !important; }
+.sz-meta-author { color: var(--color-brand-primary) !important; font-weight: 600 !important; }
+
+.sz-rel-nav { position: absolute !important; top: 72px !important; z-index: 4 !important; width: 36px !important; height: 36px !important; border: 0 !important; border-radius: 999px !important; background: rgba(23, 23, 21, 0.62) !important; color: #FFFFFF !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; }
+.sz-rel-nav.prev { left: 10px !important; }
+.sz-rel-nav.next { right: 10px !important; }
+.sz-rel-nav.is-hidden { opacity: 0 !important; pointer-events: none !important; }
+
+.sz-cat-section { margin-top: var(--space-7) !important; }
+.sz-cat-grid { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 16px !important; }
+.sz-cat-card { display: flex !important; flex-direction: column !important; background: #FFFFFF !important; border: 1px solid var(--color-border) !important; border-radius: var(--radius-md) !important; overflow: hidden !important; text-decoration: none !important; box-shadow: var(--shadow-sm) !important; transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease !important; }
+.sz-cat-card:hover { transform: translateY(-2px) !important; box-shadow: var(--shadow-md) !important; border-color: var(--color-brand-primary) !important; }
+.sz-cat-card-media { width: 100% !important; aspect-ratio: 4 / 3 !important; overflow: hidden !important; background: var(--color-brand-almond) !important; }
+.sz-cat-card-media img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; transition: transform 400ms ease !important; }
+.sz-cat-card:hover .sz-cat-card-media img { transform: scale(1.04) !important; }
+.sz-cat-card-label { padding: 11px 10px !important; text-align: center !important; font-size: 14px !important; font-weight: 700 !important; color: var(--color-brand-primary) !important; }
+
+/* ==========================================================
+   14. Responsive Breakpoints (1024 / 768 / 480)
+   ========================================================== */
+
+@media (max-width: 1024px) {
+    .sz-hero-split {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 20px !important;
+        padding-bottom: var(--space-5) !important;
+        margin-bottom: var(--space-5) !important;
+    }
+
+    .sz-single-hero-img img {
+        aspect-ratio: 16 / 9 !important;
+        max-height: 420px !important;
+    }
+
+    .sz-article-layout.sz-has-toc {
+        grid-template-columns: 220px minmax(0, 1fr) !important;
+        column-gap: var(--space-5) !important;
+    }
+
+    .sz-article-layout > .sz-side-sidebar {
+        grid-column: 1 / -1 !important;
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 20px !important;
+    }
+
+    .sz-card { flex: 0 0 calc((100% - 20px) / 2) !important; }
+}
+
+@media (max-width: 768px) {
+    .sz-single-wrapper, .sz-related-section { --container-pad: 16px; }
+    .sz-single-wrapper { padding: 16px var(--container-pad) 40px !important; }
+    .sz-hero-split { gap: 14px !important; padding-bottom: 16px !important; margin-bottom: 16px !important; border-bottom: 0 !important; }
+    .sz-single-wrapper .sz-single-title { font-size: 20px !important; line-height: 1.3 !important; margin-bottom: 10px !important; }
+    .sz-hero-excerpt { display: none !important; }
+    .sz-byline-info { font-size: 11.5px !important; }
+    .sz-byline-separator { display: none !important; }
+    .sz-byline-row { flex-direction: column !important; align-items: flex-start !important; gap: 2px !important; }
+
+    .sz-article-layout.sz-has-toc { grid-template-columns: minmax(0, 1fr) !important; row-gap: 16px !important; }
+    .sz-toc-sidebar { position: static !important; }
+    .sz-toc-summary { min-height: 40px !important; padding: 8px 14px !important; background: #FFFFFF !important; font-size: 13px !important; }
+    .sz-toc-list { max-height: none !important; background: var(--color-surface-warm) !important; }
+
+    .sz-single-content, .sz-single-content p, .sz-single-content li { font-size: 14px !important; line-height: 1.62 !important; }
+    .sz-single-content h2 { font-size: 17.5px !important; margin: 24px 0 8px 0 !important; }
+    .sz-single-content h3 { font-size: 15.5px !important; margin: 18px 0 6px 0 !important; }
+
+    .sz-single-content .sz-table-box::after { content: "Geser tabel ke samping →" !important; display: block !important; margin-top: 5px !important; font-size: 11px !important; color: var(--color-text-muted) !important; text-align: right !important; }
+    .sz-single-content .sz-table-scroll-wrap table { width: max-content !important; min-width: 100% !important; font-size: 12.5px !important; }
+    .sz-single-content th, .sz-single-content td { padding: 9px 11px !important; font-size: 12px !important; min-width: 108px !important; max-width: 180px !important; }
+
+    .sz-trust-panel { grid-template-columns: 1fr !important; padding: 18px 16px !important; gap: 18px !important; }
+    .sz-trust-panel::after { display: none !important; }
+    .sz-trust-col + .sz-trust-col { padding-top: 18px !important; border-top: 1px solid var(--color-border) !important; }
+    .sz-article-layout > .sz-side-sidebar { display: flex !important; flex-direction: column !important; gap: 16px !important; }
+
+    .sz-rel-nav { display: none !important; }
+    .sz-card { flex: 0 0 80% !important; }
+    .sz-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="demo-navbar">
+    <div class="demo-navbar-inner">
+        <a href="#" class="demo-logo">SOZO <span>SKIN</span></a>
+        <ul class="demo-nav-links">
+            <li><a href="#">Perawatan ▾</a></li>
+            <li><a href="#">Promo</a></li>
+            <li><a href="#">Produk</a></li>
+            <li><a href="#">Testimoni</a></li>
+            <li><a href="#">Lokasi</a></li>
+            <li><a href="#">Blog</a></li>
+        </ul>
+        <a href="#" class="demo-nav-cta">Reservasi Sekarang</a>
+    </div>
+</header>
+
+<main class="sz-single-wrapper">
+
+    <!-- OPSI 1: SPLIT HERO 2-KOLOM (TEKS KIRI + GAMBAR KANAN) -->
+    <section class="sz-hero-split">
+        <header class="sz-single-header">
+            <nav class="sz-breadcrumb" aria-label="Breadcrumb">
+                <ol class="sz-breadcrumb-list">
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Acne</a></li>
+                    <li><span class="sz-breadcrumb-current" aria-current="page" title="Acne Patch untuk Jerawat, Cara Kerja dan Cara Memakainya">Acne Patch untuk Jerawat, Cara Kerja dan Cara Memakainya</span></li>
+                </ol>
+            </nav>
+
+            <div class="sz-single-meta-top">
+                <a href="#" class="sz-cat-link">Acne</a>
+                <span class="sz-dot" aria-hidden="true">&bull;</span>
+                <time datetime="2026-12-01">1 Desember 2026</time>
+                <span class="sz-dot" aria-hidden="true">&bull;</span>
+                <span class="sz-read-time">12 mnt baca</span>
+            </div>
+
+            <h1 class="sz-single-title">
+                Acne Patch untuk Jerawat, Cara Kerja dan Cara Memakainya
+            </h1>
+
+            <p class="sz-hero-excerpt">
+                Kenali cara kerja stiker hidrokoloid dalam menyerap cairan jerawat, jenis jerawat yang cocok, serta aturan pakai agar kulit tidak iritasi.
+            </p>
+
+            <div class="sz-editorial-byline" aria-label="Informasi Editorial">
+                <div class="sz-byline-info">
+                    <div class="sz-byline-row">
+                        <span class="sz-byline-item">
+                            Ditulis oleh <a href="#">Alfian Dimas</a>
+                        </span>
+                        <span class="sz-byline-separator" aria-hidden="true">&middot;</span>
+                        <span class="sz-byline-item">
+                            <span class="sz-byline-check" aria-hidden="true">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                            </span>
+                            Ditinjau medis oleh <a href="#">Tim Medis Sozo Skin Clinic</a>
+                        </span>
+                        <span class="sz-byline-separator" aria-hidden="true">&middot;</span>
+                        <span class="sz-byline-item sz-byline-updated">
+                            Diperbarui 1 Desember 2026
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <figure class="sz-single-hero-img">
+            <div class="sz-single-hero-inner">
+                <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Refreshment-Facial-Treatment_Acne-Clear-Facial.webp" alt="Acne Patch untuk Jerawat, Cara Kerja dan Cara Memakainya" width="800" height="500">
+            </div>
+        </figure>
+    </section>
+
+    <!-- 3-COLUMN BODY (LANGSUNG TERLIHAT ABOVE THE FOLD DI LAPTOP!) -->
+    <div class="sz-article-layout sz-has-toc">
+
+        <aside class="sz-toc-sidebar">
+            <nav class="sz-toc" aria-label="Daftar Isi Artikel">
+                <details class="sz-toc-details" open>
+                    <summary class="sz-toc-summary">
+                        <span class="sz-toc-icon" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="8" y1="6" x2="21" y2="6"/>
+                                <line x1="8" y1="12" x2="21" y2="12"/>
+                                <line x1="8" y1="18" x2="21" y2="18"/>
+                                <line x1="3" y1="6" x2="3.01" y2="6"/>
+                                <line x1="3" y1="12" x2="3.01" y2="12"/>
+                                <line x1="3" y1="18" x2="3.01" y2="18"/>
+                            </svg>
+                        </span>
+                        <span>Daftar Isi</span>
+                    </summary>
+
+                    <ol class="sz-toc-list">
+                        <li class="sz-toc-item sz-toc-level-2"><a href="#apa-itu-acne-patch" class="is-active">Apa Itu Acne Patch?</a></li>
+                        <li class="sz-toc-item sz-toc-level-2"><a href="#cara-kerja-acne-patch">Cara Kerja Acne Patch</a></li>
+                        <li class="sz-toc-item sz-toc-level-3"><a href="#jerawat-yang-cocok">Jerawat yang Cocok dan Tidak Cocok</a></li>
+                        <li class="sz-toc-item sz-toc-level-2"><a href="#jenis-acne-patch">Jenis-Jenis Acne Patch</a></li>
+                        <li class="sz-toc-item sz-toc-level-2"><a href="#cara-memakai">Cara Memakai yang Benar</a></li>
+                    </ol>
+                </details>
+            </nav>
+        </aside>
+
+        <article class="sz-single-article">
+            <div class="sz-single-content">
+                <p>Jerawat yang muncul sehari sebelum acara penting memang bikin gemas. Tangan rasanya ingin langsung memencetnya.</p>
+                <p>Di saat seperti ini, <em>acne patch</em> bisa membantu. Stiker kecil ini menyerap cairan dari jerawat dan menutupnya supaya tidak tersentuh jari.</p>
+                <p>Hasilnya paling terasa pada jerawat yang sudah bernanah atau sudah pecah. Untuk jerawat yang dalam atau terus berulang, patch saja belum cukup, jadi kenali dulu cara kerja dan cara memakainya.</p>
+
+                <h2 id="apa-itu-acne-patch">Apa Itu Acne Patch?</h2>
+                <p><strong>Acne pimple patch</strong> adalah plester medis berukuran kecil yang ditempelkan langsung di atas jerawat aktif. Mayoritas patch terbuat dari bahan hidrokoloid yang awalnya dipakai untuk merawat luka lembap di dunia kedokteran.</p>
+                <p>Lapisan hidrokoloid bekerja menarik cairan atau nanah dari permukaan jerawat, lalu melindunginya dari bakteri, debu, hingga kebiasaan memencet jerawat tanpa sadar.</p>
+
+                <h2 id="cara-kerja-acne-patch">Cara Kerja Acne Patch</h2>
+                <p>Saat ditempel pada kulit bersih dan kering, hidrokoloid membentuk lingkungan lembap yang membantu proses pemulihan lebih rapi tanpa meninggalkan keropeng tebal:</p>
+                <ul>
+                    <li>Menyerap cairan atau nanah yang terkandung pada jerawat matang.</li>
+                    <li>Melindungi jerawat dari bakteri, polusi udara, dan gesekan tangan.</li>
+                    <li>Menciptakan lingkungan lembap agar bekas luka pasca-jerawat lebih minimal.</li>
+                </ul>
+
+                <h3 id="jerawat-yang-cocok">Jerawat yang Cocok dan Tidak Cocok</h3>
+                <p>Tidak semua <a href="#">jenis jerawat</a> memberikan respon yang sama terhadap stiker hidrokoloid. Patch paling efektif untuk pustula (jerawat bernanah di permukaan) dan kurang efektif pada komedo tertutup maupun jerawat kistik yang sangat dalam.</p>
+
+                <h2 id="jenis-acne-patch">Jenis-Jenis Acne Patch</h2>
+                <div class="sz-table-box">
+                    <div class="sz-table-scroll-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Jenis Patch</th>
+                                    <th>Kandungan Utama</th>
+                                    <th>Cocok Untuk</th>
+                                    <th>Catatan Pemakaian</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Hidrokoloid Polos</td>
+                                    <td>Hydrocolloid medical-grade</td>
+                                    <td>Jerawat matang &amp; bernanah</td>
+                                    <td>Aman untuk kulit sensitif, dipakai 6–8 jam.</td>
+                                </tr>
+                                <tr>
+                                    <td>Medicated Patch</td>
+                                    <td>Salicylic Acid / Tea Tree Oil</td>
+                                    <td>Jerawat meradang ringan</td>
+                                    <td>Bisa terasa cekit-cekit di kulit kering.</td>
+                                </tr>
+                                <tr>
+                                    <td>Microneedle Patch</td>
+                                    <td>Niacinamide &amp; Hyaluronic Acid</td>
+                                    <td>Jerawat mendem awal &amp; bekas flek</td>
+                                    <td>Tekan lembut 10 detik agar jarum mikro larut.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <h2 id="cara-memakai">Cara Memakai yang Benar</h2>
+                <ol>
+                    <li>Cuci tangan dan bersihkan wajah dengan pembersih lembut, lalu keringkan sepenuhnya.</li>
+                    <li>Tempelkan patch langsung di atas jerawat sebelum mengoleskan pelembap atau obat totol.</li>
+                    <li>Lepas setelah 6–8 jam atau ketika warna patch berubah menjadi putih keruh.</li>
+                </ol>
+            </div>
+
+            <details class="sz-references-accordion">
+                <summary>
+                    Sumber Referensi Medis
+                    <span>2</span>
+                </summary>
+                <ol>
+                    <li><a href="https://www.aad.org/public/diseases/acne" target="_blank" rel="nofollow noopener">https://www.aad.org/public/diseases/acne</a></li>
+                    <li><a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="nofollow noopener">https://pubmed.ncbi.nlm.nih.gov/</a></li>
+                </ol>
+            </details>
+
+            <div class="sz-post-tags" aria-label="Tag Artikel">
+                <a href="#">#AcnePatch</a>
+                <a href="#">#Jerawat</a>
+                <a href="#">#PerawatanKulit</a>
+            </div>
+
+            <aside class="sz-trust-panel" aria-label="Tim Editorial Kami">
+                <div class="sz-trust-col">
+                    <h4>Penulis Artikel</h4>
+                    <div class="sz-trust-profile">
+                        <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/09/logo-sozo.webp" alt="Alfian Dimas">
+                        <div class="sz-trust-profile-info">
+                            <h3><a href="#">Alfian Dimas</a></h3>
+                            <p>Medical Content Specialist</p>
+                            <a href="#" class="sz-profile-link">Lihat Profil Penulis &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="sz-trust-col">
+                    <h4>Peninjau Medis</h4>
+                    <div class="sz-trust-profile">
+                        <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/07/dr-eli.webp" alt="dr. Elisabeth Ryan, Sp.D.V.E">
+                        <div class="sz-trust-profile-info">
+                            <h3><a href="#">dr. Elisabeth Ryan, Sp.D.V.E</a></h3>
+                            <p>Dermatologi, Venereologi, &amp; Estetika</p>
+                            <a href="#" class="sz-profile-link">Lihat Profil Dokter &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </article>
+
+        <aside class="sz-side-sidebar" aria-label="Konsultasi dan Artikel Terbaru">
+            <div class="sz-cta-banner">
+                <h3 class="sz-cta-banner-title">Ada Pertanyaan Seputar Kulitmu?</h3>
+                <p class="sz-cta-banner-text">Konsultasikan langsung dengan tim kami, gratis dan tanpa antre.</p>
+                <a href="#" class="sz-cta-banner-button">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.882-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.015-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.81 11.81 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.8 11.8 0 0 0-3.48-8.413Z"/>
+                    </svg>
+                    <span>Konsultasi Sekarang</span>
+                </a>
+            </div>
+
+            <div class="sz-recent-posts">
+                <h3 class="sz-recent-posts-title">Artikel Terbaru</h3>
+                <ul class="sz-recent-posts-list">
+                    <li class="sz-recent-post-item">
+                        <a href="#" class="sz-recent-post-thumb"><img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/06/LP-Facial-Terdekat-V2-Hero-Image.webp" alt=""></a>
+                        <div class="sz-recent-post-body">
+                            <time>1 Desember 2026</time>
+                            <h4><a href="#">Anti Aging Adalah Cara Merawat Kulit agar Tanda Penuaan Lambat</a></h4>
+                        </div>
+                    </li>
+                    <li class="sz-recent-post-item">
+                        <a href="#" class="sz-recent-post-thumb"><img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Refreshment-Facial-Treatment_Acne-Laser-Facial.webp" alt=""></a>
+                        <div class="sz-recent-post-body">
+                            <time>28 November 2026</time>
+                            <h4><a href="#">Cara Menghilangkan Flek Hitam di Wajah Secara Medis</a></h4>
+                        </div>
+                    </li>
+                    <li class="sz-recent-post-item">
+                        <a href="#" class="sz-recent-post-thumb"><img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Hair_Hair-Grow-Booster-1.webp" alt=""></a>
+                        <div class="sz-recent-post-body">
+                            <time>24 November 2026</time>
+                            <h4><a href="#">Penyebab Rambut Rontok Berlebih dan Solusinya</a></h4>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sz-sidebar-promo-banner">
+                <a href="#"><img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/09/cicilan0.webp" alt="Promo Cicilan 0% Sozo Skin Clinic"></a>
+            </div>
+        </aside>
+
+    </div>
+</main>
+
+<section class="sz-related-section" aria-label="Artikel Terkait dan Kategori Artikel">
+    <div class="sz-related-container">
+
+        <div class="sz-related-block">
+            <div class="sz-related-header">
+                <h2>Artikel Terkait</h2>
+            </div>
+
+            <div class="sz-related-slider-wrap" id="sz-related-slider">
+                <button type="button" class="sz-rel-nav prev is-hidden" aria-label="Artikel sebelumnya">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <div class="sz-article-grid" id="sz-related-track">
+                    <article class="sz-card">
+                        <a href="#" class="sz-card-img"><img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Refreshment-Facial-Treatment_Acne-Laser-Facial.webp" alt=""></a>
+                        <div class="sz-card-body">
+                            <span class="sz-card-cat">Acne</span>
+                            <h3><a href="#">Kandungan Skincare untuk Flek Hitam Bekas Jerawat yang Efektif</a></h3>
+                            <div class="sz-meta"><span>Ditulis oleh <span class="sz-meta-author">Alfian Dimas</span></span><span>&bull;</span><time>1 Desember 2026</time></div>
+                        </div>
+                    </article>
+                    <article class="sz-card">
+                        <a href="#" class="sz-card-img"><img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/06/LP-Facial-Terdekat-V2-Hero-Image.webp" alt=""></a>
+                        <div class="sz-card-body">
+                            <span class="sz-card-cat">Skin</span>
+                            <h3><a href="#">Anti Aging Adalah Cara Merawat Kulit agar Tanda Penuaan Datang Lebih Lambat</a></h3>
+                            <div class="sz-meta"><span>Ditulis oleh <span class="sz-meta-author">Silvia Puspita</span></span><span>&bull;</span><time>28 November 2026</time></div>
+                        </div>
+                    </article>
+                    <article class="sz-card">
+                        <a href="#" class="sz-card-img"><img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Hair_Hair-Grow-Booster-1.webp" alt=""></a>
+                        <div class="sz-card-body">
+                            <span class="sz-card-cat">Hair</span>
+                            <h3><a href="#">Hair Grow Booster: Cara Kerja, Manfaat, dan Berapa Kali Sesi Dibutuhkan</a></h3>
+                            <div class="sz-meta"><span>Ditulis oleh <span class="sz-meta-author">Tim Editorial Sozo</span></span><span>&bull;</span><time>24 November 2026</time></div>
+                        </div>
+                    </article>
+                    <article class="sz-card">
+                        <a href="#" class="sz-card-img"><img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/08/DSC05449-edit-RF-Body-sozo-signature-1.webp" alt=""></a>
+                        <div class="sz-card-body">
+                            <span class="sz-card-cat">Slimming</span>
+                            <h3><a href="#">RF Body Slimming untuk Mengencangkan Kulit dan Mengurangi Lingkar Tubuh</a></h3>
+                            <div class="sz-meta"><span>Ditulis oleh <span class="sz-meta-author">Tim Editorial Sozo</span></span><span>&bull;</span><time>20 November 2026</time></div>
+                        </div>
+                    </article>
+                </div>
+                <button type="button" class="sz-rel-nav next" aria-label="Artikel berikutnya">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="sz-cat-section">
+            <div class="sz-cat-header">
+                <h2>Kategori Artikel</h2>
+            </div>
+            <div class="sz-cat-grid">
+                <a href="#" class="sz-cat-card">
+                    <div class="sz-cat-card-media"><img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Refreshment-Facial-Treatment_Acne-Clear-Facial.webp" alt="Acne"></div>
+                    <div class="sz-cat-card-label">Acne</div>
+                </a>
+                <a href="#" class="sz-cat-card">
+                    <div class="sz-cat-card-media"><img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/08/DSC05449-edit-RF-Body-sozo-signature-1.webp" alt="Slimming"></div>
+                    <div class="sz-cat-card-label">Slimming</div>
+                </a>
+                <a href="#" class="sz-cat-card">
+                    <div class="sz-cat-card-media"><img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/11/Landing-Page-Hair_Hair-Grow-Booster-1.webp" alt="Hair"></div>
+                    <div class="sz-cat-card-label">Hair</div>
+                </a>
+                <a href="#" class="sz-cat-card">
+                    <div class="sz-cat-card-media"><img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/06/LP-Facial-Terdekat-V2-Hero-Image.webp" alt="Skin"></div>
+                    <div class="sz-cat-card-label">Skin</div>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+(function () {
+    var tocDetails = document.querySelector('.sz-toc-details');
+    if (tocDetails) {
+        var mq = window.matchMedia('(max-width: 768px)');
+        function sync() { mq.matches ? tocDetails.removeAttribute('open') : tocDetails.setAttribute('open', ''); }
+        sync();
+        mq.addEventListener('change', sync);
+    }
+
+    var wrap = document.getElementById('sz-related-slider');
+    var track = document.getElementById('sz-related-track');
+    if (wrap && track) {
+        var prevBtn = wrap.querySelector('.sz-rel-nav.prev');
+        var nextBtn = wrap.querySelector('.sz-rel-nav.next');
+        function updateNav() {
+            var maxScroll = track.scrollWidth - track.clientWidth;
+            prevBtn.classList.toggle('is-hidden', track.scrollLeft <= 4);
+            nextBtn.classList.toggle('is-hidden', maxScroll <= 4 || track.scrollLeft >= maxScroll - 4);
+        }
+        prevBtn.addEventListener('click', function () { track.scrollBy({ left: -320, behavior: 'smooth' }); });
+        nextBtn.addEventListener('click', function () { track.scrollBy({ left: 320, behavior: 'smooth' }); });
+        track.addEventListener('scroll', updateNav, { passive: true });
+        window.addEventListener('resize', updateNav);
+        updateNav();
+    }
+})();
+</script>
+</body>
+</html>
