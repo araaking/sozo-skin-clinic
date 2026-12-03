@@ -139,6 +139,7 @@ Berikan data berikut ke AI sebelum meminta kode:
     - [x] Treatment Mata Panda (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/eye-booster/`) — Rp 1.799.000
     - [x] Pink Bomb Booster (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/pink-bomb-booster/`) — Rp 3.099.000 (schema digabung di `index.html`)
     - [x] Pink Lips Booster (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/pink-lips-booster/`) — Rp 1.799.000
+    - [x] Vitaran H (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/vitaran-h/`) — Rp 2.500.000 (halaman baru 2026-12-03, schema digabung di `index.html`)
 
 ### 🧪 6. Advanced Skin & Facial Treatment
 - [x] **Main Hub: Beauty Treatment** (`https://sozoskinclinic.com/treatment/`) — `WebPage` + `BreadcrumbList` digabung di `treatment/index.html`
@@ -165,7 +166,7 @@ Berikan data berikut ke AI sebelum meminta kode:
     - [x] Glow Peel (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/glow-peel/`) — Rp 299.000
     - [x] Dazzling Glow Peel (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/dazling-glow-peel/`) — Rp 889.000
     - [x] Eternal Bloom Peel (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/eternal-bloom-peel/`) — Rp 599.000 (copy + FAQPage 10 pertanyaan diperbarui 2026-11-17)
-    - [x] Korean LHALA Peel (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/korean-lhala-peel/`) — Rp 299.000
+    - [x] Korean LHALA Peel (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/korean-lhala-peel/`) — Rp 789.000 (schema digabung di `index.html`)
 - [x] **Laser Treatment Hub (Laser Wajah)** (`https://sozoskinclinic.com/skin-treatment/laser-treatment/`) — 6 SKU, mulai Rp 499.000 (schema digabung di `index.html`)
     - [x] Laser CO2 (`https://sozoskinclinic.com/skin-treatment/laser-treatment/laser-co2-treatment/`) — mulai Rp 499.000, 15 klinik (schema digabung di `index.html`)
     - [x] Laser Rejuve (`https://sozoskinclinic.com/skin-treatment/laser-treatment/laser-rejuve-treatment/`)

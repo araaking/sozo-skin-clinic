@@ -1,10 +1,20 @@
 <!-- ============================================================
-     SCHEMA MARKUP - Korean LHALA Peel
-     URL       : https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/korean-lhala-peel/
-     Versi     : 1.0
-     Tanggal   : 2026-07-06
-     Catatan   : Pasang di <head> atau via WPCode kondisi
-                 halaman ini saja (is_page('korean-lhala-peel'))
+     UI KOREAN LHALA PEEL - SOZO SKIN CLINIC
+     URL     : https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/korean-lhala-peel/
+     Style   : Sozo Design System V1.1 (design-system/), Elementor Safe, scoped
+     Layout  : Sama dengan halaman Tanam Benang Hidung, Facelift, Pink Bomb
+               Booster & Beard Grow
+     Seksi   : Breadcrumb -> Hero (H1, masalah, deskripsi, info, CTA Buat
+               Jadwal + Lihat Lokasi, gambar)
+               -> Tentang Treatment (deskripsi ringkas + Baca Selengkapnya)
+               -> Lokasi (chip kota/klinik) -> FAQ -> Floating WhatsApp
+     Pakai   : Copy seluruh file ke widget HTML Elementor halaman ini.
+     CSS+JS  : Sudah digabung di file ini (Font Awesome preload, Poppins,
+               CSS .sozo-sku-korean-lhala-wrapper, JS FAQ, Baca Selengkapnya, floating WA).
+     JSON-LD : Sudah digabung di file ini (WebPage + BreadcrumbList + FAQPage).
+               Isi FAQPage harus sama dengan FAQ di bawah. schema-markup.html
+               tidak dipakai lagi untuk halaman ini.
+     Backup  : Versi live sebelum revamp (3 Des 2026) ada di backup.html.
      ============================================================ -->
 
 <script type="application/ld+json">
@@ -12,11 +22,11 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "MedicalWebPage",
+      "@type": "WebPage",
       "@id": "https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/korean-lhala-peel/#webpage",
       "url": "https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/korean-lhala-peel/",
-      "name": "Korean LHALA Peel: Chemical Peeling LHA untuk Kulit Cerah | Sozo Skin Clinic",
-      "description": "Korean LHALA Peel adalah treatment gentle chemical peel berbasis Lipo Hydroxy Acid (LHA) yang membantu mengangkat sel kulit mati, mencerahkan kulit, memperbaiki tekstur, serta menjaga skin barrier tetap sehat. Mulai dari Rp 789.000.",
+      "name": "Korean LHALA Peel: Peeling Lembut untuk Kulit Cerah & Skin Barrier Kuat",
+      "description": "Korean LHALA Peel adalah chemical peel lembut berbasis Lipo Hydroxy Acid (LHA) yang mengangkat sel kulit mati, mencerahkan kulit kusam, dan memperbaiki tekstur sambil menjaga skin barrier tetap sehat. Prosesnya sekitar 75 menit dengan downtime minimal.",
       "inLanguage": "id",
       "isPartOf": {
         "@id": "https://sozoskinclinic.com/#website"
@@ -25,200 +35,1661 @@
         "@id": "https://sozoskinclinic.com/#organization"
       },
       "breadcrumb": {
-        "@id": "https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/korean-lhala-peel/#breadcrumb"
+        "@type": "BreadcrumbList",
+        "@id": "https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/korean-lhala-peel/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Beranda",
+            "item": "https://sozoskinclinic.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Treatment",
+            "item": "https://sozoskinclinic.com/treatment/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Skin Treatment",
+            "item": "https://sozoskinclinic.com/skin-treatment/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Derma Peel Treatment",
+            "item": "https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "Korean LHALA Peel"
+          }
+        ]
       },
-      "specialty": "http://schema.org/Dermatology",
-      "potentialAction": {
-        "@type": "ReadAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/korean-lhala-peel/"
-        }
+      "hasPart": {
+        "@type": "FAQPage",
+        "@id": "https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/korean-lhala-peel/#faq",
+        "isPartOf": {
+          "@id": "https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/korean-lhala-peel/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Apa itu Korean LHALA Peel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Korean LHALA Peel adalah chemical peel lembut berbasis Lipo Hydroxy Acid (LHA) yang dipadukan dengan lipid. Treatment ini mengeksfoliasi kulit secara perlahan sambil menjaga skin barrier, sehingga kulit tampak lebih cerah, halus, dan sehat dengan downtime minimal."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apa manfaat Korean LHALA Peel untuk kulit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Korean LHALA Peel membantu mengangkat sel kulit mati, memperbaiki tekstur, mencerahkan kulit kusam, menyamarkan bekas jerawat, meratakan warna kulit, dan mengurangi tampilan pori besar. Dengan perawatan rutin sesuai anjuran dokter, kulit juga terasa lebih lembap dan tampak glowing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apa bedanya Korean LHALA Peel dengan chemical peel biasa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Chemical peel konvensional umumnya mengeksfoliasi lebih agresif, sehingga sering memicu kemerahan atau pengelupasan yang jelas. Korean LHALA Peel memakai LHA yang bekerja lebih perlahan dan terkontrol, ditambah lipid yang menjaga kelembapan. Banyak pasien tidak mengalami pengelupasan yang terlihat dan bisa kembali beraktivitas setelah treatment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apakah Korean LHALA Peel terasa sakit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sebagian besar pasien hanya merasakan sensasi hangat, tingling, atau sedikit perih saat larutan dioleskan. Sensasi ini bersifat sementara dan masih dapat ditoleransi, meski tingkat kenyamanan tiap orang bisa berbeda."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apakah kulit akan mengelupas setelah treatment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tidak selalu. Banyak pasien tidak mengalami pengelupasan yang terlihat. Jika muncul pengelupasan ringan, biasanya hanya berlangsung beberapa hari sebagai bagian dari proses regenerasi kulit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Mengapa muncul jerawat baru setelah Korean LHALA Peel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pada sebagian orang dapat terjadi skin purging, yaitu sumbatan di bawah permukaan kulit muncul lebih cepat karena regenerasi kulit meningkat. Kondisi ini normal dan biasanya sementara. Jika jerawat bertambah banyak atau tidak kunjung membaik, lakukan kontrol ke dokter sesuai jadwal."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Berapa kali Korean LHALA Peel perlu dilakukan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Jumlah sesi tergantung kondisi kulit dan tujuan perawatan. Sebagian orang sudah merasakan kulit lebih halus dan cerah setelah satu kali treatment. Untuk bekas jerawat, tekstur, atau warna kulit tidak merata, biasanya dibutuhkan beberapa sesi sesuai evaluasi dokter."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Berapa interval Korean LHALA Peel yang dianjurkan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sebagai treatment tunggal, Korean LHALA Peel umumnya dapat dilakukan setiap 1 minggu. Jika dikombinasikan dengan laser atau treatment lain, dokter akan menyesuaikan jadwalnya agar kulit punya waktu regenerasi yang cukup."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kapan hasilnya mulai terlihat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Kulit biasanya terasa lebih halus, lembap, dan cerah dalam beberapa hari setelah treatment. Perbaikan tekstur, bekas jerawat, pori, dan pigmentasi terlihat lebih optimal setelah beberapa sesi rutin."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apakah Korean LHALA Peel aman untuk kulit sensitif?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Korean LHALA Peel lebih lembut dibandingkan chemical peel konvensional, sehingga bisa menjadi pilihan untuk berbagai jenis kulit, termasuk kulit sensitif. Dokter tetap memeriksa kondisi kulit Anda lebih dulu untuk memastikan treatment ini sesuai."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apakah aman dilakukan dalam jangka panjang?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ya, selama dilakukan sesuai indikasi dan evaluasi dokter. Korean LHALA Peel mendukung regenerasi kulit dan membantu menjaga skin barrier, sehingga tidak menyebabkan penipisan kulit bila dilakukan dengan benar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apa yang perlu dilakukan setelah Korean LHALA Peel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Gunakan sabun wajah yang lembut, moisturizer, dan sunscreen setiap hari. Hindari skincare berbahan aktif seperti AHA, BHA, retinol, atau hydroquinone selama sekitar 5–7 hari sesuai anjuran dokter. Jangan mengelupas kulit secara paksa, lindungi kulit dari sinar matahari, dan hindari aktivitas yang memicu keringat berlebih selama masa pemulihan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apakah bisa dikombinasikan dengan treatment lain?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bisa. Korean LHALA Peel dapat dikombinasikan dengan treatment seperti facial, IPL Glow, laser, atau DNA Glow. Dokter menentukan kombinasinya berdasarkan hasil konsultasi."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Siapa yang cocok menjalani Korean LHALA Peel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Treatment ini cocok untuk Anda yang memiliki kulit kusam, bekas jerawat, tekstur kasar, pori tampak besar, kulit berminyak, atau warna kulit tidak merata, serta ingin menjaga kulit tetap sehat dengan eksfoliasi yang lembut."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Berapa harga Korean LHALA Peel di Sozo Skin Clinic?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Harga Korean LHALA Peel Rp 789.000 per sesi dan tersedia di semua cabang Sozo Skin Clinic. Untuk promo terbaru dan pilihan paket, klik tombol Buat Jadwal untuk terhubung dengan tim kami melalui WhatsApp."
+            }
+          }
+        ]
       }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/korean-lhala-peel/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://sozoskinclinic.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Skin Treatment",
-          "item": "https://sozoskinclinic.com/skin-treatment/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Derma Peel",
-          "item": "https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "Korean LHALA Peel",
-          "item": "https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/korean-lhala-peel/"
-        }
-      ]
-    },
-    {
-      "@type": "Service",
-      "@id": "https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/korean-lhala-peel/#service",
-      "name": "Korean LHALA Peel",
-      "alternateName": "Chemical Peeling LHA untuk Kulit Cerah",
-      "description": "Korean LHALA Peel adalah treatment gentle chemical peel berbasis Lipo Hydroxy Acid (LHA) yang membantu mengeksfoliasi kulit secara lembut sekaligus menjaga kesehatan skin barrier, membantu mencerahkan kulit, memperbaiki tekstur, menyamarkan bekas jerawat, serta mengurangi tampilan pori-pori besar dengan downtime yang minimal.",
-      "url": "https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/korean-lhala-peel/",
-      "serviceType": "Chemical Peeling",
-      "category": "Derma Peel Treatment",
-      "provider": {
-        "@id": "https://sozoskinclinic.com/#organization"
-      },
-      "areaServed": {
-        "@type": "Country",
-        "name": "Indonesia"
-      },
-      "offers": {
-        "@type": "Offer",
-        "priceSpecification": {
-          "@type": "PriceSpecification",
-          "price": "789000",
-          "priceCurrency": "IDR",
-          "valueAddedTaxIncluded": true,
-          "description": "Mulai dari"
-        }
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/korean-lhala-peel/#faqpage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Apa itu Korean LHALA Peel?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Korean LHALA Peel adalah treatment gentle chemical peel berbasis Lipo Hydroxy Acid (LHA) yang dikombinasikan dengan lipid untuk membantu mengeksfoliasi kulit secara lembut sekaligus menjaga skin barrier tetap sehat. Berbeda dengan chemical peel konvensional, treatment ini bekerja sebagai skin remodeling treatment yang membantu mempercepat regenerasi kulit sehingga kulit tampak lebih cerah, halus, dan sehat dengan downtime yang minimal."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Apa manfaat Korean LHALA Peel untuk kulit?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Korean LHALA Peel membantu mengangkat sel kulit mati, memperbaiki tekstur kulit, mencerahkan kulit kusam, menyamarkan bekas jerawat, membantu meratakan warna kulit, serta mengurangi tampilan pori-pori besar. Dengan perawatan yang dilakukan secara berkala sesuai anjuran dokter, kulit juga dapat terasa lebih lembap, halus, dan tampak lebih glowing."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Apa perbedaan Korean LHALA Peel dengan chemical peel biasa?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Perbedaan utamanya terletak pada cara kerja dan kenyamanan setelah treatment. Chemical peel konvensional umumnya memberikan eksfoliasi yang lebih agresif sehingga sering menyebabkan kemerahan atau pengelupasan yang cukup jelas. Korean LHALA Peel menggunakan Lipo Hydroxy Acid (LHA) yang bekerja lebih lembut sehingga membantu mengeksfoliasi kulit sekaligus menjaga skin barrier. Karena itu, banyak pasien tidak mengalami pengelupasan yang terlihat dan dapat kembali beraktivitas setelah treatment sesuai anjuran dokter."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Apakah Korean LHALA Peel terasa sakit?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sebagian besar pasien hanya merasakan sensasi hangat, tingling, atau sedikit perih saat larutan diaplikasikan ke kulit. Sensasi tersebut umumnya bersifat sementara dan masih dapat ditoleransi. Tingkat kenyamanan setiap orang dapat berbeda tergantung kondisi kulit masing-masing."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Apakah kulit akan mengelupas setelah Korean LHALA Peel?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Tidak selalu. Korean LHALA Peel bekerja sebagai skin remodeling peel, sehingga banyak pasien tidak mengalami pengelupasan yang terlihat. Jika kulit mengalami deskuamasi atau pengelupasan ringan, kondisi tersebut biasanya hanya berlangsung beberapa hari sebagai bagian dari proses regenerasi kulit."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Mengapa setelah Korean LHALA Peel muncul jerawat baru?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Pada sebagian orang dapat terjadi skin purging, yaitu proses ketika mikrokomedo atau sumbatan yang sebelumnya berada di bawah permukaan kulit muncul lebih cepat. Hal ini merupakan respons yang normal terhadap proses regenerasi kulit dan biasanya hanya bersifat sementara. Namun apabila jerawat bertambah banyak atau berlangsung lebih lama, sebaiknya lakukan kontrol kembali sesuai jadwal yang diberikan dokter."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Berapa kali Korean LHALA Peel perlu dilakukan agar hasilnya optimal?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Jumlah sesi yang dibutuhkan dapat berbeda pada setiap orang, tergantung kondisi kulit dan tujuan perawatan. Beberapa orang mulai melihat kulit terasa lebih halus dan cerah setelah satu kali treatment, tetapi untuk membantu memperbaiki bekas jerawat, tekstur kulit, atau warna kulit yang tidak merata biasanya diperlukan beberapa sesi sesuai evaluasi dokter."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Berapa interval Korean LHALA Peel yang dianjurkan?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Apabila dilakukan sebagai treatment tunggal, Korean LHALA Peel umumnya dapat dilakukan setiap 1 minggu. Jika dikombinasikan dengan laser atau treatment lainnya, jadwal tindakan akan disesuaikan berdasarkan evaluasi dokter agar hasil tetap optimal dan kulit memiliki waktu regenerasi yang cukup."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Kapan hasil Korean LHALA Peel mulai terlihat?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sebagian pasien mulai merasakan kulit lebih halus, lembap, dan tampak lebih cerah dalam beberapa hari setelah treatment. Perbaikan tekstur kulit, bekas jerawat, pori-pori, dan pigmentasi biasanya akan terlihat lebih optimal setelah menjalani beberapa sesi secara rutin sesuai anjuran dokter."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Apakah Korean LHALA Peel aman untuk kulit sensitif?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Korean LHALA Peel dirancang sebagai treatment eksfoliasi yang lebih lembut dibandingkan chemical peel konvensional sehingga dapat menjadi pilihan untuk berbagai jenis kulit, termasuk kulit sensitif. Namun sebelum treatment, dokter tetap akan melakukan konsultasi dan evaluasi kondisi kulit untuk memastikan tindakan yang dipilih sesuai dengan kebutuhan dan kondisi kulit Anda."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Apakah Korean LHALA Peel aman dilakukan dalam jangka panjang?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Ya. Korean LHALA Peel tidak hanya membantu mengeksfoliasi kulit, tetapi juga mendukung regenerasi kulit dan membantu menjaga skin barrier tetap sehat. Selama dilakukan sesuai indikasi, menggunakan produk yang tepat, dan mengikuti evaluasi dokter, treatment ini tidak menyebabkan penipisan kulit."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Apa yang harus dilakukan setelah Korean LHALA Peel?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Setelah treatment, gunakan facial wash yang lembut, moisturizer, dan sunscreen setiap hari. Hindari penggunaan skincare berbahan aktif seperti AHA, BHA, retinol, atau hydroquinone selama sekitar 5-7 hari sesuai anjuran dokter. Selain itu, hindari mengelupas kulit secara paksa, paparan sinar matahari langsung tanpa perlindungan, serta aktivitas yang menyebabkan keringat berlebih dalam masa pemulihan."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Apakah Korean LHALA Peel bisa dikombinasikan dengan treatment lain?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Ya. Korean LHALA Peel dapat dikombinasikan dengan treatment lain seperti Glow Facial, IPL Glow, Rejuve Laser, DNA Glow, atau Korean Glass Skin sesuai kebutuhan kulit. Kombinasi treatment akan ditentukan oleh dokter berdasarkan hasil konsultasi untuk membantu memperoleh hasil yang lebih optimal."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Siapa yang cocok menjalani Korean LHALA Peel?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Treatment ini cocok bagi Anda yang memiliki kulit kusam, bekas jerawat, tekstur kulit tidak merata, pori-pori yang tampak besar, warna kulit tidak merata, atau ingin menjaga kulit tetap sehat dan glowing melalui eksfoliasi yang lebih lembut. Dokter akan melakukan analisis kondisi kulit terlebih dahulu untuk menentukan apakah Korean LHALA Peel merupakan pilihan yang tepat."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Berapa harga Korean LHALA Peel di Sozo Skin Clinic?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sozo Skin Clinic menyediakan berbagai pilihan Korean LHALA Peel, mulai dari single treatment hingga paket kombinasi dengan treatment lainnya. Promo dapat berbeda untuk new user, non-member, maupun member. Untuk mengetahui promo terbaru, paket yang sesuai dengan kebutuhan kulit, serta rekomendasi treatment terbaik, Anda dapat berkonsultasi langsung dengan tim Sozo Skin Clinic."
-          }
-        }
-      ]
     }
   ]
 }
+</script>
+
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+<!-- Font resmi Sozo: Poppins 400-800, di-load sekali -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>/* ============================================================
+     Token Sozo Design System V1.1, di-scope ke wrapper supaya
+     tidak bocor ke halaman Elementor lain. Density: compact
+     (treatment detail), sama dengan halaman Restylane Skin Booster.
+     ============================================================ */
+  .sozo-sku-korean-lhala-wrapper {
+    /* Color */
+    --color-brand-primary: #1A2080;
+    --color-brand-almond: #E9DFD5;
+    --color-white: #FFFFFF;
+    --color-text-primary: #171715;
+    --color-text-secondary: #41413E;
+    --color-text-muted: #777771;
+    --color-text-on-primary: #FFFFFF;
+    --color-border: #DFDBD4;
+    --color-border-strong: #C8C3BA;
+    --color-primary-hover: #151A6D;
+    --color-primary-subtle: rgba(26, 32, 128, 0.05);
+
+    /* Typography */
+    --font-family-primary: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --text-section-title: clamp(24px, 3vw, 32px);
+    --text-body: 16px;
+    --text-body-sm: 14px;
+    --text-label: 12px;
+    --leading-caption: 1.40;
+    --tracking-eyebrow: 0.12em;
+    --tracking-badge: 0.02em;
+
+    /* Spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-8: 48px;
+
+    /* Layout (compact: treatment detail) */
+    --container-max: 1280px;
+    --container-pad: 32px;
+    --section-y: var(--space-6);
+
+    /* Shape */
+    --radius-lg: 16px;
+    --radius-full: 999px;
+    --focus-ring: 2px solid var(--color-brand-primary);
+    --focus-offset: 3px;
+
+    /* Motion */
+    --duration-fast: 180ms;
+    --duration-card: 220ms;
+    --ease-standard: ease;
+
+    font-family: var(--font-family-primary) !important;
+    color: var(--color-text-primary) !important;
+    background-color: var(--color-white) !important;
+    line-height: 1.5 !important;
+  }
+
+  @media (max-width: 768px) {
+    .sozo-sku-korean-lhala-wrapper {
+      --container-pad: 20px;
+      --section-y: var(--space-5);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sozo-sku-korean-lhala-wrapper {
+      --duration-fast: 0ms;
+      --duration-card: 0ms;
+    }
+  }
+
+  .sozo-sku-korean-lhala-wrapper,
+  .sozo-sku-korean-lhala-wrapper * {
+    box-sizing: border-box !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper h1,
+  .sozo-sku-korean-lhala-wrapper h2,
+  .sozo-sku-korean-lhala-wrapper h3,
+  .sozo-sku-korean-lhala-wrapper p,
+  .sozo-sku-korean-lhala-wrapper ul,
+  .sozo-sku-korean-lhala-wrapper ol {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: var(--font-family-primary) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper a {
+    text-decoration: none !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-container {
+    width: min(100% - (var(--container-pad) * 2), var(--container-max)) !important;
+    margin-inline: auto !important;
+  }
+
+  /* ============ BUTTON (design-system/components/button.md) ============ */
+  .sozo-sku-korean-lhala-wrapper .btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: var(--space-2) !important;
+    min-height: 48px !important;
+    padding: 0 var(--space-6) !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--radius-full) !important;
+    font-family: var(--font-family-primary) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-standard) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .btn:hover {
+    transform: translateY(-1px) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .btn:active {
+    transform: translateY(0) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .btn:focus-visible {
+    outline: var(--focus-ring) !important;
+    outline-offset: var(--focus-offset) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .btn--primary,
+  .sozo-sku-korean-lhala-wrapper .btn--primary:visited {
+    background-color: var(--color-brand-primary) !important;
+    color: var(--color-text-on-primary) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .btn--primary:hover {
+    background-color: var(--color-primary-hover) !important;
+    color: var(--color-text-on-primary) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .btn--outline,
+  .sozo-sku-korean-lhala-wrapper .btn--outline:visited {
+    background-color: transparent !important;
+    border-color: var(--color-brand-primary) !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .btn--outline:hover {
+    background-color: var(--color-primary-subtle) !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  /* CTA hero: Buat Jadwal + Lihat Lokasi, selalu sejajar */
+  .sozo-sku-korean-lhala-wrapper .rs-cta {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: var(--space-3) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .btn__icon {
+    width: 16px !important;
+    font-size: 16px !important;
+    line-height: 1 !important;
+    flex: none !important;
+  }
+
+  /* ============ BADGE (design-system/components/badge.md) ============ */
+  .sozo-sku-korean-lhala-wrapper .badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 30px !important;
+    padding: 0 var(--space-3) !important;
+    border-radius: var(--radius-full) !important;
+    font-size: var(--text-label) !important;
+    font-weight: 600 !important;
+    line-height: var(--leading-caption) !important;
+    letter-spacing: var(--tracking-badge) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .badge--brand {
+    background-color: var(--color-brand-almond) !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .badge--label {
+    min-height: 30px !important;
+    padding: 0 18px !important;
+    margin-bottom: var(--space-4) !important;
+    background-color: var(--color-brand-almond) !important;
+    color: var(--color-brand-primary) !important;
+    letter-spacing: 0.25em !important;
+    text-transform: uppercase !important;
+    font-size: var(--text-label) !important;
+    font-weight: 600 !important;
+  }
+
+  /* ============ BREADCRUMB (design-system/components/breadcrumb.md) ============ */
+  .sozo-sku-korean-lhala-wrapper .breadcrumb {
+    padding-top: var(--space-4) !important;
+    margin-bottom: var(--space-4) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .breadcrumb__list {
+    list-style: none !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: var(--space-2) !important;
+    font-size: 13px !important;
+    line-height: var(--leading-caption) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .breadcrumb__list li {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: var(--space-2) !important;
+    margin: 0 !important;
+    list-style: none !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .breadcrumb__list li + li::before {
+    content: "/" !important;
+    color: var(--color-border-strong) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .breadcrumb a {
+    color: var(--color-text-muted) !important;
+    font-weight: 500 !important;
+    transition: color var(--duration-fast) var(--ease-standard) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .breadcrumb a:hover {
+    color: var(--color-brand-primary) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .breadcrumb a:focus-visible {
+    outline: var(--focus-ring) !important;
+    outline-offset: 2px !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .breadcrumb__current {
+    color: var(--color-brand-primary) !important;
+    font-weight: 600 !important;
+  }
+
+  /* ============ HERO ============ */
+  .sozo-sku-korean-lhala-wrapper .rs-hero {
+    padding-bottom: var(--section-y) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-hero__grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) !important;
+    gap: var(--space-8) !important;
+    align-items: center !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-hero__title {
+    margin-bottom: var(--space-4) !important;
+    font-size: clamp(28px, 2.8vw, 38px) !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  /* Masalah yang bisa diatasi */
+  .sozo-sku-korean-lhala-wrapper .rs-problems {
+    margin-bottom: var(--space-4) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-problems__label {
+    margin-bottom: var(--space-2) !important;
+    font-size: var(--text-label) !important;
+    font-weight: 600 !important;
+    line-height: var(--leading-caption) !important;
+    letter-spacing: var(--tracking-eyebrow) !important;
+    text-transform: uppercase !important;
+    color: var(--color-text-muted) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-problems__list {
+    list-style: none !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: var(--space-2) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-problems__list li {
+    margin: 0 !important;
+    list-style: none !important;
+  }
+
+  /* Paragraf intro: justify, selebar kolom (sama dengan Infus Whitening) */
+  .sozo-sku-korean-lhala-wrapper .rs-hero__desc {
+    margin-bottom: var(--space-5) !important;
+    font-size: var(--text-body) !important;
+    line-height: 1.7 !important;
+    color: var(--color-text-secondary) !important;
+    text-align: justify !important;
+    hyphens: auto !important;
+  }
+
+  /* Info: durasi, frekuensi, harga */
+  .sozo-sku-korean-lhala-wrapper .rs-info {
+    list-style: none !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    margin-bottom: var(--space-5) !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-lg) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-info__item {
+    display: flex !important;
+    align-items: center !important;
+    gap: var(--space-3) !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: var(--space-4) !important;
+    list-style: none !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-info__item + .rs-info__item {
+    border-left: 1px solid var(--color-border) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-info__icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: none !important;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: var(--radius-full) !important;
+    background-color: var(--color-brand-almond) !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-info__text {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-info__label {
+    font-size: var(--text-label) !important;
+    font-weight: 500 !important;
+    line-height: var(--leading-caption) !important;
+    color: var(--color-text-muted) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-info__value {
+    font-size: var(--text-body) !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  /* Gambar treatment: standalone, rasio 4:3 (design-system/components/image.md) */
+  .sozo-sku-korean-lhala-wrapper .rs-hero__media img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border-radius: var(--radius-lg) !important;
+  }
+
+  /* ============ BOTTOM CONTENT (DESKRIPSI TREATMENT) ============ */
+  .sozo-sku-korean-lhala-wrapper .rs-content {
+    padding-block: var(--section-y) !important;
+    border-top: 1px solid var(--color-border) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-section-title {
+    margin-bottom: var(--space-4) !important;
+    font-size: var(--text-section-title) !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-content__desc {
+    font-size: var(--text-body) !important;
+    line-height: 1.7 !important;
+    color: var(--color-text-secondary) !important;
+    margin-bottom: var(--space-4) !important;
+    text-align: justify !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-content__desc a,
+  .sozo-sku-korean-lhala-wrapper .rs-content__desc a:visited {
+    color: var(--color-brand-primary) !important;
+    font-weight: 600 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 4px !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-content__desc a:focus-visible {
+    outline: var(--focus-ring) !important;
+    outline-offset: 2px !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-content__subtitle {
+    margin: var(--space-2) 0 var(--space-3) !important;
+    font-size: var(--text-body) !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-content__checklist {
+    list-style: none !important;
+    margin: 0 0 var(--space-4) !important;
+    padding: 0 !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-content__checklist li {
+    position: relative !important;
+    padding-left: 28px !important;
+    margin-bottom: var(--space-2) !important;
+    font-size: var(--text-body) !important;
+    line-height: 1.7 !important;
+    color: var(--color-text-secondary) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-content__checklist li::before {
+    content: "\2713" !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    font-weight: 700 !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  /* Tahapan treatment: daftar bernomor */
+  .sozo-sku-korean-lhala-wrapper .rs-content__steps {
+    list-style: none !important;
+    counter-reset: rs-step !important;
+    margin: 0 0 var(--space-4) !important;
+    padding: 0 !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-content__steps li {
+    position: relative !important;
+    counter-increment: rs-step !important;
+    padding-left: 36px !important;
+    margin-bottom: var(--space-3) !important;
+    font-size: var(--text-body) !important;
+    line-height: 1.7 !important;
+    color: var(--color-text-secondary) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-content__steps li::before {
+    content: counter(rs-step) !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 2px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: var(--radius-full) !important;
+    background-color: var(--color-brand-almond) !important;
+    color: var(--color-brand-primary) !important;
+    font-size: var(--text-label) !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-content__steps strong {
+    color: var(--color-text-primary) !important;
+    font-weight: 600 !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-expandable {
+    display: grid !important;
+    grid-template-rows: 0fr !important;
+    transition: grid-template-rows var(--duration-card) var(--ease-standard) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-expandable.is-expanded {
+    grid-template-rows: 1fr !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-expandable__inner {
+    overflow: hidden !important;
+    min-height: 0 !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-expand-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: var(--space-2) !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin-top: var(--space-1) !important;
+    color: var(--color-brand-primary) !important;
+    font-family: var(--font-family-primary) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    transition: color var(--duration-fast) var(--ease-standard),
+                opacity var(--duration-fast) var(--ease-standard) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-expand-btn:hover {
+    color: var(--color-primary-hover) !important;
+    opacity: 0.85 !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-expand-btn:focus-visible {
+    outline: var(--focus-ring) !important;
+    outline-offset: 2px !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-expand-btn svg {
+    transition: transform var(--duration-fast) var(--ease-standard) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-expand-btn.is-active svg {
+    transform: rotate(180deg) !important;
+  }
+
+  /* ============ LOKASI ============
+     Tersedia di semua cabang: kartu dengan info kiri + chip kota kanan.
+     Chip mengarah ke /lokasi/[kota]/ (daftar kota sama dengan hub /lokasi/).
+     Mobile: info di atas, chip wrap di bawah. */
+  .sozo-sku-korean-lhala-wrapper .rs-loc {
+    padding-block: var(--section-y) !important;
+    border-top: 1px solid var(--color-border) !important;
+    scroll-margin-top: 80px !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-loc__intro {
+    margin-bottom: var(--space-5) !important;
+    font-size: var(--text-body) !important;
+    line-height: 1.7 !important;
+    color: var(--color-text-secondary) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-loc__card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) !important;
+    gap: var(--space-6) !important;
+    align-items: center !important;
+    padding: var(--space-6) !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-lg) !important;
+    background-color: var(--color-white) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-loc__info {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: var(--space-3) !important;
+    min-width: 0 !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-loc__name {
+    display: flex !important;
+    align-items: center !important;
+    gap: var(--space-2) !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-loc__name i {
+    font-size: 0.85em !important;
+    flex: none !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-loc__text {
+    font-size: var(--text-body-sm) !important;
+    line-height: 1.6 !important;
+    color: var(--color-text-secondary) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-loc__actions {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: var(--space-3) !important;
+    margin-top: var(--space-2) !important;
+  }
+
+  /* Tombol kartu lokasi: ukuran small (btn--sm di design system) */
+  .sozo-sku-korean-lhala-wrapper .rs-loc__actions .btn {
+    min-height: 40px !important;
+    padding: 0 18px !important;
+    font-size: 13px !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-loc__actions .btn__icon {
+    width: 14px !important;
+    font-size: 14px !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-loc__list {
+    list-style: none !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: var(--space-2) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-loc__list li {
+    margin: 0 !important;
+    list-style: none !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-loc__chip,
+  .sozo-sku-korean-lhala-wrapper .rs-loc__chip:visited {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 36px !important;
+    padding: 0 var(--space-4) !important;
+    border: 1px solid var(--color-border-strong) !important;
+    border-radius: var(--radius-full) !important;
+    background-color: var(--color-white) !important;
+    color: var(--color-brand-primary) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    transition: background-color var(--duration-fast) var(--ease-standard),
+                border-color var(--duration-fast) var(--ease-standard) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-loc__chip:hover {
+    border-color: var(--color-brand-primary) !important;
+    background-color: var(--color-primary-subtle) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-loc__chip:focus-visible {
+    outline: var(--focus-ring) !important;
+    outline-offset: 2px !important;
+  }
+
+  /* ============ FAQ ============ */
+  .sozo-sku-korean-lhala-wrapper .rs-faq {
+    padding-block: var(--section-y) !important;
+    border-top: 1px solid var(--color-border) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-faq__item {
+    border-bottom: 1px solid var(--color-border) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-faq__question {
+    width: 100% !important;
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: var(--space-4) !important;
+    padding: 18px 0 !important;
+    background: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    font-family: var(--font-family-primary) !important;
+    font-size: var(--text-body) !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+    white-space: normal !important;
+    color: var(--color-text-primary) !important;
+    cursor: pointer !important;
+    transition: color var(--duration-fast) var(--ease-standard) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-faq__question:hover {
+    color: var(--color-brand-primary) !important;
+    background: none !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-faq__question:focus-visible {
+    outline: var(--focus-ring) !important;
+    outline-offset: 2px !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-faq__question > span {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-faq__question svg {
+    flex-shrink: 0 !important;
+    color: var(--color-brand-primary) !important;
+    transition: transform var(--duration-fast) var(--ease-standard) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-faq__item.is-open .rs-faq__question svg {
+    transform: rotate(180deg) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-faq__answer {
+    max-height: 0 !important;
+    overflow: hidden !important;
+    transition: max-height var(--duration-card) var(--ease-standard) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-faq__item.is-open .rs-faq__answer {
+    max-height: 1000px !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-faq__answer p {
+    padding-bottom: 18px !important;
+    font-size: var(--text-body-sm) !important;
+    line-height: 1.7 !important;
+    color: var(--color-text-secondary) !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-faq__answer a,
+  .sozo-sku-korean-lhala-wrapper .rs-faq__answer a:visited {
+    color: var(--color-brand-primary) !important;
+    font-weight: 600 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 4px !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-faq__answer a:focus-visible {
+    outline: var(--focus-ring) !important;
+    outline-offset: 2px !important;
+  }
+
+  /* ============================================================
+     RESPONSIVE (breakpoint design system: 1024 / 768 / 480)
+     ============================================================ */
+  @media (max-width: 1024px) {
+    /* Hero satu kolom: teks dulu, gambar di bawah CTA */
+    .sozo-sku-korean-lhala-wrapper .rs-hero__grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: var(--space-5) !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-hero__media img {
+      aspect-ratio: 16 / 9 !important;
+      max-height: 400px !important;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .sozo-sku-korean-lhala-wrapper .breadcrumb {
+      padding-top: var(--space-3) !important;
+      margin-bottom: var(--space-3) !important;
+    }
+
+    /* Breadcrumb: font kecil supaya muat maksimal 2 baris.
+       Tiap item tidak dipotong di tengah (nowrap per item). */
+    .sozo-sku-korean-lhala-wrapper .breadcrumb__list {
+      flex-wrap: wrap !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .breadcrumb__list li {
+      white-space: nowrap !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .breadcrumb__list,
+    .sozo-sku-korean-lhala-wrapper .breadcrumb__list li,
+    .sozo-sku-korean-lhala-wrapper .breadcrumb__list a,
+    .sozo-sku-korean-lhala-wrapper .breadcrumb__current {
+      font-size: 11px !important;
+      line-height: 1.4 !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .breadcrumb__list,
+    .sozo-sku-korean-lhala-wrapper .breadcrumb__list li {
+      gap: 4px !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .breadcrumb__list li {
+      flex: none !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-hero__title {
+      margin-bottom: var(--space-2) !important;
+      font-size: 20px !important;
+      line-height: 1.25 !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-problems {
+      margin-bottom: var(--space-3) !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-problems__label {
+      margin-bottom: 6px !important;
+      font-size: 11px !important;
+    }
+
+    /* Badge masalah: satu baris, geser ke samping kalau tidak muat (EX-04) */
+    .sozo-sku-korean-lhala-wrapper .rs-problems__list {
+      flex-wrap: nowrap !important;
+      gap: 6px !important;
+      overflow-x: auto !important;
+      scrollbar-width: none !important;
+      -webkit-overflow-scrolling: touch !important;
+      -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%) !important;
+      mask-image: linear-gradient(to right, #000 88%, transparent 100%) !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-problems__list::-webkit-scrollbar {
+      display: none !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .badge {
+      flex: none !important;
+      min-height: 26px !important;
+      padding: 0 10px !important;
+      font-size: 11px !important;
+      white-space: nowrap !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-hero__desc {
+      margin-bottom: var(--space-4) !important;
+      font-size: 13px !important;
+      line-height: 1.6 !important;
+    }
+
+    /* Info tetap 3 kolom, ikon disembunyikan supaya ringkas */
+    .sozo-sku-korean-lhala-wrapper .rs-info {
+      margin-bottom: var(--space-4) !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-info__item {
+      justify-content: center !important;
+      padding: 10px 6px !important;
+      text-align: center !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-info__icon {
+      display: none !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-info__label {
+      font-size: 11px !important;
+      line-height: 1.3 !important;
+    }
+
+    /* Nilai tidak dipotong ke baris baru (mis. "Rp 7.798.000") */
+    .sozo-sku-korean-lhala-wrapper .rs-info__value {
+      font-size: 13px !important;
+      white-space: nowrap !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .btn {
+      min-height: 44px !important;
+      font-size: 13px !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .btn__icon {
+      width: 15px !important;
+      font-size: 15px !important;
+    }
+
+    /* Bottom content + FAQ: skala font sama dengan hero (H2 < H1 20px, body 13px) */
+    .sozo-sku-korean-lhala-wrapper .rs-section-title {
+      margin-bottom: var(--space-3) !important;
+      font-size: 18px !important;
+      line-height: 1.3 !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .badge--label {
+      min-height: 26px !important;
+      margin-bottom: var(--space-3) !important;
+      padding: 0 12px !important;
+      font-size: 10px !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-content__subtitle {
+      margin: var(--space-1) 0 var(--space-2) !important;
+      font-size: 14px !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-content__desc,
+    .sozo-sku-korean-lhala-wrapper .rs-content__checklist li,
+    .sozo-sku-korean-lhala-wrapper .rs-content__steps li {
+      font-size: 13px !important;
+      line-height: 1.6 !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-content__checklist li {
+      padding-left: 22px !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-content__steps li {
+      padding-left: 30px !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-content__steps li::before {
+      top: 1px !important;
+      width: 20px !important;
+      height: 20px !important;
+      font-size: 11px !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-content__desc {
+      margin-bottom: var(--space-3) !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-expand-btn {
+      font-size: 13px !important;
+    }
+
+    /* CTA hero & kartu lokasi sejajar, masing-masing setengah lebar */
+    .sozo-sku-korean-lhala-wrapper .rs-cta .btn,
+    .sozo-sku-korean-lhala-wrapper .rs-loc__actions .btn {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      padding: 0 var(--space-3) !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-loc__intro {
+      margin-bottom: var(--space-4) !important;
+      font-size: 13px !important;
+      line-height: 1.6 !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-loc__card {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: var(--space-4) !important;
+      padding: var(--space-4) !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-loc__name {
+      font-size: 15px !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-loc__text {
+      font-size: 13px !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-loc__list {
+      gap: 6px !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-loc__chip,
+    .sozo-sku-korean-lhala-wrapper .rs-loc__chip:visited {
+      min-height: 32px !important;
+      padding: 0 var(--space-3) !important;
+      font-size: 12px !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-faq__question {
+      padding: 12px 0 !important;
+      font-size: 13px !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-faq__question svg {
+      width: 18px !important;
+      height: 18px !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-faq__answer p {
+      padding-bottom: 12px !important;
+      font-size: 13px !important;
+      line-height: 1.6 !important;
+    }
+  }
+
+  /* HP kecil (320–360px): breadcrumb tetap maksimal 2 baris, harga tetap 1 baris */
+  @media (max-width: 360px) {
+    .sozo-sku-korean-lhala-wrapper .breadcrumb__list,
+    .sozo-sku-korean-lhala-wrapper .breadcrumb__list li,
+    .sozo-sku-korean-lhala-wrapper .breadcrumb__list a,
+    .sozo-sku-korean-lhala-wrapper .breadcrumb__current {
+      font-size: 10px !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .breadcrumb__list,
+    .sozo-sku-korean-lhala-wrapper .breadcrumb__list li {
+      gap: 2px !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-info__item {
+      padding: 10px 4px !important;
+    }
+
+    .sozo-sku-korean-lhala-wrapper .rs-info__value {
+      font-size: 12px !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .sozo-sku-korean-lhala-wrapper .btn {
+      font-size: 13px !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sozo-sku-korean-lhala-wrapper .btn:hover {
+      transform: none !important;
+    }
+  }
+
+  /* ============ FLOATING WHATSAPP (design-system/components/whatsapp-cta.md) ============
+     JS memindahkan tombol ke <body> supaya position: fixed tidak terkunci
+     oleh transform di container Elementor. Karena itu token ditulis langsung
+     di class ini, bukan lewat wrapper. Tombol tampil sejak halaman dibuka.
+     Bentuk pill + label "Buat Jadwal", sama dengan CTA hero. */
+  .sozo-wa-float {
+    position: fixed !important;
+    right: 24px !important;
+    bottom: 40px !important;
+    z-index: 900 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    height: 48px !important;
+    padding: 0 24px !important;
+    border-radius: 999px !important;
+    background-color: #E9DFD5 !important;
+    color: #1A2080 !important;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    box-shadow: 0 16px 40px rgba(23, 23, 21, 0.10) !important;
+    text-decoration: none !important;
+    transition:
+      opacity 180ms ease,
+      visibility 180ms ease,
+      transform 180ms ease,
+      background-color 180ms ease !important;
+  }
+
+  /* Disembunyikan saat footer terlihat supaya tidak menutupi link footer */
+  .sozo-wa-float.is-hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateY(8px) !important;
+  }
+
+  /* Hover berubah ke biru brand supaya jelas tombol bisa diklik */
+  .sozo-wa-float:hover {
+    background-color: #1A2080 !important;
+    color: #FFFFFF !important;
+    transform: translateY(-1px) !important;
+  }
+
+  .sozo-wa-float:focus-visible {
+    outline: 2px solid #1A2080 !important;
+    outline-offset: 3px !important;
+  }
+
+  .sozo-wa-float i {
+    font-size: 18px !important;
+    line-height: 1 !important;
+  }
+
+  /* Mobile: lebih ringkas supaya tidak banyak menutupi konten */
+  @media (max-width: 768px) {
+    .sozo-wa-float {
+      right: 16px !important;
+      bottom: 28px !important;
+      gap: 6px !important;
+      height: 42px !important;
+      padding: 0 16px !important;
+      font-size: 12px !important;
+    }
+
+    .sozo-wa-float i {
+      font-size: 16px !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sozo-wa-float,
+    .sozo-wa-float:hover {
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* List di jawaban FAQ (mis. aftercare, harga paket) */
+  .sozo-sku-korean-lhala-wrapper .rs-faq__answer ol,
+  .sozo-sku-korean-lhala-wrapper .rs-faq__answer ul {
+    margin: -6px 0 18px !important;
+    padding-left: 20px !important;
+  }
+
+  .sozo-sku-korean-lhala-wrapper .rs-faq__answer ol { list-style: decimal !important; }
+  .sozo-sku-korean-lhala-wrapper .rs-faq__answer ul { list-style: disc !important; }
+
+  .sozo-sku-korean-lhala-wrapper .rs-faq__answer li {
+    margin-bottom: 4px !important;
+    font-size: var(--text-body-sm) !important;
+    line-height: 1.7 !important;
+    color: var(--color-text-secondary) !important;
+  }
+</style>
+
+<div class="sozo-sku-korean-lhala-wrapper" id="sozo-korean-lhala-widget">
+
+  <!-- ===== HERO ===== -->
+  <section class="rs-hero">
+    <div class="rs-container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb__list">
+          <li><a href="https://sozoskinclinic.com/">Beranda</a></li>
+          <li><a href="https://sozoskinclinic.com/treatment/">Treatment</a></li>
+          <li><a href="https://sozoskinclinic.com/skin-treatment/">Skin Treatment</a></li>
+          <li><a href="https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/">Derma Peel Treatment</a></li>
+          <li><span class="breadcrumb__current" aria-current="page">Korean LHALA Peel</span></li>
+        </ol>
+      </nav>
+
+      <div class="rs-hero__grid">
+        <div class="rs-hero__content">
+          <h1 class="rs-hero__title">Korean LHALA Peel: Peeling Lembut untuk Kulit Cerah &amp; Skin Barrier Kuat</h1>
+
+          <div class="rs-problems">
+            <p class="rs-problems__label" id="rs-problems-label">Membantu mengatasi</p>
+            <ul class="rs-problems__list" aria-labelledby="rs-problems-label">
+              <li class="badge badge--brand">Kulit Kusam</li>
+              <li class="badge badge--brand">Bekas Jerawat</li>
+              <li class="badge badge--brand">Pori Besar</li>
+              <li class="badge badge--brand">Tekstur Kasar</li>
+            </ul>
+          </div>
+
+          <p class="rs-hero__desc">
+            Korean LHALA Peel adalah chemical peel lembut berbasis Lipo Hydroxy Acid (LHA) yang mengangkat sel kulit mati, mencerahkan kulit kusam, dan memperbaiki tekstur sambil menjaga skin barrier tetap sehat. Prosesnya sekitar 75 menit dengan downtime minimal.
+          </p>
+
+          <ul class="rs-info">
+          <li class="rs-info__item">
+            <span class="rs-info__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
+            <span class="rs-info__text">
+              <span class="rs-info__label">Estimasi Treatment</span>
+              <span class="rs-info__value">75 Menit</span>
+            </span>
+          </li>
+          <li class="rs-info__item">
+            <span class="rs-info__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></span>
+            <span class="rs-info__text">
+              <span class="rs-info__label">Frekuensi Sesi</span>
+              <span class="rs-info__value">Tiap 1 Minggu</span>
+            </span>
+          </li>
+          <li class="rs-info__item">
+            <span class="rs-info__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" x2="7.01" y1="7" y2="7"></line></svg></span>
+            <span class="rs-info__text">
+              <span class="rs-info__label">Harga</span>
+              <span class="rs-info__value">Rp 789.000</span>
+            </span>
+          </li>
+          </ul>
+
+          <div class="rs-cta">
+            <a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Derma%20Peel%20di%20Sozo%20%5Bsrc%3AORG-Derma-Peel%5D" class="btn btn--primary" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp btn__icon" aria-hidden="true"></i><span>Buat Jadwal</span></a>
+            <a href="#rs-lokasi" class="btn btn--outline"><i class="fa-solid fa-location-dot btn__icon" aria-hidden="true"></i><span>Lihat Lokasi</span></a>
+          </div>
+        </div>
+
+        <div class="rs-hero__media">
+          <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/11/korean-lhala-peel.webp" alt="Dokter mengoleskan Korean LHALA Peel ke wajah pasien di Sozo Skin Clinic" width="678" height="452" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TENTANG TREATMENT ===== -->
+  <section class="rs-content" aria-labelledby="rs-content-title">
+    <div class="rs-container">
+      <span class="badge badge--label">TENTANG TREATMENT</span>
+      <h2 class="rs-section-title" id="rs-content-title">Mengenal Korean LHALA Peel</h2>
+
+      <p class="rs-content__desc">
+        Korean LHALA Peel adalah chemical peel lembut berbasis Lipo Hydroxy Acid (LHA) yang dipadukan dengan lipid. Treatment ini mengeksfoliasi kulit secara perlahan dan mempercepat regenerasi sel, tanpa pengelupasan berlebihan seperti chemical peel konvensional.
+      </p>
+      <p class="rs-content__desc">
+        Molekul LHA lebih besar dibandingkan beberapa jenis AHA, sehingga eksfoliasi berlangsung lebih terkontrol. Kandungan lipidnya menjaga kelembapan selama proses regenerasi, jadi kulit tetap nyaman setelah tindakan. Treatment ini banyak dipilih untuk kulit kusam, bekas jerawat, pori besar, dan warna kulit tidak merata.
+      </p>
+
+      <div class="rs-expandable" id="rsContentExpandable">
+        <div class="rs-expandable__inner">
+          <h3 class="rs-content__subtitle">Manfaat Korean LHALA Peel</h3>
+          <ul class="rs-content__checklist">
+            <li>Mengangkat sel kulit mati secara lembut.</li>
+            <li>Mencerahkan kulit yang tampak kusam.</li>
+            <li>Memperbaiki tekstur kulit agar terasa lebih halus.</li>
+            <li>Menyamarkan bekas jerawat dan noda pasca inflamasi.</li>
+            <li>Meratakan warna kulit dan mengurangi tampilan pori besar.</li>
+            <li>Menjaga skin barrier tetap sehat selama proses regenerasi.</li>
+          </ul>
+          <p class="rs-content__desc">
+            Hasil dapat berbeda pada setiap orang, tergantung kondisi kulit, rutinitas perawatan, dan jumlah sesi.
+          </p>
+
+          <h3 class="rs-content__subtitle">Bedanya dengan Chemical Peel Biasa</h3>
+          <p class="rs-content__desc">
+            Chemical peel konvensional mengangkat lapisan kulit mati secara lebih agresif, sehingga sering menimbulkan kemerahan, perih, dan pengelupasan yang jelas. Korean LHALA Peel bekerja bertahap. Banyak pasien tidak mengalami pengelupasan yang terlihat, dan kulit justru terasa lebih halus serta lembap setelah treatment.
+          </p>
+
+          <h3 class="rs-content__subtitle">Tahapan Korean LHALA Peel (75 Menit)</h3>
+          <ol class="rs-content__steps">
+            <li><strong>Konsultasi dan analisis kulit.</strong> Dokter memeriksa hidrasi, tekstur, bekas jerawat, pigmentasi, dan kondisi skin barrier untuk memastikan treatment ini sesuai.</li>
+            <li><strong>Pembersihan wajah.</strong> Sisa makeup, minyak, dan kotoran diangkat agar larutan bekerja optimal.</li>
+            <li><strong>Aplikasi larutan.</strong> Larutan Korean LHALA Peel dioleskan merata di wajah. Anda mungkin merasakan hangat atau tingling ringan.</li>
+            <li><strong>Pemantauan.</strong> Larutan dibiarkan bekerja sesuai kebutuhan kulit sambil dokter memantau respons kulit.</li>
+            <li><strong>Aftercare.</strong> Dokter memberikan panduan perawatan setelah tindakan, termasuk moisturizer, sunscreen, dan skincare yang perlu dihindari sementara.</li>
+          </ol>
+
+          <h3 class="rs-content__subtitle">Siapa yang Cocok?</h3>
+          <p class="rs-content__desc">
+            Korean LHALA Peel cocok untuk kulit kusam, bekas jerawat, tekstur kasar, pori tampak besar, kulit berminyak dengan penumpukan sel kulit mati, atau warna kulit tidak merata. Dokter akan mengevaluasi kondisi kulit Anda sebelum tindakan.
+          </p>
+
+          <h3 class="rs-content__subtitle">Treatment Peeling Terkait</h3>
+          <p class="rs-content__desc">
+            Lihat juga <a href="https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/glow-peel/">Glow Peel</a> untuk mencerahkan kulit, <a href="https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/acne-peel/">Acne Peel</a> untuk jerawat aktif, dan <a href="https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/dazling-glow-peel/">Dazzling Glow Peel</a> untuk regenerasi kulit yang lebih dalam, atau kembali ke halaman <a href="https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/">Derma Peel Treatment</a>.
+          </p>
+        </div>
+      </div>
+
+      <button type="button" class="rs-expand-btn" id="rsExpandBtn" onclick="toggleKoreanLhalaDesc()" aria-expanded="false" aria-controls="rsContentExpandable">
+        <span id="rsExpandBtnText">Baca Selengkapnya</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== LOKASI (Korean LHALA Peel tersedia di semua cabang) ===== -->
+  <section class="rs-loc" id="rs-lokasi" aria-labelledby="rs-loc-title">
+    <div class="rs-container">
+      <span class="badge badge--label">LOKASI</span>
+      <h2 class="rs-section-title" id="rs-loc-title">Lokasi Treatment Korean LHALA Peel Terdekat di Sozo</h2>
+      <p class="rs-loc__intro">Korean LHALA Peel tersedia di seluruh cabang Sozo Skin Clinic di Indonesia. Pilih kota terdekat untuk melihat alamat dan jam operasional cabang.</p>
+
+      <div class="rs-loc__card">
+        <div class="rs-loc__info">
+          <h3 class="rs-loc__name"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Tersedia di Semua Cabang Sozo</h3>
+          <p class="rs-loc__text">Pilih cabang Sozo yang paling dekat dengan Anda. Konfirmasi jadwal terlebih dahulu sebelum datang.</p>
+          <div class="rs-loc__actions">
+            <a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Derma%20Peel%20di%20Sozo%20%5Bsrc%3AORG-Derma-Peel%5D" class="btn btn--primary" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp btn__icon" aria-hidden="true"></i><span>Buat Jadwal</span></a>
+            <a href="https://sozoskinclinic.com/lokasi/" class="btn btn--outline"><i class="fa-solid fa-map-location-dot btn__icon" aria-hidden="true"></i><span>Semua Lokasi</span></a>
+          </div>
+        </div>
+        <ul class="rs-loc__list" aria-label="Kota cabang Sozo Skin Clinic">
+          <li><a href="https://sozoskinclinic.com/lokasi/jakarta/" class="rs-loc__chip">Jakarta</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/tangerang/" class="rs-loc__chip">Tangerang</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/depok/" class="rs-loc__chip">Depok</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/bogor/" class="rs-loc__chip">Bogor</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/bekasi/" class="rs-loc__chip">Bekasi</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/bandung/" class="rs-loc__chip">Bandung</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/surabaya/" class="rs-loc__chip">Surabaya</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/semarang/" class="rs-loc__chip">Semarang</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/jogja/" class="rs-loc__chip">Jogja</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/malang/" class="rs-loc__chip">Malang</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/medan/" class="rs-loc__chip">Medan</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/makassar/" class="rs-loc__chip">Makassar</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="rs-faq" aria-labelledby="rs-faq-title">
+    <div class="rs-container">
+      <h2 class="rs-section-title" id="rs-faq-title">Pertanyaan Seputar Korean LHALA Peel</h2>
+
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleKoreanLhalaFaq(this)" aria-expanded="false" aria-controls="rs-faq-1-content" id="rs-faq-1-trigger">
+          <span>Apa itu Korean LHALA Peel?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-1-content" role="region" aria-labelledby="rs-faq-1-trigger">
+          <p>Korean LHALA Peel adalah chemical peel lembut berbasis Lipo Hydroxy Acid (LHA) yang dipadukan dengan lipid. Treatment ini mengeksfoliasi kulit secara perlahan sambil menjaga skin barrier, sehingga kulit tampak lebih cerah, halus, dan sehat dengan downtime minimal.</p>
+        </div>
+      </div>
+
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleKoreanLhalaFaq(this)" aria-expanded="false" aria-controls="rs-faq-2-content" id="rs-faq-2-trigger">
+          <span>Apa manfaat Korean LHALA Peel untuk kulit?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-2-content" role="region" aria-labelledby="rs-faq-2-trigger">
+          <p>Korean LHALA Peel membantu mengangkat sel kulit mati, memperbaiki tekstur, mencerahkan kulit kusam, menyamarkan bekas jerawat, meratakan warna kulit, dan mengurangi tampilan pori besar. Dengan perawatan rutin sesuai anjuran dokter, kulit juga terasa lebih lembap dan tampak glowing.</p>
+        </div>
+      </div>
+
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleKoreanLhalaFaq(this)" aria-expanded="false" aria-controls="rs-faq-3-content" id="rs-faq-3-trigger">
+          <span>Apa bedanya Korean LHALA Peel dengan chemical peel biasa?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-3-content" role="region" aria-labelledby="rs-faq-3-trigger">
+          <p>Chemical peel konvensional umumnya mengeksfoliasi lebih agresif, sehingga sering memicu kemerahan atau pengelupasan yang jelas. Korean LHALA Peel memakai LHA yang bekerja lebih perlahan dan terkontrol, ditambah lipid yang menjaga kelembapan. Banyak pasien tidak mengalami pengelupasan yang terlihat dan bisa kembali beraktivitas setelah treatment.</p>
+        </div>
+      </div>
+
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleKoreanLhalaFaq(this)" aria-expanded="false" aria-controls="rs-faq-4-content" id="rs-faq-4-trigger">
+          <span>Apakah Korean LHALA Peel terasa sakit?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-4-content" role="region" aria-labelledby="rs-faq-4-trigger">
+          <p>Sebagian besar pasien hanya merasakan sensasi hangat, tingling, atau sedikit perih saat larutan dioleskan. Sensasi ini bersifat sementara dan masih dapat ditoleransi, meski tingkat kenyamanan tiap orang bisa berbeda.</p>
+        </div>
+      </div>
+
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleKoreanLhalaFaq(this)" aria-expanded="false" aria-controls="rs-faq-5-content" id="rs-faq-5-trigger">
+          <span>Apakah kulit akan mengelupas setelah treatment?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-5-content" role="region" aria-labelledby="rs-faq-5-trigger">
+          <p>Tidak selalu. Banyak pasien tidak mengalami pengelupasan yang terlihat. Jika muncul pengelupasan ringan, biasanya hanya berlangsung beberapa hari sebagai bagian dari proses regenerasi kulit.</p>
+        </div>
+      </div>
+
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleKoreanLhalaFaq(this)" aria-expanded="false" aria-controls="rs-faq-6-content" id="rs-faq-6-trigger">
+          <span>Mengapa muncul jerawat baru setelah Korean LHALA Peel?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-6-content" role="region" aria-labelledby="rs-faq-6-trigger">
+          <p>Pada sebagian orang dapat terjadi <em>skin purging</em>, yaitu sumbatan di bawah permukaan kulit muncul lebih cepat karena regenerasi kulit meningkat. Kondisi ini normal dan biasanya sementara. Jika jerawat bertambah banyak atau tidak kunjung membaik, lakukan kontrol ke dokter sesuai jadwal.</p>
+        </div>
+      </div>
+
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleKoreanLhalaFaq(this)" aria-expanded="false" aria-controls="rs-faq-7-content" id="rs-faq-7-trigger">
+          <span>Berapa kali Korean LHALA Peel perlu dilakukan?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-7-content" role="region" aria-labelledby="rs-faq-7-trigger">
+          <p>Jumlah sesi tergantung kondisi kulit dan tujuan perawatan. Sebagian orang sudah merasakan kulit lebih halus dan cerah setelah satu kali treatment. Untuk bekas jerawat, tekstur, atau warna kulit tidak merata, biasanya dibutuhkan beberapa sesi sesuai evaluasi dokter.</p>
+        </div>
+      </div>
+
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleKoreanLhalaFaq(this)" aria-expanded="false" aria-controls="rs-faq-8-content" id="rs-faq-8-trigger">
+          <span>Berapa interval Korean LHALA Peel yang dianjurkan?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-8-content" role="region" aria-labelledby="rs-faq-8-trigger">
+          <p>Sebagai treatment tunggal, Korean LHALA Peel umumnya dapat dilakukan setiap 1 minggu. Jika dikombinasikan dengan laser atau treatment lain, dokter akan menyesuaikan jadwalnya agar kulit punya waktu regenerasi yang cukup.</p>
+        </div>
+      </div>
+
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleKoreanLhalaFaq(this)" aria-expanded="false" aria-controls="rs-faq-9-content" id="rs-faq-9-trigger">
+          <span>Kapan hasilnya mulai terlihat?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-9-content" role="region" aria-labelledby="rs-faq-9-trigger">
+          <p>Kulit biasanya terasa lebih halus, lembap, dan cerah dalam beberapa hari setelah treatment. Perbaikan tekstur, bekas jerawat, pori, dan pigmentasi terlihat lebih optimal setelah beberapa sesi rutin.</p>
+        </div>
+      </div>
+
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleKoreanLhalaFaq(this)" aria-expanded="false" aria-controls="rs-faq-10-content" id="rs-faq-10-trigger">
+          <span>Apakah Korean LHALA Peel aman untuk kulit sensitif?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-10-content" role="region" aria-labelledby="rs-faq-10-trigger">
+          <p>Korean LHALA Peel lebih lembut dibandingkan chemical peel konvensional, sehingga bisa menjadi pilihan untuk berbagai jenis kulit, termasuk kulit sensitif. Dokter tetap memeriksa kondisi kulit Anda lebih dulu untuk memastikan treatment ini sesuai.</p>
+        </div>
+      </div>
+
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleKoreanLhalaFaq(this)" aria-expanded="false" aria-controls="rs-faq-11-content" id="rs-faq-11-trigger">
+          <span>Apakah aman dilakukan dalam jangka panjang?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-11-content" role="region" aria-labelledby="rs-faq-11-trigger">
+          <p>Ya, selama dilakukan sesuai indikasi dan evaluasi dokter. Korean LHALA Peel mendukung regenerasi kulit dan membantu menjaga skin barrier, sehingga tidak menyebabkan penipisan kulit bila dilakukan dengan benar.</p>
+        </div>
+      </div>
+
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleKoreanLhalaFaq(this)" aria-expanded="false" aria-controls="rs-faq-12-content" id="rs-faq-12-trigger">
+          <span>Apa yang perlu dilakukan setelah Korean LHALA Peel?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-12-content" role="region" aria-labelledby="rs-faq-12-trigger">
+          <p>Gunakan sabun wajah yang lembut, moisturizer, dan sunscreen setiap hari. Hindari skincare berbahan aktif seperti AHA, BHA, retinol, atau hydroquinone selama sekitar 5–7 hari sesuai anjuran dokter. Jangan mengelupas kulit secara paksa, lindungi kulit dari sinar matahari, dan hindari aktivitas yang memicu keringat berlebih selama masa pemulihan.</p>
+        </div>
+      </div>
+
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleKoreanLhalaFaq(this)" aria-expanded="false" aria-controls="rs-faq-13-content" id="rs-faq-13-trigger">
+          <span>Apakah bisa dikombinasikan dengan treatment lain?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-13-content" role="region" aria-labelledby="rs-faq-13-trigger">
+          <p>Bisa. Korean LHALA Peel dapat dikombinasikan dengan treatment seperti <a href="https://sozoskinclinic.com/skin-treatment/facial-treatment/">facial</a>, <a href="https://sozoskinclinic.com/skin-treatment/ipl-treatment/ipl-glow/">IPL Glow</a>, <a href="https://sozoskinclinic.com/skin-treatment/laser-treatment/">laser</a>, atau <a href="https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/dna-glow/">DNA Glow</a>. Dokter menentukan kombinasinya berdasarkan hasil konsultasi.</p>
+        </div>
+      </div>
+
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleKoreanLhalaFaq(this)" aria-expanded="false" aria-controls="rs-faq-14-content" id="rs-faq-14-trigger">
+          <span>Siapa yang cocok menjalani Korean LHALA Peel?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-14-content" role="region" aria-labelledby="rs-faq-14-trigger">
+          <p>Treatment ini cocok untuk Anda yang memiliki kulit kusam, bekas jerawat, tekstur kasar, pori tampak besar, kulit berminyak, atau warna kulit tidak merata, serta ingin menjaga kulit tetap sehat dengan eksfoliasi yang lembut.</p>
+        </div>
+      </div>
+
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleKoreanLhalaFaq(this)" aria-expanded="false" aria-controls="rs-faq-15-content" id="rs-faq-15-trigger">
+          <span>Berapa harga Korean LHALA Peel di Sozo Skin Clinic?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-15-content" role="region" aria-labelledby="rs-faq-15-trigger">
+          <p>Harga Korean LHALA Peel Rp 789.000 per sesi dan tersedia di semua cabang Sozo Skin Clinic. Untuk promo terbaru dan pilihan paket, klik tombol Buat Jadwal untuk terhubung dengan tim kami melalui WhatsApp.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Derma%20Peel%20di%20Sozo%20%5Bsrc%3AORG-Derma-Peel%5D" class="sozo-wa-float" id="rsWaFloat" target="_blank" rel="noopener noreferrer" aria-label="Buat Jadwal via WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Buat Jadwal</span></a>
+
+<!-- data-no-optimize: dikecualikan dari LiteSpeed "Delay JS" supaya onclick FAQ & Baca Selengkapnya langsung jalan di klik pertama -->
+<script data-no-optimize="1">
+  function toggleKoreanLhalaFaq(btn) {
+    var item = btn.closest('.rs-faq__item');
+    var isOpen = btn.getAttribute('aria-expanded') === 'true';
+    var widget = document.getElementById('sozo-korean-lhala-widget');
+    var items = widget ? widget.querySelectorAll('.rs-faq__item') : [];
+
+    Array.prototype.forEach.call(items, function (other) {
+      if (other !== item) {
+        other.querySelector('.rs-faq__question').setAttribute('aria-expanded', 'false');
+        other.classList.remove('is-open');
+      }
+    });
+
+    btn.setAttribute('aria-expanded', String(!isOpen));
+    item.classList.toggle('is-open', !isOpen);
+  }
+
+  function toggleKoreanLhalaDesc() {
+    var content = document.getElementById('rsContentExpandable');
+    var btn = document.getElementById('rsExpandBtn');
+    var btnText = document.getElementById('rsExpandBtnText');
+    if (!content || !btn || !btnText) return;
+
+    var isExpanded = content.classList.contains('is-expanded');
+    content.classList.toggle('is-expanded', !isExpanded);
+    btn.classList.toggle('is-active', !isExpanded);
+    btn.setAttribute('aria-expanded', String(!isExpanded));
+    btnText.textContent = !isExpanded ? 'Tampilkan Lebih Sedikit' : 'Baca Selengkapnya';
+  }
+
+  (function initKoreanLhalaWaFloat() {
+    var fab = document.getElementById('rsWaFloat');
+    if (!fab) return;
+    document.body.appendChild(fab);
+    var ticking = false;
+    function updateFab() {
+      ticking = false;
+      var zone = window.innerWidth <= 768 ? 700 : 400;
+      var distanceToBottom = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+      fab.classList.toggle('is-hidden', distanceToBottom < zone);
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(updateFab); }
+    }, { passive: true });
+    window.addEventListener('resize', updateFab);
+    window.addEventListener('load', updateFab);
+  })();
 </script>
