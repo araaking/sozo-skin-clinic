@@ -893,7 +893,11 @@ add_action('wp_head', function() {
         .sozo-promo-wrapper .cat-block-head h3 { margin: 0 !important; font-size: var(--text-h5) !important; font-weight: 600 !important; line-height: var(--leading-h5) !important; }
         .sozo-promo-wrapper .sz-promo-empty { margin: 0 !important; font-size: var(--text-body-sm) !important; color: var(--color-text-secondary) !important; }
 
-        /* ---------- Slider + kartu promo (components/promo-card.md, EX-02 untuk banner 16:9) ---------- */
+        /* ---------- Slider + kartu promo (components/promo-card.md, EX-02 untuk banner 16:9) ----------
+           4 Des 2026: desain promo bulanan berubah dari 1:1 ke landscape.
+           Ukuran asli file desain 2560x1529 (rasio 5:3, bukan 16:9 persis), jadi kartu kategori pakai 5:3
+           supaya gambar penuh tanpa strip putih dan tanpa terpotong. Banner General Promo tetap 16:9.
+           3 kartu per baris di desktop. */
         .sz-promo-slider-container { position: relative !important; }
         .sz-promo-grid {
             display: flex !important; flex-wrap: nowrap !important; gap: 20px !important;
@@ -903,7 +907,7 @@ add_action('wp_head', function() {
         .sz-promo-grid::-webkit-scrollbar { display: none !important; }
 
         .sz-promo-card {
-            flex: 0 0 calc(25% - 15px) !important; scroll-snap-align: start !important;
+            flex: 0 0 calc(33.333% - 14px) !important; scroll-snap-align: start !important;
             display: flex !important; flex-direction: column !important; overflow: hidden !important;
             border: 1px solid var(--color-border) !important; border-radius: var(--radius-lg) !important;
             background: var(--color-white) !important; box-shadow: none !important;
@@ -914,7 +918,7 @@ add_action('wp_head', function() {
         }
         .sz-promo-card:hover { transform: translateY(-2px) !important; box-shadow: var(--shadow-md) !important; border-color: var(--color-border-strong) !important; }
         .sz-promo-image-trigger {
-            display: block !important; width: 100% !important; aspect-ratio: 1 / 1 !important; overflow: hidden !important;
+            display: block !important; width: 100% !important; aspect-ratio: 5 / 3 !important; overflow: hidden !important;
             margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
             background: var(--color-brand-almond) !important; cursor: zoom-in !important;
             appearance: none !important; -webkit-appearance: none !important;
@@ -1068,7 +1072,8 @@ add_action('wp_head', function() {
 
         /* ---------- Responsive ---------- */
         @media (max-width: 1024px) {
-            .sz-promo-card { flex: 0 0 calc(33.333% - 14px) !important; }
+            .sz-promo-card,
+            .sz-promo-card.sz-card-banner { flex: 0 0 calc(50% - 10px) !important; }
             .sozo-promo-wrapper .hero-grid,
             .sozo-promo-wrapper .special-inner { grid-template-columns: 1fr !important; }
             .sozo-promo-wrapper .claim-grid { grid-template-columns: repeat(2, 1fr) !important; }
@@ -1093,7 +1098,7 @@ add_action('wp_head', function() {
             .sozo-promo-wrapper .sz-promo-footer { margin-top: 10px !important; text-align: center !important; }
             .sz-promo-grid { gap: var(--space-4) !important; padding-bottom: 10px !important; }
             .sz-promo-card,
-            .sz-promo-card.sz-card-banner { flex: 0 0 min(82%, 340px) !important; }
+            .sz-promo-card.sz-card-banner { flex: 0 0 min(88%, 420px) !important; }
             .sozo-promo-wrapper #all-promos { padding-bottom: var(--space-2) !important; }
             .sozo-promo-wrapper .cat-block { margin-bottom: var(--space-6) !important; }
             .sozo-promo-wrapper .cat-block:last-of-type { margin-bottom: var(--space-2) !important; }
