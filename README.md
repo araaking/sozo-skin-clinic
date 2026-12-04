@@ -72,7 +72,7 @@ Berikan data berikut ke AI sebelum meminta kode:
 - [x] **Main Hub: Hair Removal Treatment** (`https://sozoskinclinic.com/hair-removal-treatment/`)[cite: 1]
 - [x] Laser Hair Removal (`https://sozoskinclinic.com/hair-removal-treatment/laser-hair-removal-treatment/`)
 - [x] Brazilian Hair Removal (`https://sozoskinclinic.com/hair-removal-treatment/brazilian-hair-removal-treatment/`) — copy + FAQPage 10 pertanyaan diperbarui 2026-11-03, harga ikut price list paket IPL
-- [x] Body Hair Removal (`https://sozoskinclinic.com/hair-removal-treatment/hair-removal-body-treatment/`) — copy + FAQPage 10 pertanyaan diperbarui 2026-11-03, harga ikut price list paket IPL
+- [x] Body Hair Removal (`https://sozoskinclinic.com/hair-removal-treatment/hair-removal-body-treatment/`) — copy + FAQPage 10 pertanyaan diperbarui 2026-11-03, harga ikut price list paket IPL. **Catatan 2026-12-04:** "Harga Mulai" di panel utama diganti Rp 499.000 -> Rp 749.000 atas permintaan mentor; FAQ masih Medium Rp 499.000 / Large Rp 799.000. Perlu konfirmasi.
 - [x] Underarm Hair Removal (`https://sozoskinclinic.com/hair-removal-treatment/underarm-hair-removal-treatment/`) — copy + FAQPage 10 pertanyaan diperbarui 2026-11-03 mengikuti dokumen internal Hair Removal
 - [x] Underarm Brightening (`https://sozoskinclinic.com/hair-removal-treatment/underarm-brightening-treatment/`) — Rp 399.000 (copy + FAQPage 10 pertanyaan diperbarui 2026-11-18)
 - [ ] DPL Treatment (`https://sozoskinclinic.com/hair-removal-treatment/dpl-treatment/`) — *sub-treatment baru, schema belum dibuat*
