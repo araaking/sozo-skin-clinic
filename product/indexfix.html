@@ -4,6 +4,7 @@
      Style   : Sozo Design System V1.2 (design-system/), Elementor Safe
                (semua deklarasi !important, di-scope ke #sozo-shop)
      Struktur: Hero ringkas -> Filter + Grid 6 SKU (3 col desktop, 2 col mobile)
+               -> Kategori Produk (8 link statis ke /product/[kategori]/, fix orphan Ahrefs)
                Tiap kartu: Gambar 1:1 -> Judul -> 2 CTA (Shopee + WhatsApp)
      Status  : Foto produk (.webp), 6 link Shopee, dan link WhatsApp final
                sudah terpasang lengkap. Siap deploy ke WordPress/Elementor.
@@ -664,6 +665,69 @@
       transform: none !important;
     }
   }
+
+  /* ---------- Kategori Produk (link ke halaman produk, fix orphan page Ahrefs 7 Des 2026) ---------- */
+  #sozo-shop .sp-cat-links {
+    padding-block: var(--space-6) var(--space-7) !important;
+    background-color: var(--color-white) !important;
+  }
+
+  #sozo-shop .sp-cat-links__title {
+    margin: 0 0 var(--space-2) !important;
+    font-size: var(--text-h2) !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  #sozo-shop .sp-cat-links__lead {
+    margin: 0 0 var(--space-4) !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+    color: var(--color-text-secondary) !important;
+  }
+
+  #sozo-shop .sp-cat-links__list {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: var(--space-2) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+
+  #sozo-shop .sp-cat-links__list li {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #sozo-shop .sp-cat-links__list a {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 40px !important;
+    padding: 0 16px !important;
+    border: 1.5px solid var(--color-border-strong) !important;
+    border-radius: var(--radius-full) !important;
+    background-color: var(--color-white) !important;
+    color: var(--color-text-primary) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    text-decoration: none !important;
+    transition:
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard) !important;
+  }
+
+  #sozo-shop .sp-cat-links__list a:hover {
+    border-color: var(--color-brand-primary) !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  #sozo-shop .sp-cat-links__list a:focus-visible {
+    outline: 2px solid var(--color-brand-primary) !important;
+    outline-offset: 3px !important;
+  }
 </style>
 
 <div id="sozo-shop">
@@ -891,6 +955,24 @@
         </article>
 
       </div>
+    </div>
+  </section>
+
+  <!-- ====== 3. KATEGORI PRODUK (link statis ke halaman produk) ====== -->
+  <section class="sp-cat-links" aria-labelledby="sp-cat-links-title">
+    <div class="sp-wrap">
+      <h2 class="sp-cat-links__title" id="sp-cat-links-title">Kategori Produk SOZO</h2>
+      <p class="sp-cat-links__lead">Lihat detail, manfaat, dan cara pakai tiap rangkaian produk SOZO.</p>
+      <ul class="sp-cat-links__list">
+        <li><a href="https://sozoskinclinic.com/product/pembersih-wajah-toner/">Pembersih Wajah &amp; Toner</a></li>
+        <li><a href="https://sozoskinclinic.com/product/serum-pencerah-wajah/">Serum &amp; Cream Pencerah Wajah</a></li>
+        <li><a href="https://sozoskinclinic.com/product/pelembap-wajah/">Day Cream, Night Cream &amp; Pelembap Wajah</a></li>
+        <li><a href="https://sozoskinclinic.com/product/moisturizer-luminous-silk/">Moisturizer Luminous Silk Cream</a></li>
+        <li><a href="https://sozoskinclinic.com/product/obat-cream-acne-jerawat/">Obat &amp; Cream Jerawat</a></li>
+        <li><a href="https://sozoskinclinic.com/product/sunscreen/">Acne Sunscreen SPF30</a></li>
+        <li><a href="https://sozoskinclinic.com/product/serum-rambut/">Serum Penumbuh Rambut</a></li>
+        <li><a href="https://sozoskinclinic.com/product/suplement-obat-diet-slimming/">Paket Suplemen Diet SOZO Slim</a></li>
+      </ul>
     </div>
   </section>
 
