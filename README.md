@@ -93,7 +93,7 @@ Berikan data berikut ke AI sebelum meminta kode:
 ### 💃 4. Slimming, RF, & Meso Treatment (Shape & Contouring)
 - [x] **Main Hub: Slimming Treatment** (`https://sozoskinclinic.com/slimming-treatment/`)[cite: 1]
 - [x] Caloburn Treatment (`https://sozoskinclinic.com/caloburn-treatment/`) — *redesign total ke pola Ultrasculpt 2026-11-04: H1 "Caloburn - Sauna Blanket Treatment", copy + FAQPage 10 pertanyaan mengikuti dokumen internal, 60 menit, 1–2x seminggu (riset, perlu konfirmasi), Rp 999.000, 3 klinik (Benhil, Pondok Bambu, Bintaro)*
-- [x] UltraSculpt Treatment (`https://sozoskinclinic.com/ultrasculpt-treatment/`) — *URL live benar `ultrasculpt`, folder repo masih `ultrascrupt`*. Redesign total ke pola Restylane 2026-11-03: copy + FAQPage 10 pertanyaan mengikuti dokumen internal, Rp 899.000 per sesi (30 menit), tiap 1 minggu, 10 klinik
+- [x] UltraSculpt Treatment (`https://sozoskinclinic.com/ultrascrupt-treatment/`) — *URL live benar `ultrascrupt-treatment` (cek 2026-12-07: `/ultrasculpt-treatment/` redirect 301 ke artikel blog)*. Redesign total ke pola Restylane 2026-11-03: copy + FAQPage 10 pertanyaan mengikuti dokumen internal, Rp 899.000 per sesi (30 menit), tiap 1 minggu, 10 klinik
 - [x] **Meso Treatment Hub** (`https://sozoskinclinic.com/meso-treatment/`)
     - [x] Meso Slim Body (`https://sozoskinclinic.com/meso-treatment/meso-slim-body/`) — Rp 1.499.000
     - [x] Meso V Line (`https://sozoskinclinic.com/meso-treatment/meso-v-line/`) — Rp 299.000
@@ -175,7 +175,7 @@ Berikan data berikut ke AI sebelum meminta kode:
     - [x] Pink Lips Laser (`https://sozoskinclinic.com/skin-treatment/laser-treatment/pink-lips-laser-treatment/`)
     - [x] Laser Tattoo Removal (`https://sozoskinclinic.com/skin-treatment/laser-treatment/laser-tattoo-removal-treatment/`)
 - [x] **Scar & Pores Hub** (`https://sozoskinclinic.com/skin-treatment/scar-treatment/`) — 6 SKU, mulai Rp 299.000 (schema digabung di `index.html`)
-    - [ ] Laser CO2 Scar (`https://sozoskinclinic.com/skin-treatment/scar-treatment/laser-co2-treatment/`)
+    - [ ] Laser CO2 Scar (`https://sozoskinclinic.com/skin-treatment/laser-treatment/laser-co2-treatment/`)
     - [x] Pores Treatment (`https://sozoskinclinic.com/skin-treatment/scar-treatment/pores-treatment/`)
     - [x] PRP Treatment Scar (`https://sozoskinclinic.com/skin-treatment/scar-treatment/prp-treatment/`)
     - [x] Rejuran Scar (`https://sozoskinclinic.com/skin-treatment/scar-treatment/rejuran-scar-treatment/`)
