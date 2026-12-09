@@ -94,7 +94,7 @@ Berikan data berikut ke AI sebelum meminta kode:
 - [x] **Main Hub: Slimming Treatment** (`https://sozoskinclinic.com/slimming-treatment/`)[cite: 1]
 - [x] Caloburn Treatment (`https://sozoskinclinic.com/caloburn-treatment/`) — *redesign total ke pola Ultrasculpt 2026-11-04: H1 "Caloburn - Sauna Blanket Treatment", copy + FAQPage 10 pertanyaan mengikuti dokumen internal, 60 menit, 1–2x seminggu (riset, perlu konfirmasi), Rp 999.000, 3 klinik (Benhil, Pondok Bambu, Bintaro)*
 - [x] UltraSculpt Treatment (`https://sozoskinclinic.com/ultrascrupt-treatment/`) — *URL live benar `ultrascrupt-treatment` (cek 2026-12-07: `/ultrasculpt-treatment/` redirect 301 ke artikel blog)*. Redesign total ke pola Restylane 2026-11-03: copy + FAQPage 10 pertanyaan mengikuti dokumen internal, Rp 899.000 per sesi (30 menit), tiap 1 minggu, 10 klinik
-- [x] **Meso Treatment Hub** (`https://sozoskinclinic.com/meso-treatment/`)
+- [x] **Meso Treatment Hub** (`https://sozoskinclinic.com/meso-treatment/`) — revamp V1.1 (9 Des 2026), 5 SKU, mulai Rp 1.099.000 (schema digabung di `index.html`)
     - [x] Meso Slim Body (`https://sozoskinclinic.com/meso-treatment/meso-slim-body/`) — Rp 1.499.000
     - [x] Meso V Line (`https://sozoskinclinic.com/meso-treatment/meso-v-line/`) — Rp 299.000
     - [x] Meso Bloatway (`https://sozoskinclinic.com/meso-treatment/meso-bloataway/`) — Rp 949.000
@@ -132,7 +132,7 @@ Berikan data berikut ke AI sebelum meminta kode:
     - [x] Rejuran Healer (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/rejuran-healer/`) — Rp 6.499.000 (schema digabung di `index.html`)
     - [x] Rejuran HB (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/rejuran-hb-treatment/`) — Rp 4.099.000
     - [x] Rejuran Eye (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/rejuran-eye/`) — Rp 3.099.000
-    - [x] Rejuran Skin Booster (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/rejuran-skin-booster/`) — Rp 2.999.000 (schema siap, WPCode belum dipasang)
+    - [x] Rejuran Skin Booster (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/rejuran-skin-booster/`) — Rp 2.999.000 – Rp 8.198.000, revamp V1.1 (9 Des 2026, schema digabung di `index.html`)
     - [x] Restylane Skinbooster (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/restylane-skinbooster/`) — Rp 3.999.000
     - [x] Xela Rederm (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/xela-rederm-treatment/`) — Rp 4.499.000
     - [x] Glass Skin Booster (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/glass-skin-booster/`) — Rp 2.199.000
