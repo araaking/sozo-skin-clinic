@@ -73,7 +73,7 @@ Berikan data berikut ke AI sebelum meminta kode:
 - [x] Laser Hair Removal (`https://sozoskinclinic.com/hair-removal-treatment/laser-hair-removal-treatment/`)
 - [x] Brazilian Hair Removal (`https://sozoskinclinic.com/hair-removal-treatment/brazilian-hair-removal-treatment/`) — copy + FAQPage 10 pertanyaan diperbarui 2026-11-03, harga ikut price list paket IPL
 - [x] Body Hair Removal (`https://sozoskinclinic.com/hair-removal-treatment/hair-removal-body-treatment/`) — copy + FAQPage 10 pertanyaan diperbarui 2026-11-03, harga ikut price list paket IPL. **Catatan 2026-12-04:** "Harga Mulai" di panel utama diganti Rp 499.000 -> Rp 749.000 atas permintaan mentor; FAQ masih Medium Rp 499.000 / Large Rp 799.000. Perlu konfirmasi.
-- [x] Underarm Hair Removal (`https://sozoskinclinic.com/hair-removal-treatment/underarm-hair-removal-treatment/`) — copy + FAQPage 10 pertanyaan diperbarui 2026-11-03 mengikuti dokumen internal Hair Removal
+- [x] Underarm Hair Removal (`https://sozoskinclinic.com/hair-removal-treatment/underarm-hair-removal-treatment/`) — Rp 249.000 (copy + Do's & Don'ts + FAQPage 11 pertanyaan + pointer `#website`/`#organization` diperbarui 2026-12-10 mengikuti dokumen internal)
 - [x] Underarm Brightening (`https://sozoskinclinic.com/hair-removal-treatment/underarm-brightening-treatment/`) — Rp 399.000 (copy + FAQPage 10 pertanyaan diperbarui 2026-11-18)
 - [ ] DPL Treatment (`https://sozoskinclinic.com/hair-removal-treatment/dpl-treatment/`) — *sub-treatment baru, schema belum dibuat*
 
@@ -168,10 +168,10 @@ Berikan data berikut ke AI sebelum meminta kode:
     - [x] Eternal Bloom Peel (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/eternal-bloom-peel/`) — Rp 599.000 (copy + FAQPage 10 pertanyaan diperbarui 2026-11-17)
     - [x] Korean LHALA Peel (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/korean-lhala-peel/`) — Rp 789.000 (schema digabung di `index.html`)
 - [x] **Laser Treatment Hub (Laser Wajah)** (`https://sozoskinclinic.com/skin-treatment/laser-treatment/`) — 6 SKU, mulai Rp 499.000 (schema digabung di `index.html`)
-    - [x] Laser CO2 (`https://sozoskinclinic.com/skin-treatment/laser-treatment/laser-co2-treatment/`) — mulai Rp 499.000, 15 klinik (schema digabung di `index.html`)
+    - [x] Laser CO2 (`https://sozoskinclinic.com/skin-treatment/laser-treatment/laser-co2-treatment/`) — Rp 1.999.000, 15 klinik (copy + Do's & Don'ts + FAQPage 9 pertanyaan diperbarui 2026-12-10, schema digabung di `index.html`)
     - [x] Laser Rejuve (`https://sozoskinclinic.com/skin-treatment/laser-treatment/laser-rejuve-treatment/`)
     - [x] Nano Laser (`https://sozoskinclinic.com/skin-treatment/laser-treatment/nano-laser-treatment/`)
-    - [x] Pico Laser (`https://sozoskinclinic.com/skin-treatment/laser-treatment/pico-laser-treatment/`) — Rp 1.199.000 (schema digabung di `index.html`)
+    - [x] Pico Laser (`https://sozoskinclinic.com/skin-treatment/laser-treatment/pico-laser-treatment/`) — Rp 1.199.000, semua cabang (copy + Do's & Don'ts + FAQPage 11 pertanyaan diperbarui 2026-12-10, schema digabung di `index.html`)
     - [x] Pink Lips Laser (`https://sozoskinclinic.com/skin-treatment/laser-treatment/pink-lips-laser-treatment/`)
     - [x] Laser Tattoo Removal (`https://sozoskinclinic.com/skin-treatment/laser-treatment/laser-tattoo-removal-treatment/`)
 - [x] **Scar & Pores Hub** (`https://sozoskinclinic.com/skin-treatment/scar-treatment/`) — 6 SKU, mulai Rp 299.000 (schema digabung di `index.html`)
