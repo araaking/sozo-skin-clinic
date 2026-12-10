@@ -159,7 +159,7 @@ Berikan data berikut ke AI sebelum meminta kode:
 - [x] **Acne Treatment (Non-Facial)** (`https://sozoskinclinic.com/skin-treatment/acne-treatment/`)
     - [x] Pore Detox (`https://sozoskinclinic.com/skin-treatment/acne-treatment/pore-detox/`) — Rp 799.000 (copy + FAQPage 10 pertanyaan dengan keyword pore detox & pores treatment diperbarui 2026-11-18, WPCode belum dipasang)
 - [x] **IPL Treatment Hub** (`https://sozoskinclinic.com/skin-treatment/ipl-treatment/`) — 2 SKU, mulai Rp 399.000 (schema digabung di `index.html`)
-    - [x] IPL Acne (`https://sozoskinclinic.com/skin-treatment/ipl-treatment/ipl-acne/`) — Rp 399.000
+    - [x] IPL Acne (`https://sozoskinclinic.com/skin-treatment/ipl-treatment/ipl-acne/`) — Rp 424.000, revamp V1.1 (10 Des 2026, schema digabung di `index.html`)
     - [x] IPL Glow (`https://sozoskinclinic.com/skin-treatment/ipl-treatment/ipl-glow/`) — Rp 399.000
 - [x] **Derma Peel Hub** (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/`)
     - [x] Acne Peel (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/acne-peel/`) — Rp 299.000

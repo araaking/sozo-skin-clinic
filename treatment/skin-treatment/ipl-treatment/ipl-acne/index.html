@@ -1,3 +1,22 @@
+<!-- ============================================================
+     UI IPL ACNE - SOZO SKIN CLINIC
+     URL     : https://sozoskinclinic.com/skin-treatment/ipl-treatment/ipl-acne/
+     Style   : Sozo Design System V1.1 (design-system/), Elementor Safe, scoped
+     Layout  : Sama dengan halaman Tanam Benang Hidung, Facelift, Pink Bomb
+               Booster & Beard Grow
+     Seksi   : Breadcrumb -> Hero (H1, masalah, deskripsi, info, CTA Buat
+               Jadwal + Lihat Lokasi, gambar)
+               -> Tentang Treatment (deskripsi ringkas + Baca Selengkapnya)
+               -> Lokasi (chip kota/klinik) -> FAQ -> Floating WhatsApp
+     Pakai   : Copy seluruh file ke widget HTML Elementor halaman ini.
+     CSS+JS  : Sudah digabung di file ini (Font Awesome preload, Poppins,
+               CSS .sozo-sku-ipl-acne-wrapper, JS FAQ, Baca Selengkapnya, floating WA).
+     JSON-LD : Sudah digabung di file ini (WebPage + BreadcrumbList + FAQPage).
+               Isi FAQPage harus sama dengan FAQ di bawah. schema-markup.html
+               tidak dipakai lagi untuk halaman ini.
+     Backup  : Versi live sebelum revamp (10 Des 2026) ada di backup.html.
+     ============================================================ -->
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -6,8 +25,8 @@
       "@type": "WebPage",
       "@id": "https://sozoskinclinic.com/skin-treatment/ipl-treatment/ipl-acne/#webpage",
       "url": "https://sozoskinclinic.com/skin-treatment/ipl-treatment/ipl-acne/",
-      "name": "IPL Acne Treatment: Solusi Medis Atasi Jerawat Aktif & Bekas Kemerahan",
-      "description": "Jerawat meradang dan kulit kemerahan gak kunjung kalem? IPL Acne matikan bakteri penyebab jerawat pakai cahaya khusus, ditangani dokter di 60+ cabang Sozo.",
+      "name": "IPL Acne Treatment",
+      "description": "IPL Acne adalah treatment berbasis Intense Pulsed Light yang membantu meredakan jerawat aktif yang meradang, mengontrol produksi minyak berlebih, dan memudarkan bekas kemerahan pasca-jerawat. Prosedurnya non-invasif, berlangsung sekitar 30 menit, dan umumnya Anda bisa langsung kembali beraktivitas.",
       "inLanguage": "id",
       "isPartOf": {
         "@id": "https://sozoskinclinic.com/#website"
@@ -16,877 +35,1520 @@
         "@id": "https://sozoskinclinic.com/#organization"
       },
       "breadcrumb": {
-        "@id": "https://sozoskinclinic.com/skin-treatment/ipl-treatment/ipl-acne/#breadcrumb"
+        "@type": "BreadcrumbList",
+        "@id": "https://sozoskinclinic.com/skin-treatment/ipl-treatment/ipl-acne/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Beranda",
+            "item": "https://sozoskinclinic.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Treatment",
+            "item": "https://sozoskinclinic.com/treatment/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Skin Treatment",
+            "item": "https://sozoskinclinic.com/skin-treatment/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "IPL Treatment",
+            "item": "https://sozoskinclinic.com/skin-treatment/ipl-treatment/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "IPL Acne"
+          }
+        ]
+      },
+      "hasPart": {
+        "@type": "FAQPage",
+        "@id": "https://sozoskinclinic.com/skin-treatment/ipl-treatment/ipl-acne/#faq",
+        "isPartOf": {
+          "@id": "https://sozoskinclinic.com/skin-treatment/ipl-treatment/ipl-acne/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Apa bedanya IPL Acne dengan perawatan jerawat biasa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Perawatan jerawat biasa (seperti facial dasar atau krim) umumnya berfokus pada pembersihan permukaan dan pengangkatan komedo. Sedangkan IPL Acne bekerja menembus ke dalam pori-pori menggunakan energi cahaya untuk membunuh bakteri penyebab jerawat langsung dari akarnya sekaligus meredakan kemerahan dari dalam."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apakah IPL Acne efektif untuk jerawat yang sedang meradang parah?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "IPL Acne paling sesuai untuk jerawat aktif yang meradang ringan hingga sedang, karena energi cahayanya membantu menenangkan inflamasi dan kemerahan. Untuk jerawat batu atau kistik yang berat, IPL umumnya tidak cukup sebagai perawatan tunggal dan dokter dapat menyarankan kombinasi dengan obat atau perawatan lain. Dokter akan memeriksa jenis jerawat Anda terlebih dahulu sebelum tindakan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apa efek samping dari prosedur IPL Acne?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "IPL Acne merupakan prosedur non-invasif yang sangat aman dan memiliki downtime (waktu pemulihan) yang minim. Sebagian besar pasien dapat langsung beraktivitas normal setelah perawatan. Namun, terdapat beberapa efek samping ringan dan sementara yang wajar terjadi, antara lain: Kemerahan ringan: Area yang dirawat mungkin tampak sedikit kemerahan, yang biasanya mereda dalam waktu 2 hingga 24 jam. Sensasi hangat: Kulit mungkin terasa sedikit hangat atau seperti terbakar sinar matahari ringan sesaat setelah tindakan. Sensitivitas terhadap cahaya: Kulit akan menjadi lebih sensitif terhadap sinar UV pasca-perawatan. Anda sangat diwajibkan untuk rutin mengoleskan sunscreen dan menghindari paparan matahari langsung untuk mencegah hiperpigmentasi."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Berapa sesi yang dibutuhkan hingga wajah bersih dari jerawat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Jerawat bisa mulai tampak mengering setelah sesi pertama, namun umumnya dibutuhkan sekitar 2 hingga 4 kali sesi perawatan (dengan jarak 2–4 minggu antar sesi) untuk hasil yang maksimal. Jumlah sesi ini sangat bergantung pada tingkat keparahan jerawat dan respons kulit masing-masing pasien."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Berapa harga IPL Acne Treatment untuk satu kali sesi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Harga IPL Acne di Sozo Skin Clinic mulai dari Rp 424.000 per sesi dengan durasi sekitar 30 menit. Untuk informasi promo terbaru, Anda dapat menghubungi tim kami melalui WhatsApp."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Berapa lama hasil IPL Acne bertahan di wajah?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hasil perawatan IPL Acne dapat bertahan selama beberapa minggu hingga beberapa bulan, bergantung pada tingkat keparahan jerawat, gaya hidup, dan rutinitas skincare Anda di rumah. Untuk menuntaskan bakteri penyebab jerawat secara optimal, dokter umumnya merekomendasikan serangkaian sesi awal (diulang setiap 2–4 minggu). Setelah mereda, Anda dapat melakukan sesi maintenance berkala untuk mencegah breakout kembali."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Di mana saya bisa melakukan IPL Acne terdekat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "IPL Acne tersedia di seluruh cabang Sozo Skin Clinic, mulai dari Jabodetabek hingga Bandung, Surabaya, Semarang, Jogja, Malang, Medan, dan Makassar. Temukan cabang terdekat di halaman Lokasi Sozo Skin Clinic dan jadwalkan perawatan jerawat Anda."
+            }
+          }
+        ]
       }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://sozoskinclinic.com/skin-treatment/ipl-treatment/ipl-acne/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://sozoskinclinic.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Skin Treatment",
-          "item": "https://sozoskinclinic.com/skin-treatment/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "IPL Treatment",
-          "item": "https://sozoskinclinic.com/skin-treatment/ipl-treatment/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "IPL Acne"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://sozoskinclinic.com/skin-treatment/ipl-treatment/ipl-acne/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Apa bedanya IPL Acne dengan perawatan jerawat biasa?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Perawatan jerawat biasa (seperti facial dasar atau krim) umumnya berfokus pada pembersihan permukaan dan pengangkatan komedo. Sedangkan IPL Acne bekerja menembus ke dalam pori-pori menggunakan energi cahaya untuk membunuh bakteri penyebab jerawat langsung dari akarnya sekaligus meredakan kemerahan dari dalam."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Apakah IPL Acne efektif untuk jerawat yang sedang meradang parah?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Ya, sangat efektif. IPL sangat direkomendasikan untuk jerawat aktif dan meradang karena fungsinya yang langsung menenangkan inflamasi (bengkak merah). Terapi cahaya ini mempercepat proses pengeringan dan penyembuhan jerawat jauh lebih cepat dibandingkan hanya menunggu reaksi dari krim anti-acne oles."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Apa efek samping dari prosedur IPL Acne?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "IPL Acne merupakan prosedur non-invasif yang sangat aman dan memiliki downtime (waktu pemulihan) yang minim. Sebagian besar pasien dapat langsung beraktivitas normal setelah perawatan. Namun, terdapat beberapa efek samping ringan dan sementara yang wajar terjadi, antara lain: Kemerahan ringan: Area yang dirawat mungkin tampak sedikit kemerahan, yang biasanya mereda dalam waktu 2 hingga 24 jam. Sensasi hangat: Kulit mungkin terasa sedikit hangat atau seperti terbakar sinar matahari ringan sesaat setelah tindakan. Sensitivitas terhadap cahaya: Kulit akan menjadi lebih sensitif terhadap sinar UV pasca-perawatan. Anda sangat diwajibkan untuk rutin mengoleskan sunscreen dan menghindari paparan matahari langsung untuk mencegah hiperpigmentasi."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Berapa sesi yang dibutuhkan hingga wajah bersih dari jerawat?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Meskipun jerawat akan terlihat mulai mengering setelah 1 kali sesi, umumnya dibutuhkan sekitar 2 hingga 4 kali sesi perawatan (dengan interval jarak waktu 1-2 minggu) untuk hasil penyembuhan yang maksimal. Jumlah sesi ini sangat bergantung pada tingkat keparahan jerawat dan respons kulit masing-masing pasien."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Berapa harga IPL Acne Treatment untuk satu kali sesi?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Harga IPL Acne di Sozo Skin Clinic saat ini sedang dalam harga promo spesial, yaitu hanya Rp 399.000 per sesi berdurasi 30 menit. Harga yang sangat terjangkau ini menjadikannya pilihan perawatan rutin yang ideal untuk menjaga kulit agar tetap bersih dan bebas jerawat aktif."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Berapa lama hasil IPL Acne bertahan di wajah?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Hasil perawatan IPL Acne dapat bertahan selama beberapa minggu hingga beberapa bulan, bergantung pada tingkat keparahan jerawat, gaya hidup, dan rutinitas skincare Anda di rumah. Untuk menuntaskan bakteri penyebab jerawat secara optimal, dokter umumnya merekomendasikan serangkaian sesi awal (diulang setiap 2–4 minggu). Setelah mereda, Anda dapat melakukan sesi maintenance berkala untuk mencegah breakout kembali."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Di mana saya bisa melakukan IPL Acne terdekat?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Anda dapat melakukan prosedur IPL Acne yang aman dengan teknologi modern di seluruh jaringan cabang Sozo Skin Clinic. Kami hadir di berbagai titik strategis di wilayah Jabodetabek (Jakarta, Bogor, Depok, Tangerang, dan Bekasi). Temukan lokasi klinik terdekat Anda di halaman Locations Cabang Sozo Skin Clinic dan jadwalkan perawatan jerawat Anda segera."
-          }
-        }
-      ]
     }
   ]
 }
 </script>
 
-<style>
-  /* --- GLOBAL & TYPOGRAPHY (ISOLATED FOR ELEMENTOR) --- */
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+<!-- Font resmi Sozo: Poppins 400-800, di-load sekali -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>/* ============================================================
+     Token Sozo Design System V1.1, di-scope ke wrapper supaya
+     tidak bocor ke halaman Elementor lain. Density: compact
+     (treatment detail), sama dengan halaman Restylane Skin Booster.
+     ============================================================ */
   .sozo-sku-ipl-acne-wrapper {
-    font-family: 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
-    max-width: 1200px;
-    margin: 0 auto;
-    color: #333;
-    line-height: 1.6;
-    background-color: #ffffff;
-    content-visibility: auto;
-    contain-intrinsic-size: 0 1000px;
+    /* Color */
+    --color-brand-primary: #1A2080;
+    --color-brand-almond: #E9DFD5;
+    --color-white: #FFFFFF;
+    --color-text-primary: #171715;
+    --color-text-secondary: #41413E;
+    --color-text-muted: #777771;
+    --color-text-on-primary: #FFFFFF;
+    --color-border: #DFDBD4;
+    --color-border-strong: #C8C3BA;
+    --color-primary-hover: #151A6D;
+    --color-primary-subtle: rgba(26, 32, 128, 0.05);
+
+    /* Typography */
+    --font-family-primary: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --text-section-title: clamp(24px, 3vw, 32px);
+    --text-body: 16px;
+    --text-body-sm: 14px;
+    --text-label: 12px;
+    --leading-caption: 1.40;
+    --tracking-eyebrow: 0.12em;
+    --tracking-badge: 0.02em;
+
+    /* Spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-8: 48px;
+
+    /* Layout (compact: treatment detail) */
+    --container-max: 1280px;
+    --container-pad: 32px;
+    --section-y: var(--space-6);
+
+    /* Shape */
+    --radius-lg: 16px;
+    --radius-full: 999px;
+    --focus-ring: 2px solid var(--color-brand-primary);
+    --focus-offset: 3px;
+
+    /* Motion */
+    --duration-fast: 180ms;
+    --duration-card: 220ms;
+    --ease-standard: ease;
+
+    font-family: var(--font-family-primary) !important;
+    color: var(--color-text-primary) !important;
+    background-color: var(--color-white) !important;
+    line-height: 1.5 !important;
   }
 
-  .sozo-sku-ipl-acne-wrapper * { 
-    box-sizing: border-box; 
-  }
-
-  /* --- STYLING BREADCRUMB --- */
-  .sozo-sku-ipl-acne-wrapper .sozo-breadcrumb {
-    padding: 15px 20px 25px 20px;
-    width: 100%;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-breadcrumb ol {
-    list-style: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px; 
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-breadcrumb li {
-    display: flex;
-    align-items: center;
-    font-size: 14px;
-    color: #1A2080;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-breadcrumb a {
-    text-decoration: none !important;
-    color: #64748b !important;
-    font-weight: 500;
-    transition: color 0.2s ease;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-breadcrumb a:hover { 
-    color: #1A2080 !important; 
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-breadcrumb .separator {
-    color: #cbd5e1;
-    margin: 0 4px;
-    font-size: 12px;
-    user-select: none;
-  }
-
-  /* --- STYLING HERO / DETAIL TREATMENT --- */
-  .sozo-sku-ipl-acne-wrapper .sozo-treatment-hero {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 50px;
-    align-items: center;
-    margin-bottom: 50px;
-    padding: 0 20px;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-hero-text {
-    flex: 1; 
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-hero-text h1 {
-    font-size: clamp(32px, 4vw, 42px) !important;
-    color: #1A2080 !important; 
-    margin: 0 0 16px 0 !important;
-    line-height: 1.2 !important;
-    font-weight: 800 !important;
-    letter-spacing: -0.5px;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-hero-text p {
-    font-size: 16px !important;
-    color: #475569 !important;
-    margin: 0 0 30px 0 !important;
-    line-height: 1.6 !important;
-  }
-  
-  /* FIXED IMAGE SIZING */
-  .sozo-sku-ipl-acne-wrapper .sozo-hero-image {
-    flex: 1; 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-hero-image img {
-    width: 100%;
-    max-width: 480px; 
-    height: 340px; 
-    border-radius: 24px;
-    object-fit: cover;
-    object-position: center;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
-    display: block;
-  }
-
-  /* Box Info (Durasi & Harga) */
-  .sozo-sku-ipl-acne-wrapper .sozo-info-row {
-    display: flex;
-    gap: 40px; 
-    margin-bottom: 35px;
-    padding: 24px;
-    background-color: #f8fafc;
-    border-radius: 16px;
-    border: 1px solid #f1f5f9;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-info-col {
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-info-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 45px;
-    height: 45px;
-    background-color: #EEF2FF;
-    border-radius: 12px;
-    color: #1A2080;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-info-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-info-label {
-    font-size: 13px !important;
-    color: #64748b !important;
-    font-weight: 600 !important;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-info-value {
-    font-size: 20px !important;
-    color: #1A2080 !important; 
-    font-weight: 700 !important;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-price-old {
-    font-size: 14px !important;
-    color: #94a3b8 !important;
-    text-decoration: line-through;
-    margin-right: 8px;
-    font-weight: 500 !important;
-  }
-
-  /* Styling Tombol Primary */
-  .sozo-sku-ipl-acne-wrapper .sozo-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    max-width: 320px;
-    padding: 16px 24px;
-    background-color: #1A2080 !important;
-    color: #ffffff !important;
-    text-decoration: none !important;
-    font-size: 16px !important;
-    font-weight: 600 !important;
-    border-radius: 100px;
-    transition: all 0.3s ease;
-    cursor: pointer;
-    box-shadow: 0 8px 20px rgba(26, 32, 128, 0.2);
-    border: 2px solid #1A2080 !important;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-btn:hover {
-    background-color: #ffffff !important;
-    color: #1A2080 !important;
-    transform: translateY(-3px);
-    box-shadow: 0 12px 25px rgba(26, 32, 128, 0.15);
-  }
-
-  /* --- STYLING CTA BANNER --- */
-  .sozo-sku-ipl-acne-wrapper .sozo-cta-wrapper {
-    padding: 0 20px;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-cta-banner {
-    background-color: #1A2080;
-    background-image: linear-gradient(135deg, #1A2080 0%, #2e38b5 100%);
-    border-radius: 24px;
-    padding: 50px 30px;
-    margin-bottom: 50px;
-    text-align: center;
-    color: #ffffff;
-    box-shadow: 0 15px 35px rgba(26, 32, 128, 0.15);
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-cta-banner h2 {
-    font-size: clamp(24px, 3vw, 32px) !important;
-    color: #ffffff !important;
-    margin: 0 0 15px 0 !important;
-    font-weight: 800 !important;
-    letter-spacing: -0.5px;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-cta-banner p {
-    font-size: 16px !important;
-    color: #e2e8f0 !important;
-    margin: 0 auto 30px auto !important;
-    max-width: 600px;
-    line-height: 1.6 !important;
-  }
-  
-  .sozo-sku-ipl-acne-wrapper .sozo-btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px 36px;
-    background-color: #ffffff !important;
-    color: #1A2080 !important;
-    text-decoration: none !important;
-    font-size: 16px !important;
-    font-weight: 700 !important;
-    border-radius: 100px;
-    transition: all 0.3s ease;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-    border: 2px solid #ffffff !important;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-btn-secondary:hover {
-    background-color: transparent !important;
-    color: #ffffff !important;
-    transform: translateY(-3px);
-  }
-
-  /* --- NEW COMPONENT LAYOUT STYLING (Cards, Grids, Steps) --- */
-  .sozo-sku-ipl-acne-wrapper .sozo-section-card {
-    background-color: #ffffff;
-    border: 1px solid #f1f5f9;
-    border-radius: 24px;
-    padding: 40px;
-    margin-bottom: 50px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-section-card > h2 {
-    font-size: 24px !important;
-    color: #1A2080 !important;
-    margin-top: 0 !important;
-    margin-bottom: 16px !important;
-    font-weight: 800 !important;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-section-card > p {
-    color: #475569 !important;
-    font-size: 16px !important;
-    margin-bottom: 24px !important;
-  }
-
-  /* Problem Card Grid (2x2) */
-  .sozo-sku-ipl-acne-wrapper .sozo-problem-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-problem-card {
-    background-color: #f8fafc;
-    padding: 24px;
-    border-radius: 16px;
-    border: 1px solid #e2e8f0;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-problem-card strong {
-    display: block;
-    font-size: 16px !important;
-    color: #1A2080 !important;
-    margin-bottom: 8px !important;
-    font-weight: 700 !important;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-problem-card span {
-    font-size: 14px !important;
-    color: #475569 !important;
-    line-height: 1.6 !important;
-  }
-
-  /* Action Process Steps */
-  .sozo-sku-ipl-acne-wrapper .sozo-process-step {
-    display: flex;
-    gap: 20px;
-    align-items: flex-start;
-    padding-bottom: 24px;
-    margin-bottom: 24px;
-    border-bottom: 1px solid #f1f5f9;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-process-step:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-    margin-bottom: 0;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-step-num {
-    width: 45px;
-    height: 45px;
-    background-color: #EEF2FF;
-    color: #1A2080;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px !important;
-    font-weight: 700 !important;
-    flex-shrink: 0;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-step-text strong {
-    display: block;
-    font-size: 18px !important;
-    color: #1A2080 !important;
-    margin-bottom: 8px !important;
-    font-weight: 700 !important;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-step-text p {
-    font-size: 15px !important;
-    color: #475569 !important;
-    margin: 0 !important;
-    line-height: 1.6 !important;
-  }
-
-  /* --- STYLING EXPLANATION & LOAD MORE --- */
-  .sozo-sku-ipl-acne-wrapper .sozo-content-wrapper {
-    padding: 0 20px;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-description-section {
-    background-color: #ffffff;
-    border: 1px solid #f1f5f9;
-    border-radius: 24px;
-    padding: 40px;
-    margin-bottom: 50px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-description-section h2 {
-    font-size: 24px !important;
-    color: #1A2080 !important;
-    margin-top: 0 !important;
-    margin-bottom: 20px !important;
-    font-weight: 800 !important;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-description-section h3 {
-    font-size: 18px !important;
-    color: #1A2080 !important;
-    margin-top: 24px !important;
-    margin-bottom: 12px !important;
-    font-weight: 700 !important;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-description-section p, 
-  .sozo-sku-ipl-acne-wrapper .sozo-description-section li {
-    color: #475569 !important;
-    margin-bottom: 12px !important;
-    font-size: 16px !important;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-description-section ul {
-    padding-left: 20px !important;
-    margin-bottom: 20px !important;
-  }
-  
-  .sozo-sku-ipl-acne-wrapper .sozo-expandable-content {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.4s ease-out;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-expandable-content.expanded {
-    grid-template-rows: 1fr;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-expandable-inner {
-    overflow: hidden;
-  }
-  
-  .sozo-sku-ipl-acne-wrapper .sozo-load-more-btn {
-    background: none !important;
-    border: none !important;
-    color: #1A2080 !important;
-    font-size: 15px !important;
-    font-weight: 600 !important;
-    padding: 0 !important;
-    margin-top: 15px !important;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    transition: opacity 0.2s ease;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-load-more-btn:hover { opacity: 0.7; }
-  .sozo-sku-ipl-acne-wrapper .sozo-load-more-btn svg { transition: transform 0.3s ease; }
-  .sozo-sku-ipl-acne-wrapper .sozo-load-more-btn.active svg { transform: rotate(180deg); }
-
-  /* --- STYLING FAQ ACCORDION --- */
-  .sozo-sku-ipl-acne-wrapper .sozo-faq-section {
-    background-color: #ffffff;
-    border: 1px solid #f1f5f9;
-    border-radius: 24px;
-    padding: 40px;
-    margin-bottom: 50px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-faq-section h2 {
-    font-size: 24px !important;
-    color: #1A2080 !important;
-    margin-top: 0 !important;
-    margin-bottom: 24px !important;
-    font-weight: 800 !important;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-faq-item {
-    border-bottom: 1px solid #f1f5f9;
-    padding: 16px 0;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-faq-item:last-child {
-    border-bottom: none;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-faq-question {
-    width: 100%;
-    background: none !important;
-    border: none !important;
-    text-align: left;
-    font-size: 16px !important;
-    font-weight: 600 !important;
-    color: #1e293b !important;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 0 8px 0 !important;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-faq-question:hover { color: #1A2080 !important; }
-  .sozo-sku-ipl-acne-wrapper .sozo-faq-question svg {
-    transition: transform 0.3s ease;
-    flex-shrink: 0;
-    margin-left: 16px;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-faq-question.active svg {
-    transform: rotate(180deg);
-    color: #1A2080;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-faq-answer {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease-out;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-faq-answer p, 
-  .sozo-sku-ipl-acne-wrapper .sozo-faq-answer ul {
-    color: #475569 !important;
-    font-size: 15px !important;
-    margin: 8px 0 16px 0 !important;
-    line-height: 1.6 !important;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-faq-answer ul {
-    padding-left: 20px;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-faq-answer a {
-    color: #1A2080 !important;
-    text-decoration: underline !important;
-    font-weight: 500;
-  }
-  .sozo-sku-ipl-acne-wrapper .sozo-faq-answer a:hover {
-    color: #2e38b5 !important;
-  }
-
-  /* Reset layout heading H3 dalam button FAQ agar font-size tidak berubah */
-  .sozo-sku-ipl-acne-wrapper .sozo-faq-question h3 {
-    margin: 0 !important;
-    font-size: 16px !important;
-    font-weight: 600 !important;
-    color: inherit !important;
-    font-family: inherit !important;
-    display: inline !important;
-    line-height: inherit !important;
-  }
-
-  /* --- RESPONSIVE MOBILE FRIENDLY --- */
   @media (max-width: 768px) {
-    .sozo-sku-ipl-acne-wrapper .sozo-treatment-hero {
-      flex-direction: column-reverse;
-      gap: 30px;
+    .sozo-sku-ipl-acne-wrapper {
+      --container-pad: 20px;
+      --section-y: var(--space-5);
     }
-    .sozo-sku-ipl-acne-wrapper .sozo-hero-text h1 { font-size: 32px !important; }
-    
-    .sozo-sku-ipl-acne-wrapper .sozo-hero-image img {
-      height: 250px; 
-      max-width: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sozo-sku-ipl-acne-wrapper {
+      --duration-fast: 0ms;
+      --duration-card: 0ms;
+    }
+  }
+
+  .sozo-sku-ipl-acne-wrapper,
+  .sozo-sku-ipl-acne-wrapper * {
+    box-sizing: border-box !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper h1,
+  .sozo-sku-ipl-acne-wrapper h2,
+  .sozo-sku-ipl-acne-wrapper h3,
+  .sozo-sku-ipl-acne-wrapper p,
+  .sozo-sku-ipl-acne-wrapper ul,
+  .sozo-sku-ipl-acne-wrapper ol {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: var(--font-family-primary) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper a {
+    text-decoration: none !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-container {
+    width: min(100% - (var(--container-pad) * 2), var(--container-max)) !important;
+    margin-inline: auto !important;
+  }
+
+  /* ============ BUTTON (design-system/components/button.md) ============ */
+  .sozo-sku-ipl-acne-wrapper .btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: var(--space-2) !important;
+    min-height: 48px !important;
+    padding: 0 var(--space-6) !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--radius-full) !important;
+    font-family: var(--font-family-primary) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-standard) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .btn:hover {
+    transform: translateY(-1px) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .btn:active {
+    transform: translateY(0) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .btn:focus-visible {
+    outline: var(--focus-ring) !important;
+    outline-offset: var(--focus-offset) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .btn--primary,
+  .sozo-sku-ipl-acne-wrapper .btn--primary:visited {
+    background-color: var(--color-brand-primary) !important;
+    color: var(--color-text-on-primary) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .btn--primary:hover {
+    background-color: var(--color-primary-hover) !important;
+    color: var(--color-text-on-primary) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .btn--outline,
+  .sozo-sku-ipl-acne-wrapper .btn--outline:visited {
+    background-color: transparent !important;
+    border-color: var(--color-brand-primary) !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .btn--outline:hover {
+    background-color: var(--color-primary-subtle) !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  /* CTA hero: Buat Jadwal + Lihat Lokasi, selalu sejajar */
+  .sozo-sku-ipl-acne-wrapper .rs-cta {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: var(--space-3) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .btn__icon {
+    width: 16px !important;
+    font-size: 16px !important;
+    line-height: 1 !important;
+    flex: none !important;
+  }
+
+  /* ============ BADGE (design-system/components/badge.md) ============ */
+  .sozo-sku-ipl-acne-wrapper .badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 30px !important;
+    padding: 0 var(--space-3) !important;
+    border-radius: var(--radius-full) !important;
+    font-size: var(--text-label) !important;
+    font-weight: 600 !important;
+    line-height: var(--leading-caption) !important;
+    letter-spacing: var(--tracking-badge) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .badge--brand {
+    background-color: var(--color-brand-almond) !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .badge--label {
+    min-height: 30px !important;
+    padding: 0 18px !important;
+    margin-bottom: var(--space-4) !important;
+    background-color: var(--color-brand-almond) !important;
+    color: var(--color-brand-primary) !important;
+    letter-spacing: 0.25em !important;
+    text-transform: uppercase !important;
+    font-size: var(--text-label) !important;
+    font-weight: 600 !important;
+  }
+
+  /* ============ BREADCRUMB (design-system/components/breadcrumb.md) ============ */
+  .sozo-sku-ipl-acne-wrapper .breadcrumb {
+    padding-top: var(--space-4) !important;
+    margin-bottom: var(--space-4) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .breadcrumb__list {
+    list-style: none !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: var(--space-2) !important;
+    font-size: 13px !important;
+    line-height: var(--leading-caption) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .breadcrumb__list li {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: var(--space-2) !important;
+    margin: 0 !important;
+    list-style: none !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .breadcrumb__list li + li::before {
+    content: "/" !important;
+    color: var(--color-border-strong) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .breadcrumb a {
+    color: var(--color-text-muted) !important;
+    font-weight: 500 !important;
+    transition: color var(--duration-fast) var(--ease-standard) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .breadcrumb a:hover {
+    color: var(--color-brand-primary) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .breadcrumb a:focus-visible {
+    outline: var(--focus-ring) !important;
+    outline-offset: 2px !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .breadcrumb__current {
+    color: var(--color-brand-primary) !important;
+    font-weight: 600 !important;
+  }
+
+  /* ============ HERO ============ */
+  .sozo-sku-ipl-acne-wrapper .rs-hero {
+    padding-bottom: var(--section-y) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-hero__grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) !important;
+    gap: var(--space-8) !important;
+    align-items: center !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-hero__title {
+    margin-bottom: var(--space-4) !important;
+    font-size: clamp(28px, 2.8vw, 38px) !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  /* Masalah yang bisa diatasi */
+  .sozo-sku-ipl-acne-wrapper .rs-problems {
+    margin-bottom: var(--space-4) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-problems__label {
+    margin-bottom: var(--space-2) !important;
+    font-size: var(--text-label) !important;
+    font-weight: 600 !important;
+    line-height: var(--leading-caption) !important;
+    letter-spacing: var(--tracking-eyebrow) !important;
+    text-transform: uppercase !important;
+    color: var(--color-text-muted) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-problems__list {
+    list-style: none !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: var(--space-2) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-problems__list li {
+    margin: 0 !important;
+    list-style: none !important;
+  }
+
+  /* Paragraf intro: justify, selebar kolom (sama dengan Infus Whitening) */
+  .sozo-sku-ipl-acne-wrapper .rs-hero__desc {
+    margin-bottom: var(--space-5) !important;
+    font-size: var(--text-body) !important;
+    line-height: 1.7 !important;
+    color: var(--color-text-secondary) !important;
+    text-align: justify !important;
+    hyphens: auto !important;
+  }
+
+  /* Info: durasi, frekuensi, harga */
+  .sozo-sku-ipl-acne-wrapper .rs-info {
+    list-style: none !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    margin-bottom: var(--space-5) !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-lg) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-info__item {
+    display: flex !important;
+    align-items: center !important;
+    gap: var(--space-3) !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: var(--space-4) !important;
+    list-style: none !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-info__item + .rs-info__item {
+    border-left: 1px solid var(--color-border) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-info__icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: none !important;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: var(--radius-full) !important;
+    background-color: var(--color-brand-almond) !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-info__text {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-info__label {
+    font-size: var(--text-label) !important;
+    font-weight: 500 !important;
+    line-height: var(--leading-caption) !important;
+    color: var(--color-text-muted) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-info__value {
+    font-size: var(--text-body) !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  /* Gambar treatment: standalone, rasio 4:3 (design-system/components/image.md) */
+  .sozo-sku-ipl-acne-wrapper .rs-hero__media img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border-radius: var(--radius-lg) !important;
+  }
+
+  /* ============ BOTTOM CONTENT (DESKRIPSI TREATMENT) ============ */
+  .sozo-sku-ipl-acne-wrapper .rs-content {
+    padding-block: var(--section-y) !important;
+    border-top: 1px solid var(--color-border) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-section-title {
+    margin-bottom: var(--space-4) !important;
+    font-size: var(--text-section-title) !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-content__desc {
+    font-size: var(--text-body) !important;
+    line-height: 1.7 !important;
+    color: var(--color-text-secondary) !important;
+    margin-bottom: var(--space-4) !important;
+    text-align: justify !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-content__desc a,
+  .sozo-sku-ipl-acne-wrapper .rs-content__desc a:visited {
+    color: var(--color-brand-primary) !important;
+    font-weight: 600 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 4px !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-content__desc a:focus-visible {
+    outline: var(--focus-ring) !important;
+    outline-offset: 2px !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-content__subtitle {
+    margin: var(--space-2) 0 var(--space-3) !important;
+    font-size: var(--text-body) !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-content__checklist {
+    list-style: none !important;
+    margin: 0 0 var(--space-4) !important;
+    padding: 0 !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-content__checklist li {
+    position: relative !important;
+    padding-left: 28px !important;
+    margin-bottom: var(--space-2) !important;
+    font-size: var(--text-body) !important;
+    line-height: 1.7 !important;
+    color: var(--color-text-secondary) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-content__checklist li::before {
+    content: "\2713" !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    font-weight: 700 !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  /* Tahapan treatment: daftar bernomor */
+  .sozo-sku-ipl-acne-wrapper .rs-content__steps {
+    list-style: none !important;
+    counter-reset: rs-step !important;
+    margin: 0 0 var(--space-4) !important;
+    padding: 0 !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-content__steps li {
+    position: relative !important;
+    counter-increment: rs-step !important;
+    padding-left: 36px !important;
+    margin-bottom: var(--space-3) !important;
+    font-size: var(--text-body) !important;
+    line-height: 1.7 !important;
+    color: var(--color-text-secondary) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-content__steps li::before {
+    content: counter(rs-step) !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 2px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: var(--radius-full) !important;
+    background-color: var(--color-brand-almond) !important;
+    color: var(--color-brand-primary) !important;
+    font-size: var(--text-label) !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-content__steps strong {
+    color: var(--color-text-primary) !important;
+    font-weight: 600 !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-expandable {
+    display: grid !important;
+    grid-template-rows: 0fr !important;
+    transition: grid-template-rows var(--duration-card) var(--ease-standard) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-expandable.is-expanded {
+    grid-template-rows: 1fr !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-expandable__inner {
+    overflow: hidden !important;
+    min-height: 0 !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-expand-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: var(--space-2) !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin-top: var(--space-1) !important;
+    color: var(--color-brand-primary) !important;
+    font-family: var(--font-family-primary) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    transition: color var(--duration-fast) var(--ease-standard),
+                opacity var(--duration-fast) var(--ease-standard) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-expand-btn:hover {
+    color: var(--color-primary-hover) !important;
+    opacity: 0.85 !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-expand-btn:focus-visible {
+    outline: var(--focus-ring) !important;
+    outline-offset: 2px !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-expand-btn svg {
+    transition: transform var(--duration-fast) var(--ease-standard) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-expand-btn.is-active svg {
+    transform: rotate(180deg) !important;
+  }
+
+  /* ============ LOKASI ============
+     Tersedia di semua cabang: kartu dengan info kiri + chip kota kanan.
+     Chip mengarah ke /lokasi/[kota]/ (daftar kota sama dengan hub /lokasi/).
+     Mobile: info di atas, chip wrap di bawah. */
+  .sozo-sku-ipl-acne-wrapper .rs-loc {
+    padding-block: var(--section-y) !important;
+    border-top: 1px solid var(--color-border) !important;
+    scroll-margin-top: 80px !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-loc__intro {
+    margin-bottom: var(--space-5) !important;
+    font-size: var(--text-body) !important;
+    line-height: 1.7 !important;
+    color: var(--color-text-secondary) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-loc__card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) !important;
+    gap: var(--space-6) !important;
+    align-items: center !important;
+    padding: var(--space-6) !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-lg) !important;
+    background-color: var(--color-white) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-loc__info {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: var(--space-3) !important;
+    min-width: 0 !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-loc__name {
+    display: flex !important;
+    align-items: center !important;
+    gap: var(--space-2) !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    color: var(--color-brand-primary) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-loc__name i {
+    font-size: 0.85em !important;
+    flex: none !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-loc__text {
+    font-size: var(--text-body-sm) !important;
+    line-height: 1.6 !important;
+    color: var(--color-text-secondary) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-loc__actions {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: var(--space-3) !important;
+    margin-top: var(--space-2) !important;
+  }
+
+  /* Tombol kartu lokasi: ukuran small (btn--sm di design system) */
+  .sozo-sku-ipl-acne-wrapper .rs-loc__actions .btn {
+    min-height: 40px !important;
+    padding: 0 18px !important;
+    font-size: 13px !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-loc__actions .btn__icon {
+    width: 14px !important;
+    font-size: 14px !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-loc__list {
+    list-style: none !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: var(--space-2) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-loc__list li {
+    margin: 0 !important;
+    list-style: none !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-loc__chip,
+  .sozo-sku-ipl-acne-wrapper .rs-loc__chip:visited {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 36px !important;
+    padding: 0 var(--space-4) !important;
+    border: 1px solid var(--color-border-strong) !important;
+    border-radius: var(--radius-full) !important;
+    background-color: var(--color-white) !important;
+    color: var(--color-brand-primary) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    transition: background-color var(--duration-fast) var(--ease-standard),
+                border-color var(--duration-fast) var(--ease-standard) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-loc__chip:hover {
+    border-color: var(--color-brand-primary) !important;
+    background-color: var(--color-primary-subtle) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-loc__chip:focus-visible {
+    outline: var(--focus-ring) !important;
+    outline-offset: 2px !important;
+  }
+
+  /* ============ FAQ ============ */
+  .sozo-sku-ipl-acne-wrapper .rs-faq {
+    padding-block: var(--section-y) !important;
+    border-top: 1px solid var(--color-border) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-faq__item {
+    border-bottom: 1px solid var(--color-border) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-faq__question {
+    width: 100% !important;
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: var(--space-4) !important;
+    padding: 18px 0 !important;
+    background: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    font-family: var(--font-family-primary) !important;
+    font-size: var(--text-body) !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+    white-space: normal !important;
+    color: var(--color-text-primary) !important;
+    cursor: pointer !important;
+    transition: color var(--duration-fast) var(--ease-standard) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-faq__question:hover {
+    color: var(--color-brand-primary) !important;
+    background: none !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-faq__question:focus-visible {
+    outline: var(--focus-ring) !important;
+    outline-offset: 2px !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-faq__question > span {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-faq__question svg {
+    flex-shrink: 0 !important;
+    color: var(--color-brand-primary) !important;
+    transition: transform var(--duration-fast) var(--ease-standard) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-faq__item.is-open .rs-faq__question svg {
+    transform: rotate(180deg) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-faq__answer {
+    max-height: 0 !important;
+    overflow: hidden !important;
+    transition: max-height var(--duration-card) var(--ease-standard) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-faq__item.is-open .rs-faq__answer {
+    max-height: 1000px !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-faq__answer p {
+    padding-bottom: 18px !important;
+    font-size: var(--text-body-sm) !important;
+    line-height: 1.7 !important;
+    color: var(--color-text-secondary) !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-faq__answer a,
+  .sozo-sku-ipl-acne-wrapper .rs-faq__answer a:visited {
+    color: var(--color-brand-primary) !important;
+    font-weight: 600 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 4px !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-faq__answer a:focus-visible {
+    outline: var(--focus-ring) !important;
+    outline-offset: 2px !important;
+  }
+
+  /* ============================================================
+     RESPONSIVE (breakpoint design system: 1024 / 768 / 480)
+     ============================================================ */
+  @media (max-width: 1024px) {
+    /* Hero satu kolom: teks dulu, gambar di bawah CTA */
+    .sozo-sku-ipl-acne-wrapper .rs-hero__grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: var(--space-5) !important;
     }
 
-    .sozo-sku-ipl-acne-wrapper .sozo-info-row { 
-      flex-direction: column; 
-      gap: 20px; 
-      padding: 20px;
+    .sozo-sku-ipl-acne-wrapper .rs-hero__media img {
+      aspect-ratio: 16 / 9 !important;
+      max-height: 400px !important;
     }
-    .sozo-sku-ipl-acne-wrapper .sozo-btn { max-width: 100%; }
-    .sozo-sku-ipl-acne-wrapper .sozo-cta-banner { padding: 40px 20px; border-radius: 20px; }
-    .sozo-sku-ipl-acne-wrapper .sozo-btn-secondary { width: 100%; max-width: 320px; }
-    .sozo-sku-ipl-acne-wrapper .sozo-description-section, 
-    .sozo-sku-ipl-acne-wrapper .sozo-faq-section,
-    .sozo-sku-ipl-acne-wrapper .sozo-section-card { padding: 25px; border-radius: 20px; }
+  }
 
-    .sozo-sku-ipl-acne-wrapper .sozo-problem-grid {
-      grid-template-columns: 1fr;
+  @media (max-width: 768px) {
+    .sozo-sku-ipl-acne-wrapper .breadcrumb {
+      padding-top: var(--space-3) !important;
+      margin-bottom: var(--space-3) !important;
     }
+
+    /* Breadcrumb: font kecil supaya muat maksimal 2 baris.
+       Tiap item tidak dipotong di tengah (nowrap per item). */
+    .sozo-sku-ipl-acne-wrapper .breadcrumb__list {
+      flex-wrap: wrap !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .breadcrumb__list li {
+      white-space: nowrap !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .breadcrumb__list,
+    .sozo-sku-ipl-acne-wrapper .breadcrumb__list li,
+    .sozo-sku-ipl-acne-wrapper .breadcrumb__list a,
+    .sozo-sku-ipl-acne-wrapper .breadcrumb__current {
+      font-size: 11px !important;
+      line-height: 1.4 !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .breadcrumb__list,
+    .sozo-sku-ipl-acne-wrapper .breadcrumb__list li {
+      gap: 4px !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .breadcrumb__list li {
+      flex: none !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-hero__title {
+      margin-bottom: var(--space-2) !important;
+      font-size: 20px !important;
+      line-height: 1.25 !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-problems {
+      margin-bottom: var(--space-3) !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-problems__label {
+      margin-bottom: 6px !important;
+      font-size: 11px !important;
+    }
+
+    /* Badge masalah: satu baris, geser ke samping kalau tidak muat (EX-04) */
+    .sozo-sku-ipl-acne-wrapper .rs-problems__list {
+      flex-wrap: nowrap !important;
+      gap: 6px !important;
+      overflow-x: auto !important;
+      scrollbar-width: none !important;
+      -webkit-overflow-scrolling: touch !important;
+      -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%) !important;
+      mask-image: linear-gradient(to right, #000 88%, transparent 100%) !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-problems__list::-webkit-scrollbar {
+      display: none !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .badge {
+      flex: none !important;
+      min-height: 26px !important;
+      padding: 0 10px !important;
+      font-size: 11px !important;
+      white-space: nowrap !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-hero__desc {
+      margin-bottom: var(--space-4) !important;
+      font-size: 13px !important;
+      line-height: 1.6 !important;
+    }
+
+    /* Info tetap 3 kolom, ikon disembunyikan supaya ringkas */
+    .sozo-sku-ipl-acne-wrapper .rs-info {
+      margin-bottom: var(--space-4) !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-info__item {
+      justify-content: center !important;
+      padding: 10px 6px !important;
+      text-align: center !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-info__icon {
+      display: none !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-info__label {
+      font-size: 11px !important;
+      line-height: 1.3 !important;
+    }
+
+    /* Nilai tidak dipotong ke baris baru (mis. "Rp 7.798.000") */
+    .sozo-sku-ipl-acne-wrapper .rs-info__value {
+      font-size: 13px !important;
+      white-space: nowrap !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .btn {
+      min-height: 44px !important;
+      font-size: 13px !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .btn__icon {
+      width: 15px !important;
+      font-size: 15px !important;
+    }
+
+    /* Bottom content + FAQ: skala font sama dengan hero (H2 < H1 20px, body 13px) */
+    .sozo-sku-ipl-acne-wrapper .rs-section-title {
+      margin-bottom: var(--space-3) !important;
+      font-size: 18px !important;
+      line-height: 1.3 !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .badge--label {
+      min-height: 26px !important;
+      margin-bottom: var(--space-3) !important;
+      padding: 0 12px !important;
+      font-size: 10px !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-content__subtitle {
+      margin: var(--space-1) 0 var(--space-2) !important;
+      font-size: 14px !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-content__desc,
+    .sozo-sku-ipl-acne-wrapper .rs-content__checklist li,
+    .sozo-sku-ipl-acne-wrapper .rs-content__steps li {
+      font-size: 13px !important;
+      line-height: 1.6 !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-content__checklist li {
+      padding-left: 22px !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-content__steps li {
+      padding-left: 30px !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-content__steps li::before {
+      top: 1px !important;
+      width: 20px !important;
+      height: 20px !important;
+      font-size: 11px !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-content__desc {
+      margin-bottom: var(--space-3) !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-expand-btn {
+      font-size: 13px !important;
+    }
+
+    /* CTA hero & kartu lokasi sejajar, masing-masing setengah lebar */
+    .sozo-sku-ipl-acne-wrapper .rs-cta .btn,
+    .sozo-sku-ipl-acne-wrapper .rs-loc__actions .btn {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      padding: 0 var(--space-3) !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-loc__intro {
+      margin-bottom: var(--space-4) !important;
+      font-size: 13px !important;
+      line-height: 1.6 !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-loc__card {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: var(--space-4) !important;
+      padding: var(--space-4) !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-loc__name {
+      font-size: 15px !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-loc__text {
+      font-size: 13px !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-loc__list {
+      gap: 6px !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-loc__chip,
+    .sozo-sku-ipl-acne-wrapper .rs-loc__chip:visited {
+      min-height: 32px !important;
+      padding: 0 var(--space-3) !important;
+      font-size: 12px !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-faq__question {
+      padding: 12px 0 !important;
+      font-size: 13px !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-faq__question svg {
+      width: 18px !important;
+      height: 18px !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-faq__answer p {
+      padding-bottom: 12px !important;
+      font-size: 13px !important;
+      line-height: 1.6 !important;
+    }
+  }
+
+  /* HP kecil (320–360px): breadcrumb tetap maksimal 2 baris, harga tetap 1 baris */
+  @media (max-width: 360px) {
+    .sozo-sku-ipl-acne-wrapper .breadcrumb__list,
+    .sozo-sku-ipl-acne-wrapper .breadcrumb__list li,
+    .sozo-sku-ipl-acne-wrapper .breadcrumb__list a,
+    .sozo-sku-ipl-acne-wrapper .breadcrumb__current {
+      font-size: 10px !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .breadcrumb__list,
+    .sozo-sku-ipl-acne-wrapper .breadcrumb__list li {
+      gap: 2px !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-info__item {
+      padding: 10px 4px !important;
+    }
+
+    .sozo-sku-ipl-acne-wrapper .rs-info__value {
+      font-size: 12px !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .sozo-sku-ipl-acne-wrapper .btn {
+      font-size: 13px !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sozo-sku-ipl-acne-wrapper .btn:hover {
+      transform: none !important;
+    }
+  }
+
+  /* ============ FLOATING WHATSAPP (design-system/components/whatsapp-cta.md) ============
+     JS memindahkan tombol ke <body> supaya position: fixed tidak terkunci
+     oleh transform di container Elementor. Karena itu token ditulis langsung
+     di class ini, bukan lewat wrapper. Tombol tampil sejak halaman dibuka.
+     Bentuk pill + label "Buat Jadwal", sama dengan CTA hero. */
+  .sozo-wa-float {
+    position: fixed !important;
+    right: 24px !important;
+    bottom: 40px !important;
+    z-index: 900 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    height: 48px !important;
+    padding: 0 24px !important;
+    border-radius: 999px !important;
+    background-color: #E9DFD5 !important;
+    color: #1A2080 !important;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    box-shadow: 0 16px 40px rgba(23, 23, 21, 0.10) !important;
+    text-decoration: none !important;
+    transition:
+      opacity 180ms ease,
+      visibility 180ms ease,
+      transform 180ms ease,
+      background-color 180ms ease !important;
+  }
+
+  /* Disembunyikan saat footer terlihat supaya tidak menutupi link footer */
+  .sozo-wa-float.is-hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateY(8px) !important;
+  }
+
+  /* Hover berubah ke biru brand supaya jelas tombol bisa diklik */
+  .sozo-wa-float:hover {
+    background-color: #1A2080 !important;
+    color: #FFFFFF !important;
+    transform: translateY(-1px) !important;
+  }
+
+  .sozo-wa-float:focus-visible {
+    outline: 2px solid #1A2080 !important;
+    outline-offset: 3px !important;
+  }
+
+  .sozo-wa-float i {
+    font-size: 18px !important;
+    line-height: 1 !important;
+  }
+
+  /* Mobile: lebih ringkas supaya tidak banyak menutupi konten */
+  @media (max-width: 768px) {
+    .sozo-wa-float {
+      right: 16px !important;
+      bottom: 28px !important;
+      gap: 6px !important;
+      height: 42px !important;
+      padding: 0 16px !important;
+      font-size: 12px !important;
+    }
+
+    .sozo-wa-float i {
+      font-size: 16px !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sozo-wa-float,
+    .sozo-wa-float:hover {
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* List di jawaban FAQ (mis. aftercare, harga paket) */
+  .sozo-sku-ipl-acne-wrapper .rs-faq__answer ol,
+  .sozo-sku-ipl-acne-wrapper .rs-faq__answer ul {
+    margin: -6px 0 18px !important;
+    padding-left: 20px !important;
+  }
+
+  .sozo-sku-ipl-acne-wrapper .rs-faq__answer ol { list-style: decimal !important; }
+  .sozo-sku-ipl-acne-wrapper .rs-faq__answer ul { list-style: disc !important; }
+
+  .sozo-sku-ipl-acne-wrapper .rs-faq__answer li {
+    margin-bottom: 4px !important;
+    font-size: var(--text-body-sm) !important;
+    line-height: 1.7 !important;
+    color: var(--color-text-secondary) !important;
   }
 </style>
 
 <div class="sozo-sku-ipl-acne-wrapper" id="sozo-ipl-acne-widget">
-  
-  <nav aria-label="Breadcrumb" class="sozo-breadcrumb">
-    <ol>
-      <li>
-        <a href="https://sozoskinclinic.com/">
-          <span>Home</span>
-        </a>
-      </li>
-       <li class="separator">/</li>
-      <li>
-        <a href="https://sozoskinclinic.com/skin-treatment/">
-          <span>Skin Treatment</span>
-        </a>
-      </li>
-      <li class="separator">/</li>
-      <li>
-        <a href="https://sozoskinclinic.com/skin-treatment/ipl-treatment/">
-          <span>IPL Treatment</span>
-        </a>
-      </li>
-      <li class="separator">/</li>
-      <li aria-current="page">
-        <span style="color: #1A2080; font-weight: 600;">IPL Acne</span>
-      </li>
-    </ol>
-  </nav>
 
-  <div class="sozo-treatment-hero">
-    <div class="sozo-hero-text">
-      <h1>IPL Acne Treatment: Solusi Medis Atasi Jerawat Aktif & Bekas Kemerahan</h1>
-      <p>
-        Tuntaskan jerawat meradang dan bekas kemerahan (redness) secara instan dengan IPL Acne Treatment. Menggunakan teknologi Intense Pulsed Light berenergi tinggi dengan panjang gelombang presisi (430-1200nm), perawatan non-invasif ini efektif membunuh bakteri P. acnes langsung dari akarnya. Solusi medis cerdas tanpa waktu pemulihan (zero downtime) untuk mengeringkan jerawat aktif, mengontrol produksi minyak berlebih (sebum), serta memudarkan bekas kemerahan pasca-jerawat demi kulit wajah yang bersih dan sehat.
+  <!-- ===== HERO ===== -->
+  <section class="rs-hero">
+    <div class="rs-container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb__list">
+          <li><a href="https://sozoskinclinic.com/">Beranda</a></li>
+          <li><a href="https://sozoskinclinic.com/treatment/">Treatment</a></li>
+          <li><a href="https://sozoskinclinic.com/skin-treatment/">Skin Treatment</a></li>
+          <li><a href="https://sozoskinclinic.com/skin-treatment/ipl-treatment/">IPL Treatment</a></li>
+          <li><span class="breadcrumb__current" aria-current="page">IPL Acne</span></li>
+        </ol>
+      </nav>
+
+      <div class="rs-hero__grid">
+        <div class="rs-hero__content">
+          <h1 class="rs-hero__title">IPL Acne Treatment</h1>
+
+          <div class="rs-problems">
+            <p class="rs-problems__label" id="rs-problems-label">Membantu mengatasi</p>
+            <ul class="rs-problems__list" aria-labelledby="rs-problems-label">
+              <li class="badge badge--brand">Jerawat Aktif &amp; Meradang</li>
+              <li class="badge badge--brand">Bekas Jerawat Kemerahan</li>
+              <li class="badge badge--brand">Minyak Berlebih</li>
+            </ul>
+          </div>
+
+          <p class="rs-hero__desc">
+            IPL Acne adalah treatment berbasis Intense Pulsed Light yang membantu meredakan jerawat aktif yang meradang, mengontrol produksi minyak berlebih, dan memudarkan bekas kemerahan pasca-jerawat. Prosedurnya non-invasif, berlangsung sekitar 30 menit, dan umumnya Anda bisa langsung kembali beraktivitas.
+          </p>
+
+          <ul class="rs-info">
+          <li class="rs-info__item">
+            <span class="rs-info__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
+            <span class="rs-info__text">
+              <span class="rs-info__label">Estimasi Treatment</span>
+              <span class="rs-info__value">30 Menit</span>
+            </span>
+          </li>
+          <li class="rs-info__item">
+            <span class="rs-info__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></span>
+            <span class="rs-info__text">
+              <span class="rs-info__label">Frekuensi Sesi</span>
+              <span class="rs-info__value">Tiap 2–4 Minggu</span>
+            </span>
+          </li>
+          <li class="rs-info__item">
+            <span class="rs-info__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" x2="7.01" y1="7" y2="7"></line></svg></span>
+            <span class="rs-info__text">
+              <span class="rs-info__label">Harga Mulai</span>
+              <span class="rs-info__value">Rp 424.000</span>
+            </span>
+          </li>
+          </ul>
+
+          <div class="rs-cta">
+            <a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%20SOZO,%20saya%20mau%20booking%20promo%20IPL%20treatment%20[sumber:%20ORG-ipl%20treatment]" class="btn btn--primary" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp btn__icon" aria-hidden="true"></i><span>Buat Jadwal</span></a>
+            <a href="#rs-lokasi" class="btn btn--outline"><i class="fa-solid fa-location-dot btn__icon" aria-hidden="true"></i><span>Lihat Lokasi</span></a>
+          </div>
+        </div>
+
+        <div class="rs-hero__media">
+          <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2025/08/DSC06473-edit-IPL-Glow_Acne-scaled.webp" alt="Treatment IPL Acne di Sozo Skin Clinic" width="2560" height="1707" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TENTANG TREATMENT ===== -->
+  <section class="rs-content" aria-labelledby="rs-content-title">
+    <div class="rs-container">
+      <span class="badge badge--label">TENTANG TREATMENT</span>
+      <h2 class="rs-section-title" id="rs-content-title">IPL Acne: Terapi Cahaya untuk Jerawat Aktif &amp; Bekas Kemerahan</h2>
+
+      <p class="rs-content__desc">
+        IPL Acne memakai spektrum cahaya intensitas tinggi (430–1200 nm) yang diarahkan ke kulit berjerawat. Energi cahaya ini membantu menekan bakteri penyebab jerawat, menenangkan peradangan, dan menyusutkan pembuluh darah kecil yang membuat bekas jerawat tampak merah.
+      </p>
+      <p class="rs-content__desc">
+        Treatment ini cocok untuk Anda yang sering mengalami jerawat aktif ringan hingga sedang, wajah berminyak, komedo, atau bekas jerawat kemerahan yang tidak kunjung pudar.
       </p>
 
-      <div class="sozo-info-row">
-        <div class="sozo-info-col">
-          <div class="sozo-info-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-          </div>
-          <div class="sozo-info-text">
-            <span class="sozo-info-label">Durasi</span>
-            <span class="sozo-info-value">30 Menit</span>
-          </div>
-        </div>
-        
-        <div class="sozo-info-col">
-          <div class="sozo-info-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
-          </div>
-          <div class="sozo-info-text">
-            <span class="sozo-info-label">Harga Mulai</span>
-            <span class="sozo-info-value">
-              <span class="sozo-price-old">Rp 459.000</span>
-              Rp 399.000
-            </span>
-          </div>
+      <div class="rs-expandable" id="rsContentExpandable">
+        <div class="rs-expandable__inner">
+          <h3 class="rs-content__subtitle">Apa Itu IPL Acne dan Bagaimana Cara Kerjanya?</h3>
+          <p class="rs-content__desc">
+            IPL (Intense Pulsed Light) memancarkan banyak panjang gelombang cahaya sekaligus dari lampu xenon dengan filter khusus. Berbeda dengan laser yang memakai satu panjang gelombang terfokus, IPL menjangkau area kulit yang lebih luas dalam satu tembakan. Cahaya memicu reaksi yang melepaskan oksigen di dalam pori, kondisi yang tidak disukai bakteri P. acnes penyebab jerawat meradang. Energi panasnya juga membantu memperkecil aktivitas kelenjar minyak.
+          </p>
+
+          <h3 class="rs-content__subtitle">Manfaat IPL Acne</h3>
+          <ul class="rs-content__checklist">
+            <li><strong>Menekan bakteri penyebab jerawat:</strong> membantu menghentikan infeksi pada jerawat aktif yang meradang.</li>
+            <li><strong>Meredakan kemerahan:</strong> menargetkan pembuluh darah kecil di sekitar jerawat agar bengkak dan bekas merah (PIE) berangsur pudar.</li>
+            <li><strong>Mengontrol minyak berlebih:</strong> membantu mengurangi produksi sebum sehingga pori lebih jarang tersumbat.</li>
+            <li><strong>Membantu mengatasi komedo:</strong> mendukung pembersihan sumbatan pori dari komedo terbuka maupun tertutup.</li>
+          </ul>
+
+          <h3 class="rs-content__subtitle">Tahapan IPL Acne (30 Menit)</h3>
+          <ol class="rs-content__steps">
+            <li><strong>Konsultasi dokter.</strong> Dokter memeriksa kondisi wajah dan tingkat keparahan jerawat untuk memastikan IPL sesuai untuk Anda.</li>
+            <li><strong>Pembersihan dan gel dingin.</strong> Wajah dibersihkan dari makeup, debu, dan minyak, lalu gel pendingin diaplikasikan merata untuk melindungi kulit.</li>
+            <li><strong>Penyinaran IPL.</strong> Mata dilindungi kacamata khusus, lalu cahaya IPL diarahkan ke area berjerawat. Sensasinya seperti jepretan karet gelang hangat yang ringan.</li>
+            <li><strong>Aftercare.</strong> Gel dibersihkan, lalu krim penenang dan sunscreen diaplikasikan agar kulit siap kembali beraktivitas.</li>
+          </ol>
+
+          <h3 class="rs-content__subtitle">Bedanya dengan IPL Glow, Acne Peel, dan Acne Clear Facial</h3>
+          <p class="rs-content__desc">
+            <a href="https://sozoskinclinic.com/skin-treatment/ipl-treatment/ipl-glow/">IPL Glow</a> memakai teknologi cahaya yang sama, tetapi fokus mencerahkan dan meratakan warna kulit. <a href="https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/acne-peel/">Acne Peel</a> bekerja lewat peeling kimia untuk mengangkat sel kulit mati dan mengurangi minyak. <a href="https://sozoskinclinic.com/skin-treatment/facial-treatment/acne-clear-facial/">Acne Clear Facial</a> membersihkan komedo lewat ekstraksi, serum, dan masker. Dokter dapat mengombinasikan beberapa treatment ini sesuai kondisi kulit Anda.
+          </p>
+
+          <h3 class="rs-content__subtitle">Siapa yang Cocok?</h3>
+          <p class="rs-content__desc">
+            IPL Acne umumnya cocok untuk jerawat aktif ringan hingga sedang, kulit berminyak, komedo, dan bekas jerawat kemerahan. Treatment ini tidak dianjurkan sebagai perawatan tunggal untuk jerawat batu atau kistik yang berat, yang biasanya membutuhkan kombinasi obat dari dokter. Kondisi kulit Anda akan diperiksa terlebih dahulu sebelum tindakan.
+          </p>
+
+          <h3 class="rs-content__subtitle">Berapa Lama dan Berapa Sesi?</h3>
+          <p class="rs-content__desc">
+            Satu sesi berlangsung sekitar 30 menit. Umumnya dibutuhkan 2–4 sesi dengan jarak 2–4 minggu, disesuaikan dokter dengan tingkat keparahan jerawat. Setelah kulit lebih tenang, sesi maintenance berkala membantu mencegah breakout kembali. Selama masa perawatan, gunakan sunscreen setiap hari karena kulit lebih sensitif terhadap sinar matahari.
+          </p>
+
+          <h3 class="rs-content__subtitle">Treatment Jerawat Terkait</h3>
+          <p class="rs-content__desc">
+            Lihat juga paket <a href="https://sozoskinclinic.com/skin-treatment/acne-treatment/pore-detox/">Pore Detox</a> yang menggabungkan IPL Acne, Biolight Acne, dan Acne Peel, atau jelajahi semua pilihan di halaman <a href="https://sozoskinclinic.com/skin-treatment/acne-treatment/">Acne Treatment</a> dan <a href="https://sozoskinclinic.com/skin-treatment/ipl-treatment/">IPL Treatment</a>.
+          </p>
         </div>
       </div>
 
-      <a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%20SOZO,%20saya%20mau%20booking%20promo%20IPL%20treatment%20[sumber:%20ORG-ipl%20treatment]" class="sozo-btn" target="_blank" rel="noopener noreferrer">Reservasi Sekarang</a>
-    </div>
-
-    <div class="sozo-hero-image">
-      <img src="https://sozoskinclinic.com/wp-content/uploads/2025/08/DSC06473-edit-IPL-Glow_Acne-scaled.webp" alt="IPL Acne Treatment Sozo Skin Clinic" fetchpriority="high" loading="eager">
-    </div>
-  </div>
-
-  <div class="sozo-cta-wrapper">
-    <div class="sozo-cta-banner">
-      <h2>Tuntaskan Masalah Jerawat dengan IPL Acne</h2>
-      <p>Bebaskan kulit wajah Anda dari jerawat meradang dan bakteri membandel. Dapatkan kembali kulit bersih dan rasa percaya diri Anda bersama ahlinya.</p>
-      <a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%20SOZO,%20saya%20mau%20booking%20promo%20IPL%20treatment%20[sumber:%20ORG-ipl%20treatment]" class="sozo-btn-secondary" target="_blank" rel="noopener noreferrer">Konsultasi Gratis</a>
-    </div>
-  </div>
-
-  <div class="sozo-content-wrapper">
-    
-    <div class="sozo-section-card">
-      <h2>Masalah Kulit Berjerawat yang Sering Dialami</h2>
-      <p>Masalah jerawat tidak hanya terjadi di permukaan luar kulit, melainkan berakar dari kombinasi penyumbatan pori-pori, produksi minyak yang tidak terkontrol, serta infeksi bakteri di dalam lapisan kulit. IPL Acne Treatment hadir sebagai solusi medis yang sangat direkomendasikan jika Anda sering mengalami keluhan berikut:</p>
-      <div class="sozo-problem-grid">
-        <div class="sozo-problem-card">
-          <strong>Jerawat Aktif & Meradang (Papul & Pustul)</strong>
-          <span>Kondisi bentol kemerahan yang terasa nyeri, meradang, bahkan berbernan akibat infeksi bakteri P. acnes yang berkembang biak di dalam pori-pori yang tersumbat.</span>
-        </div>
-        <div class="sozo-problem-card">
-          <strong>Bekas Jerawat Kemerahan (Redness / PIE)</strong>
-          <span>Noda atau bercak kemerahan (Post-Inflammatory Erythema) yang tertinggal setelah jerawat mengering akibat pelebaran pembuluh darah kapiler selama fase inflamasi.</span>
-        </div>
-        <div class="sozo-problem-card">
-          <strong>Produksi Sebum/Minyak Berlebih</strong>
-          <span>Aktivitas kelenjar minyak (sebaceous glands) yang terlalu aktif, memicu wajah tampak mengkilap, kusam, dan mempermudah kotoran serta sel kulit mati menempel.</span>
-        </div>
-        <div class="sozo-problem-card">
-          <strong>Penyumbatan Pori-Pori & Komedo (Blackheads & Whiteheads)</strong>
-          <span>Akumulasi minyak berlebih dan sel kulit mati yang mengeras di muara folikel, menjadi cikal bakal munculnya jerawat meradang baru jika tidak segera dieksfoliasi secara medis.</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="sozo-description-section">
-      <h2>Apa Itu IPL Acne? Terapi Gelombang Cahaya Spesifik untuk Jerawat Meradang</h2>
-      <p>Bagi para pejuang jerawat (acne-fighter), perawatan menggunakan krim oles topikal terkadang membutuhkan waktu lama karena hanya bekerja di lapisan luar kulit. Sebagai solusi medis yang lebih progresif, IPL Acne Treatment (Intense Pulsed Light) hadir memanfaatkan teknologi spektrum cahaya intensitas tinggi dari lampu xenon yang dipadukan dengan filter khusus. Energi cahaya ini dirancang untuk menembus langsung ke lapisan dermis kulit guna menghancurkan target kromofor (komponen target pada kulit) tanpa melukai jaringan sehat di sekitarnya.</p>
-      
-      <div class="sozo-expandable-content" id="treatmentDescriptionIPL">
-        <div class="sozo-expandable-inner">
-          <h3>Perbedaan Mendasar Antara Terapi IPL Acne dan Teknologi Laser</h3>
-          <p>Banyak orang menganggap bahwa terapi IPL sama dengan terapi laser wajah. Faktanya, kedua teknologi medis ini memiliki karakteristik dan cara kerja yang berbeda:</p>
-          <ul>
-            <li><strong>Terapi Laser:</strong> Bekerja menggunakan satu panjang gelombang cahaya tunggal (monokromatik) yang terfokus secara sempit pada satu titik sel saja, mirip dengan prinsip kerja sinar penunjuk (laser pointer).</li>
-            <li><strong>IPL Treatment:</strong> Menggunakan spektrum broad-spectrum (berbagai macam gelombang cahaya) yang dipancarkan secara simultan. Karakteristik ini membuat IPL mampu menjangkau area kulit berjerawat yang jauh lebih luas dalam satu kali tembakan, memiliki fleksibilitas tinggi, serta memiliki risiko efek samping yang jauh lebih minimal dibandingkan laser konvensional.</li>
-          </ul>
-
-          <h3>4 Manfaat Utama Perawatan IPL Acne untuk Kesehatan Kulit</h3>
-          <p>Perawatan IPL acne di SOZO Skin Clinic menjadi pilihan utama karena memberikan aksi ganda pencerahan dan penyembuhan secara komprehensif langsung pada sumber masalah:</p>
-          <ul>
-            <li><strong>Eradikasi Bakteri P. acnes secara Instan:</strong> Cahaya IPL memicu reaksi foto-kimia yang melepaskan oksigen di dalam pori-pori. Kondisi kaya oksigen ini secara efektif mematikan bakteri Propionibacterium acnes (P. acnes)—bakteri anaerob pemicu utama jerawat meradang—sehingga infeksi langsung terhenti.</li>
-            <li><strong>Meredakan Inflamasi & Kemerahan (Redness):</strong> Gelombang cahaya IPL secara spesifik menargetkan pembuluh darah kapiler kecil yang melebar di sekitar area jerawat aktif. Energi panasnya menyusutkan pembuluh darah tersebut, sehingga pembengkakan dan noda kemerahan (redness) pasca-jerawat mereda secara signifikan.</li>
-            <li><strong>Mengurangi Produksi Minyak dengan Mengecilkan Kelenjar Sebasea:</strong> IPL menghantarkan energi termal yang dapat memperkecil ukuran kelenjar minyak (sebaceous glands) yang terlalu aktif. Ketika kelenjar mengecil, produksi sebum berlebih berkurang drastis, sehingga pori-pori tidak lagi tersumbat oleh kombinasi minyak dan penumpukan sel kulit mati.</li>
-            <li><strong>Ampuh Mengatasi Komedo (Blackheads & Whiteheads):</strong> Telah dinilai sangat efektif membersihkan sumbatan pori-pori akibat komedo terbuka maupun tertutup. (Catatan Medis: IPL Acne sangat ideal untuk jerawat ringan hingga meradang sedang, namun tidak dianjurkan untuk jenis jerawat batu/kistik berat yang membutuhkan kombinasi obat oral atau injeksi kortikosteroid).</li>
-          </ul>
-          
-          <h3>Prosedur Cepat, Keamanan Jangka Panjang & Tanpa Waktu Pemulihan</h3>
-          <ul>
-            <li><strong>Prosedur Tindakan ("Lunchtime Treatment"):</strong> Sesi pengerjaan hanya berlangsung sekitar 20 hingga 30 menit. Mata Anda akan dilindungi dengan kacamata medis khusus, lalu gel dingin diaplikasikan ke wajah untuk membantu penyerapan energi cahaya. Sensasi yang dirasakan sangat minim, hanya seperti jepretan karet gelang hangat yang ringan pada kulit.</li>
-            <li><strong>Faktor Keamanan Tingkat Tinggi:</strong> Terapi IPL telah digunakan secara aman di dunia estetika medis global selama lebih dari 30 tahun. Teknologi ini tidak memancarkan radiasi berbahaya, sehingga tidak memiliki risiko memicu kanker kulit jika dilakukan oleh dokter dan profesional terlatih.</li>
-            <li><strong>Zero Downtime (Bebas Waktu Pemulihan):</strong> Perawatan ini tidak memerlukan masa penyembuhan. Gejala pasca-tindakan umumnya hanya berupa kemerahan ringan (flushing) sementara yang akan mereda dalam hitungan jam. Pasien dapat langsung menggunakan sunscreen, mengaplikasikan makeup, dan kembali melanjutkan aktivitas normal sehari-hari tanpa hambatan.</li>
-            <li><strong>Ekspektasi Hasil yang Progresif:</strong> Rata-rata perubahan positif pada jerawat yang mengering dan kulit yang lebih tenang dapat terlihat dalam waktu 1 hingga beberapa minggu setelah sesi pertama. Namun, untuk mendapatkan eliminasi jerawat secara total dan peremajaan kulit yang optimal, Anda disarankan menjalani program rutin sebanyak 3 hingga 6 sesi dengan interval waktu sesuai anjuran dokter.</li>
-          </ul>
-        </div>
-      </div>
-      
-      <button class="sozo-load-more-btn" onclick="toggleIPLDescription()">
-        <span id="iplReadMoreText">Baca Selengkapnya</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      <button type="button" class="rs-expand-btn" id="rsExpandBtn" onclick="toggleIplAcneDesc()" aria-expanded="false" aria-controls="rsContentExpandable">
+        <span id="rsExpandBtnText">Baca Selengkapnya</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </button>
     </div>
+  </section>
 
-    <div class="sozo-section-card">
-      <h2>Proses & Cara Kerja IPL Acne Treatment</h2>
-      <p>Di SOZO Skin Clinic, seluruh rangkaian prosedur IPL Acne dilakukan sesuai dengan protokol medis yang higienis, steril, dan aman untuk kenyamanan kulit wajah Anda:</p>
-      
-      <div class="sozo-process-step">
-        <div class="sozo-step-num">1</div>
-        <div class="sozo-step-text">
-          <strong>Konsultasi Dokter & Analisis Kulit</strong>
-          <p>Dokter akan memeriksa kondisi wajah Anda untuk menentukan tingkat keparahan jerawat. Tahap ini penting untuk memastikan jenis jerawat Anda adalah tipe ringan hingga meradang sedang yang ideal untuk tindakan IPL (bukan jenis jerawat kistik/batu yang memerlukan perawatan lanjutan).</p>
+  <!-- ===== LOKASI (IPL Acne tersedia di semua cabang) ===== -->
+  <section class="rs-loc" id="rs-lokasi" aria-labelledby="rs-loc-title">
+    <div class="rs-container">
+      <span class="badge badge--label">LOKASI</span>
+      <h2 class="rs-section-title" id="rs-loc-title">Lokasi Treatment IPL Acne Terdekat di Sozo</h2>
+      <p class="rs-loc__intro">IPL Acne tersedia di seluruh cabang Sozo Skin Clinic di Indonesia. Pilih kota terdekat untuk melihat alamat dan jam operasional cabang.</p>
+
+      <div class="rs-loc__card">
+        <div class="rs-loc__info">
+          <h3 class="rs-loc__name"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Tersedia di Semua Cabang Sozo</h3>
+          <p class="rs-loc__text">Pilih cabang Sozo yang paling dekat dengan Anda. Konfirmasi jadwal terlebih dahulu sebelum datang.</p>
+          <div class="rs-loc__actions">
+            <a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%20SOZO,%20saya%20mau%20booking%20promo%20IPL%20treatment%20[sumber:%20ORG-ipl%20treatment]" class="btn btn--primary" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp btn__icon" aria-hidden="true"></i><span>Buat Jadwal</span></a>
+            <a href="https://sozoskinclinic.com/lokasi/" class="btn btn--outline"><i class="fa-solid fa-map-location-dot btn__icon" aria-hidden="true"></i><span>Semua Lokasi</span></a>
+          </div>
         </div>
-      </div>
-      <div class="sozo-process-step">
-        <div class="sozo-step-num">2</div>
-        <div class="sozo-step-text">
-          <strong>Pembersihan Wajah & Aplikasi Gel Dingin</strong>
-          <p>Wajah Anda akan dibersihkan secara menyeluruh (cleansing) dari sisa makeup, debu, dan sebum. After kulit steril, lapisan gel pendingin khusus akan diaplikasikan merata pada wajah untuk melindungi lapisan epidermis kulit sekaligus membantu penetrasi gelombang cahaya.</p>
-        </div>
-      </div>
-      <div class="sozo-process-step">
-        <div class="sozo-step-num">3</div>
-        <div class="sozo-step-text">
-          <strong>Tindakan Terapi Gelombang Cahaya IPL</strong>
-          <p>Mata Anda akan ditutup dengan kacamata medis pelindung. Dokter atau profesional terlatih akan mengalirkan kilatan cahaya broad-spectrum (430-1200nm) menggunakan alat IPL ke area kulit yang berjerawat. Pada tahap ini, energi cahaya diubah menjadi energi panas untuk mematikan bakteri dan menyusutkan kelenjar minyak.</p>
-        </div>
-      </div>
-      <div class="sozo-process-step">
-        <div class="sozo-step-num">4</div>
-        <div class="sozo-step-text">
-          <strong>Pembersihan Akhir & Langkah Aftercare</strong>
-          <p>Setelah proses penyinaran selesai, gel dingin akan dibersihkan dari wajah Anda hingga bersih. Dokter kemudian mengaplikasikan krim penenang (soothing cream) serta sunscreen medis untuk memproteksi kulit wajah Anda agar siap kembali beraktivitas normal (zero downtime).</p>
-        </div>
+        <ul class="rs-loc__list" aria-label="Kota cabang Sozo Skin Clinic">
+          <li><a href="https://sozoskinclinic.com/lokasi/jakarta/" class="rs-loc__chip">Jakarta</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/tangerang/" class="rs-loc__chip">Tangerang</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/depok/" class="rs-loc__chip">Depok</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/bogor/" class="rs-loc__chip">Bogor</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/bekasi/" class="rs-loc__chip">Bekasi</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/bandung/" class="rs-loc__chip">Bandung</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/surabaya/" class="rs-loc__chip">Surabaya</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/semarang/" class="rs-loc__chip">Semarang</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/jogja/" class="rs-loc__chip">Jogja</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/malang/" class="rs-loc__chip">Malang</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/medan/" class="rs-loc__chip">Medan</a></li>
+          <li><a href="https://sozoskinclinic.com/lokasi/makassar/" class="rs-loc__chip">Makassar</a></li>
+        </ul>
       </div>
     </div>
+  </section>
 
-    <div class="sozo-faq-section">
-      <h2>Pertanyaan Seputar IPL Acne</h2>
-      
-      <div class="sozo-faq-item">
-        <button class="sozo-faq-question" onclick="toggleIPLFaq(this)">
-          <h3>Apa bedanya IPL Acne dengan perawatan jerawat biasa?</h3>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-        <div class="sozo-faq-answer">
+  <!-- ===== FAQ ===== -->
+  <section class="rs-faq" aria-labelledby="rs-faq-title">
+    <div class="rs-container">
+      <h2 class="rs-section-title" id="rs-faq-title">Pertanyaan Seputar IPL Acne</h2>
+
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleIplAcneFaq(this)" aria-expanded="false" aria-controls="rs-faq-1-content" id="rs-faq-1-trigger">
+          <span>Apa bedanya IPL Acne dengan perawatan jerawat biasa?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-1-content" role="region" aria-labelledby="rs-faq-1-trigger">
           <p>Perawatan jerawat biasa (seperti facial dasar atau krim) umumnya berfokus pada pembersihan permukaan dan pengangkatan komedo. Sedangkan IPL Acne bekerja menembus ke dalam pori-pori menggunakan energi cahaya untuk membunuh bakteri penyebab jerawat langsung dari akarnya sekaligus meredakan kemerahan dari dalam.</p>
         </div>
       </div>
 
-      <div class="sozo-faq-item">
-        <button class="sozo-faq-question" onclick="toggleIPLFaq(this)">
-          <h3>Apakah IPL Acne efektif untuk jerawat yang sedang meradang parah?</h3>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-        <div class="sozo-faq-answer">
-          <p>Ya, sangat efektif. IPL sangat direkomendasikan untuk jerawat aktif dan meradang karena fungsinya yang langsung menenangkan inflamasi (bengkak merah). Terapi cahaya ini mempercepat proses pengeringan dan penyembuhan jerawat jauh lebih cepat dibandingkan hanya menunggu reaksi dari krim anti-acne oles.</p>
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleIplAcneFaq(this)" aria-expanded="false" aria-controls="rs-faq-2-content" id="rs-faq-2-trigger">
+          <span>Apakah IPL Acne efektif untuk jerawat yang sedang meradang parah?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-2-content" role="region" aria-labelledby="rs-faq-2-trigger">
+          <p>IPL Acne paling sesuai untuk jerawat aktif yang meradang ringan hingga sedang, karena energi cahayanya membantu menenangkan inflamasi dan kemerahan. Untuk jerawat batu atau kistik yang berat, IPL umumnya tidak cukup sebagai perawatan tunggal dan dokter dapat menyarankan kombinasi dengan obat atau perawatan lain. Dokter akan memeriksa jenis jerawat Anda terlebih dahulu sebelum tindakan.</p>
         </div>
       </div>
 
-      <div class="sozo-faq-item">
-        <button class="sozo-faq-question" onclick="toggleIPLFaq(this)">
-          <h3>Apa efek samping dari prosedur IPL Acne?</h3>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-        <div class="sozo-faq-answer">
-          <p>IPL Acne merupakan prosedur non-invasif yang sangat aman dan memiliki downtime (waktu pemulihan) yang minim. Sebagian besar pasien dapat langsung beraktivitas normal setelah perawatan. Namun, terdapat beberapa efek samping ringan dan sementara yang wajar terjadi, antara lain:</p>
-          <ul>
-            <li><strong>Kemerahan ringan:</strong> Area yang dirawat mungkin tampak sedikit kemerahan, yang biasanya mereda dalam waktu 2 hingga 24 jam.</li>
-            <li><strong>Sensasi hangat:</strong> Kulit mungkin terasa sedikit hangat atau seperti terbakar sinar matahari ringan sesaat setelah tindakan.</li>
-            <li><strong>Sensitivitas terhadap cahaya:</strong> Kulit akan menjadi lebih sensitif terhadap sinar UV pasca-perawatan. Anda sangat diwajibkan untuk rutin mengoleskan sunscreen dan menghindari paparan matahari langsung untuk mencegah hiperpigmentasi.</li>
-          </ul>
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleIplAcneFaq(this)" aria-expanded="false" aria-controls="rs-faq-3-content" id="rs-faq-3-trigger">
+          <span>Apa efek samping dari prosedur IPL Acne?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-3-content" role="region" aria-labelledby="rs-faq-3-trigger">
+          <p>IPL Acne merupakan prosedur non-invasif yang sangat aman dan memiliki downtime (waktu pemulihan) yang minim. Sebagian besar pasien dapat langsung beraktivitas normal setelah perawatan. Namun, terdapat beberapa efek samping ringan dan sementara yang wajar terjadi, antara lain:</p> <ul> <li><strong>Kemerahan ringan:</strong> Area yang dirawat mungkin tampak sedikit kemerahan, yang biasanya mereda dalam waktu 2 hingga 24 jam.</li> <li><strong>Sensasi hangat:</strong> Kulit mungkin terasa sedikit hangat atau seperti terbakar sinar matahari ringan sesaat setelah tindakan.</li> <li><strong>Sensitivitas terhadap cahaya:</strong> Kulit akan menjadi lebih sensitif terhadap sinar UV pasca-perawatan. Anda sangat diwajibkan untuk rutin mengoleskan sunscreen dan menghindari paparan matahari langsung untuk mencegah hiperpigmentasi.</li> </ul>
         </div>
       </div>
 
-      <div class="sozo-faq-item">
-        <button class="sozo-faq-question" onclick="toggleIPLFaq(this)">
-          <h3>Berapa sesi yang dibutuhkan hingga wajah bersih dari jerawat?</h3>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-        <div class="sozo-faq-answer">
-          <p>Meskipun jerawat akan terlihat mulai mengering setelah 1 kali sesi, umumnya dibutuhkan sekitar 2 hingga 4 kali sesi perawatan (dengan interval jarak waktu 1-2 minggu) untuk hasil penyembuhan yang maksimal. Jumlah sesi ini sangat bergantung pada tingkat keparahan jerawat dan respons kulit masing-masing pasien.</p>
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleIplAcneFaq(this)" aria-expanded="false" aria-controls="rs-faq-4-content" id="rs-faq-4-trigger">
+          <span>Berapa sesi yang dibutuhkan hingga wajah bersih dari jerawat?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-4-content" role="region" aria-labelledby="rs-faq-4-trigger">
+          <p>Jerawat bisa mulai tampak mengering setelah sesi pertama, namun umumnya dibutuhkan sekitar 2 hingga 4 kali sesi perawatan (dengan jarak 2–4 minggu antar sesi) untuk hasil yang maksimal. Jumlah sesi ini sangat bergantung pada tingkat keparahan jerawat dan respons kulit masing-masing pasien.</p>
         </div>
       </div>
 
-      <div class="sozo-faq-item">
-        <button class="sozo-faq-question" onclick="toggleIPLFaq(this)">
-          <h3>Berapa harga IPL Acne Treatment untuk satu kali sesi?</h3>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-        <div class="sozo-faq-answer">
-          <p>Harga IPL Acne di Sozo Skin Clinic saat ini sedang dalam harga promo spesial, yaitu hanya Rp 399.000 per sesi berdurasi 30 menit. Harga yang sangat terjangkau ini menjadikannya pilihan perawatan rutin yang ideal untuk menjaga kulit agar tetap bersih dan bebas jerawat aktif.</p>
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleIplAcneFaq(this)" aria-expanded="false" aria-controls="rs-faq-5-content" id="rs-faq-5-trigger">
+          <span>Berapa harga IPL Acne Treatment untuk satu kali sesi?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-5-content" role="region" aria-labelledby="rs-faq-5-trigger">
+          <p>Harga IPL Acne di Sozo Skin Clinic mulai dari Rp 424.000 per sesi dengan durasi sekitar 30 menit. Untuk informasi promo terbaru, Anda dapat menghubungi tim kami melalui WhatsApp.</p>
         </div>
       </div>
 
-      <div class="sozo-faq-item">
-        <button class="sozo-faq-question" onclick="toggleIPLFaq(this)">
-          <h3>Berapa lama hasil IPL Acne bertahan di wajah?</h3>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-        <div class="sozo-faq-answer">
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleIplAcneFaq(this)" aria-expanded="false" aria-controls="rs-faq-6-content" id="rs-faq-6-trigger">
+          <span>Berapa lama hasil IPL Acne bertahan di wajah?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-6-content" role="region" aria-labelledby="rs-faq-6-trigger">
           <p>Hasil perawatan IPL Acne dapat bertahan selama beberapa minggu hingga beberapa bulan, bergantung pada tingkat keparahan jerawat, gaya hidup, dan rutinitas skincare Anda di rumah. Untuk menuntaskan bakteri penyebab jerawat secara optimal, dokter umumnya merekomendasikan serangkaian sesi awal (diulang setiap 2–4 minggu). Setelah mereda, Anda dapat melakukan sesi maintenance berkala untuk mencegah breakout kembali.</p>
         </div>
       </div>
-      
-      <div class="sozo-faq-item">
-        <button class="sozo-faq-question" onclick="toggleIPLFaq(this)">
-          <h3>Di mana saya bisa melakukan IPL Acne terdekat?</h3>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-        <div class="sozo-faq-answer">
-          <p>Anda dapat melakukan prosedur IPL Acne yang aman dengan teknologi modern di seluruh jaringan cabang Sozo Skin Clinic. Kami hadir di berbagai titik strategis di wilayah Jabodetabek (Jakarta, Bogor, Depok, Tangerang, dan Bekasi). Temukan lokasi klinik terdekat Anda di halaman <a href="https://sozoskinclinic.com/lokasi/" target="_blank" rel="noopener noreferrer">Locations Cabang Sozo Skin Clinic</a> dan jadwalkan perawatan jerawat Anda segera.</p>
+
+      <div class="rs-faq__item">
+        <h3><button type="button" class="rs-faq__question" onclick="toggleIplAcneFaq(this)" aria-expanded="false" aria-controls="rs-faq-7-content" id="rs-faq-7-trigger">
+          <span>Di mana saya bisa melakukan IPL Acne terdekat?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button></h3>
+        <div class="rs-faq__answer" id="rs-faq-7-content" role="region" aria-labelledby="rs-faq-7-trigger">
+          <p>IPL Acne tersedia di seluruh cabang Sozo Skin Clinic, mulai dari Jabodetabek hingga Bandung, Surabaya, Semarang, Jogja, Malang, Medan, dan Makassar. Temukan cabang terdekat di halaman <a href="https://sozoskinclinic.com/lokasi/">Lokasi Sozo Skin Clinic</a> dan jadwalkan perawatan jerawat Anda.</p>
         </div>
       </div>
 
     </div>
-  </div>
-
+  </section>
 </div>
 
-<script>
-  function toggleIPLDescription() {
-    const content = document.getElementById('treatmentDescriptionIPL');
-    const btnText = document.getElementById('iplReadMoreText');
-    const btn = btnText.parentElement;
-    
-    content.classList.toggle('expanded');
-    btn.classList.toggle('active');
-    
-    if (content.classList.contains('expanded')) {
-      btnText.textContent = 'Tampilkan Lebih Sedikit';
-    } else {
-      btnText.textContent = 'Baca Selengkapnya';
-    }
+<!-- FLOATING WHATSAPP -->
+<a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%20SOZO,%20saya%20mau%20booking%20promo%20IPL%20treatment%20[sumber:%20ORG-ipl%20treatment]" class="sozo-wa-float" id="rsWaFloat" target="_blank" rel="noopener noreferrer" aria-label="Buat Jadwal via WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Buat Jadwal</span></a>
+
+<!-- data-no-optimize: dikecualikan dari LiteSpeed "Delay JS" supaya onclick FAQ & Baca Selengkapnya langsung jalan di klik pertama -->
+<script data-no-optimize="1">
+  function toggleIplAcneFaq(btn) {
+    var item = btn.closest('.rs-faq__item');
+    var isOpen = btn.getAttribute('aria-expanded') === 'true';
+    var widget = document.getElementById('sozo-ipl-acne-widget');
+    var items = widget ? widget.querySelectorAll('.rs-faq__item') : [];
+
+    Array.prototype.forEach.call(items, function (other) {
+      if (other !== item) {
+        other.querySelector('.rs-faq__question').setAttribute('aria-expanded', 'false');
+        other.classList.remove('is-open');
+      }
+    });
+
+    btn.setAttribute('aria-expanded', String(!isOpen));
+    item.classList.toggle('is-open', !isOpen);
   }
 
-  function toggleIPLFaq(button) {
-    const answer = button.nextElementSibling;
-    button.classList.toggle('active');
-    
-    if (answer.style.maxHeight) {
-      answer.style.maxHeight = null;
-    } else {
-      answer.style.maxHeight = answer.scrollHeight + "px";
-    }
+  function toggleIplAcneDesc() {
+    var content = document.getElementById('rsContentExpandable');
+    var btn = document.getElementById('rsExpandBtn');
+    var btnText = document.getElementById('rsExpandBtnText');
+    if (!content || !btn || !btnText) return;
+
+    var isExpanded = content.classList.contains('is-expanded');
+    content.classList.toggle('is-expanded', !isExpanded);
+    btn.classList.toggle('is-active', !isExpanded);
+    btn.setAttribute('aria-expanded', String(!isExpanded));
+    btnText.textContent = !isExpanded ? 'Tampilkan Lebih Sedikit' : 'Baca Selengkapnya';
   }
+
+  (function initIplAcneWaFloat() {
+    var fab = document.getElementById('rsWaFloat');
+    if (!fab) return;
+    document.body.appendChild(fab);
+    var ticking = false;
+    function updateFab() {
+      ticking = false;
+      var zone = window.innerWidth <= 768 ? 700 : 400;
+      var distanceToBottom = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+      fab.classList.toggle('is-hidden', distanceToBottom < zone);
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(updateFab); }
+    }, { passive: true });
+    window.addEventListener('resize', updateFab);
+    window.addEventListener('load', updateFab);
+  })();
 </script>
