@@ -83,10 +83,10 @@ Berikan data berikut ke AI sebelum meminta kode:
 - [x] Hair Growth Booster (`https://sozoskinclinic.com/hair-treatment/hair-grow-booster-treatment/`)
 - [x] PRP Hair Treatment (`https://sozoskinclinic.com/hair-treatment/prp-hair-treatment/`)
 - [x] Exosome Hair Treatment (`https://sozoskinclinic.com/hair-treatment/exosome-hair-treatment/`) — copy + FAQPage 10 pertanyaan diperbarui 2026-11-03 mengikuti dokumen internal, harga mulai Rp 7.598.000 per sesi
-- [x] Biolight Hair (`https://sozoskinclinic.com/hair-treatment/biolight-hair-treatment/`)
+- [x] Biolight Hair (`https://sozoskinclinic.com/hair-treatment/biolight-hair-treatment/`) — Rp 205.000, revamp V1.1 (15 Des 2026, schema digabung di `index.html`)
 - [x] Beard Treatment (`https://sozoskinclinic.com/hair-treatment/beard-grow-treatment/`) — Rp 999.000 (schema digabung di `index.html`)
 - [x] Treatment Alis - Brow Grow (`https://sozoskinclinic.com/hair-treatment/brow-grow/`)
-- [x] Salmon DNA Hair Treatment (`https://sozoskinclinic.com/hair-treatment/salmon-dna-hair-treatment/`)
+- [x] Salmon DNA Hair Treatment (`https://sozoskinclinic.com/hair-treatment/salmon-dna-hair/`) — Rp 2.199.000, 29 klinik, revamp V1.1 (15 Des 2026, schema digabung di `index.html`)
 - [x] Express Hair Therapy (`https://sozoskinclinic.com/hair-treatment/express-hair-therapy/`)
 - [ ] Treatment Alis - Brow Grow (varian URL) (`https://sozoskinclinic.com/hair-treatment/treatment-alis-brow-grow/`) — *alias URL, canonical `brow-grow`*
 
@@ -95,14 +95,14 @@ Berikan data berikut ke AI sebelum meminta kode:
 - [x] Caloburn Treatment (`https://sozoskinclinic.com/caloburn-treatment/`) — *redesign total ke pola Ultrasculpt 2026-11-04: H1 "Caloburn - Sauna Blanket Treatment", copy + FAQPage 10 pertanyaan mengikuti dokumen internal, 60 menit, 1–2x seminggu (riset, perlu konfirmasi), Rp 999.000, 3 klinik (Benhil, Pondok Bambu, Bintaro)*
 - [x] UltraSculpt Treatment (`https://sozoskinclinic.com/ultrascrupt-treatment/`) — *URL live benar `ultrascrupt-treatment` (cek 2026-12-07: `/ultrasculpt-treatment/` redirect 301 ke artikel blog)*. Redesign total ke pola Restylane 2026-11-03: copy + FAQPage 10 pertanyaan mengikuti dokumen internal, Rp 899.000 per sesi (30 menit), tiap 1 minggu, 10 klinik
 - [x] **Meso Treatment Hub** (`https://sozoskinclinic.com/meso-treatment/`) — revamp V1.1 (9 Des 2026), 5 SKU, mulai Rp 1.099.000 (schema digabung di `index.html`)
-    - [x] Meso Slim Body (`https://sozoskinclinic.com/meso-treatment/meso-slim-body/`) — Rp 1.499.000
-    - [x] Meso V Line (`https://sozoskinclinic.com/meso-treatment/meso-v-line/`) — Rp 299.000
-    - [x] Meso Bloatway (`https://sozoskinclinic.com/meso-treatment/meso-bloataway/`) — Rp 949.000
-    - [x] Meso Cellulift (`https://sozoskinclinic.com/meso-treatment/meso-cellulift/`) — Rp 1.299.000
-    - [x] Meso Metabolic Boost (`https://sozoskinclinic.com/meso-treatment/meso-metabolic-boost/`) — Rp 1.499.000
+    - [x] Meso Slim Body (`https://sozoskinclinic.com/meso-treatment/meso-slim-body/`) — Rp 1.499.000, revamp V1.1 (15 Des 2026, schema digabung di `index.html`)
+    - [x] Meso V Line (`https://sozoskinclinic.com/meso-treatment/meso-v-line/`) — Rp 1.099.000, revamp V1.1 (15 Des 2026, schema digabung di `index.html`)
+    - [x] Meso Bloatway (`https://sozoskinclinic.com/meso-treatment/meso-bloataway/`) — Rp 1.399.000, Arteri/PIK/Medan, revamp V1.1 (15 Des 2026, schema digabung di `index.html`)
+    - [x] Meso Cellulift (`https://sozoskinclinic.com/meso-treatment/meso-cellulift/`) — Rp 1.499.000, revamp V1.1 (15 Des 2026, schema digabung di `index.html`)
+    - [x] Meso Metabolic Boost (`https://sozoskinclinic.com/meso-treatment/meso-metabolic-boost/`) — Rp 1.499.000, revamp V1.1 (15 Des 2026, schema digabung di `index.html`)
 - [x] **RF Treatment Hub** (`https://sozoskinclinic.com/radiofrequency-treatment/`) — *UI & schema (WebPage + BreadcrumbList + FAQPage 8 pertanyaan) diperbarui ke pola HIFU di `treatment/slimming-treatment/radiofrequency/index.html`, 2026-11-18*
     - [x] RF Face / Wajah (`https://sozoskinclinic.com/radiofrequency-treatment/rf-face/`) — Rp 299.000
-    - [x] RF Body (`https://sozoskinclinic.com/radiofrequency-treatment/rf-body/`) — Rp 299.000
+    - [x] RF Body (`https://sozoskinclinic.com/radiofrequency-treatment/rf-body/`) — Rp 999.000, revamp V1.1 (15 Des 2026, schema digabung di `index.html`)
 
 ### 💉 5. Injectable & Anti-Aging Treatment
 - [x] **Main Hub: Injectable Treatment** (`https://sozoskinclinic.com/injectable-treatment/`)
@@ -134,7 +134,7 @@ Berikan data berikut ke AI sebelum meminta kode:
     - [x] Rejuran Eye (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/rejuran-eye/`) — Rp 3.099.000
     - [x] Rejuran Skin Booster (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/rejuran-skin-booster/`) — Rp 2.999.000 – Rp 8.198.000, revamp V1.1 (9 Des 2026, schema digabung di `index.html`)
     - [x] Restylane Skinbooster (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/restylane-skinbooster/`) — Rp 3.999.000
-    - [x] Xela Rederm (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/xela-rederm-treatment/`) — Rp 4.499.000
+    - [x] Xela Rederm (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/xela-rederm-treatment/`) — Rp 8.600.000, revamp V1.1 (15 Des 2026, schema digabung di `index.html`)
     - [x] Glass Skin Booster (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/glass-skin-booster/`) — Rp 2.199.000
     - [x] Treatment Mata Panda (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/eye-booster/`) — Rp 1.799.000
     - [x] Pink Bomb Booster (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/pink-bomb-booster/`) — Rp 3.099.000 (schema digabung di `index.html`)
@@ -145,13 +145,13 @@ Berikan data berikut ke AI sebelum meminta kode:
 - [x] **Main Hub: Beauty Treatment** (`https://sozoskinclinic.com/treatment/`) — `WebPage` + `BreadcrumbList` digabung di `treatment/index.html`
 - [x] **Skin Treatment Hub** (`https://sozoskinclinic.com/skin-treatment/`)
 - [x] **HIFU Treatment Hub** (`https://sozoskinclinic.com/hifu-treatment/`)
-    - [x] Liftera HIFU (`https://sozoskinclinic.com/hifu-treatment/liftera-hifu/`) — Rp 699.000
-    - [ ] Signature HIFU (`https://sozoskinclinic.com/hifu-treatment/signature-hifu/`) — *sub-treatment baru, schema belum dibuat*
+    - [x] Liftera HIFU (`https://sozoskinclinic.com/hifu-treatment/liftera-hifu/`) — mulai Rp 1.499.000 (6 klinik), revamp V1.1 (15 Des 2026, schema digabung di `index.html`)
+    - [x] Signature HIFU (`https://sozoskinclinic.com/hifu-treatment/signature-hifu/`) — mulai Rp 699.000, 47 klinik, revamp V1.1 (15 Des 2026, schema digabung di `index.html`)
 - [x] **Facial Treatment Hub** (`https://sozoskinclinic.com/skin-treatment/facial-treatment/`) — 8 SKU, mulai Rp 149.000 (schema digabung di `index.html`)
     - [x] Signature Facial (`https://sozoskinclinic.com/skin-treatment/facial-treatment/signature-facial/`)
-    - [x] Mini Facial (`https://sozoskinclinic.com/skin-treatment/facial-treatment/mini-facial-treatment/`)
+    - [x] Mini Facial (`https://sozoskinclinic.com/skin-treatment/facial-treatment/mini-facial-treatment/`) — Rp 149.000, revamp V1.1 (15 Des 2026, schema digabung di `index.html`)
     - [x] Acne Facial (`https://sozoskinclinic.com/skin-treatment/facial-treatment/acne-clear-facial/`)
-    - [x] Acne Laser Facial (`https://sozoskinclinic.com/skin-treatment/facial-treatment/acne-laser-facial/`)
+    - [x] Acne Laser Facial (`https://sozoskinclinic.com/skin-treatment/facial-treatment/acne-laser-facial/`) — Rp 1.499.000, revamp V1.1 (15 Des 2026, schema digabung di `index.html`)
     - [x] Brightening Facial (`https://sozoskinclinic.com/skin-treatment/facial-treatment/brightening-facial/`)
     - [x] Diamond Laser Facial (`https://sozoskinclinic.com/skin-treatment/facial-treatment/diamond-laser-facial/`) — Rp 1.499.000 (copy + FAQPage 10 pertanyaan diperbarui 2026-11-17)
     - [x] Collagen Mask (`https://sozoskinclinic.com/skin-treatment/facial-treatment/collagen-mask/`) — Rp 199.000 (schema siap, WPCode belum dipasang)
@@ -160,17 +160,17 @@ Berikan data berikut ke AI sebelum meminta kode:
     - [x] Pore Detox (`https://sozoskinclinic.com/skin-treatment/acne-treatment/pore-detox/`) — Rp 799.000 (copy + FAQPage 10 pertanyaan dengan keyword pore detox & pores treatment diperbarui 2026-11-18, WPCode belum dipasang)
 - [x] **IPL Treatment Hub** (`https://sozoskinclinic.com/skin-treatment/ipl-treatment/`) — 2 SKU, mulai Rp 399.000 (schema digabung di `index.html`)
     - [x] IPL Acne (`https://sozoskinclinic.com/skin-treatment/ipl-treatment/ipl-acne/`) — Rp 424.000, revamp V1.1 (10 Des 2026, schema digabung di `index.html`)
-    - [x] IPL Glow (`https://sozoskinclinic.com/skin-treatment/ipl-treatment/ipl-glow/`) — Rp 399.000
-- [x] **Derma Peel Hub** (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/`)
+    - [x] IPL Glow (`https://sozoskinclinic.com/skin-treatment/ipl-treatment/ipl-glow/`) — Rp 399.000, revamp V1.1 (15 Des 2026, schema digabung di `index.html`)
+- [x] **Derma Peel Hub** (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/`) — 5 SKU, mulai Rp 299.000, revamp V1.1 (15 Des 2026, schema digabung di `index.html`)
     - [x] Acne Peel (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/acne-peel/`) — Rp 299.000
-    - [x] Glow Peel (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/glow-peel/`) — Rp 299.000
-    - [x] Dazzling Glow Peel (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/dazling-glow-peel/`) — Rp 889.000
+    - [x] Glow Peel (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/glow-peel/`) — Rp 299.000, revamp V1.1 (15 Des 2026, schema digabung di `index.html`)
+    - [x] Dazzling Glow Peel (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/dazling-glow-peel/`) — Rp 499.000, revamp V1.1 (15 Des 2026, schema digabung di `index.html`)
     - [x] Eternal Bloom Peel (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/eternal-bloom-peel/`) — Rp 599.000 (copy + FAQPage 10 pertanyaan diperbarui 2026-11-17)
     - [x] Korean LHALA Peel (`https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/korean-lhala-peel/`) — Rp 789.000 (schema digabung di `index.html`)
 - [x] **Laser Treatment Hub (Laser Wajah)** (`https://sozoskinclinic.com/skin-treatment/laser-treatment/`) — 6 SKU, mulai Rp 499.000 (schema digabung di `index.html`)
     - [x] Laser CO2 (`https://sozoskinclinic.com/skin-treatment/laser-treatment/laser-co2-treatment/`) — Rp 1.999.000, 15 klinik (copy + Do's & Don'ts + FAQPage 9 pertanyaan diperbarui 2026-12-10, schema digabung di `index.html`)
     - [x] Laser Rejuve (`https://sozoskinclinic.com/skin-treatment/laser-treatment/laser-rejuve-treatment/`)
-    - [x] Nano Laser (`https://sozoskinclinic.com/skin-treatment/laser-treatment/nano-laser-treatment/`)
+    - [x] Nano Laser (`https://sozoskinclinic.com/skin-treatment/laser-treatment/nano-laser-treatment/`) — Rp 1.199.000, revamp V1.1 (15 Des 2026, schema digabung di `index.html`)
     - [x] Pico Laser (`https://sozoskinclinic.com/skin-treatment/laser-treatment/pico-laser-treatment/`) — Rp 1.199.000, semua cabang (copy + Do's & Don'ts + FAQPage 11 pertanyaan diperbarui 2026-12-10, schema digabung di `index.html`)
     - [x] Pink Lips Laser (`https://sozoskinclinic.com/skin-treatment/laser-treatment/pink-lips-laser-treatment/`)
     - [x] Laser Tattoo Removal (`https://sozoskinclinic.com/skin-treatment/laser-treatment/laser-tattoo-removal-treatment/`)
