@@ -8,6 +8,8 @@
                Jadwal + Lihat Lokasi, gambar)
                -> Tentang Treatment (deskripsi ringkas + Baca Selengkapnya)
                -> Lokasi (chip kota/klinik) -> FAQ -> Floating WhatsApp
+     Yoast   : Title: RF Body Treatment - Kencangkan Kulit, Perut & Lengan
+               Desc : Kulit kendur di perut, lengan, atau paha usai turun berat badan? RF Body rangsang kolagen biar kulit lebih kencang dan elastis lagi.
      Pakai   : Copy seluruh file ke widget HTML Elementor halaman ini.
      CSS+JS  : Sudah digabung di file ini (Font Awesome preload, Poppins,
                CSS .sozo-sku-rf-body-wrapper, JS FAQ, Baca Selengkapnya, floating WA).
@@ -25,8 +27,8 @@
       "@type": "WebPage",
       "@id": "https://sozoskinclinic.com/radiofrequency-treatment/rf-body/#webpage",
       "url": "https://sozoskinclinic.com/radiofrequency-treatment/rf-body/",
-      "name": "Radiofrequency Body Treatment",
-      "description": "RF Body membantu mengencangkan kulit tubuh yang kendur, merangsang kolagen, dan meningkatkan elastisitas kulit akibat penuaan atau penurunan berat badan, tanpa prosedur bedah.",
+      "name": "RF Body Treatment - Kencangkan Kulit, Perut & Lengan",
+      "description": "Kulit kendur di perut, lengan, atau paha usai turun berat badan? RF Body rangsang kolagen biar kulit lebih kencang dan elastis lagi.",
       "inLanguage": "id",
       "isPartOf": {
         "@id": "https://sozoskinclinic.com/#website"
@@ -998,10 +1000,18 @@
       line-height: 1.3 !important;
     }
 
-    /* Nilai tidak dipotong ke baris baru (mis. "Rp 7.798.000") */
+    /* Nilai tidak dipotong ke baris baru (mis. "Rp 7.798.000"), kecuali teks panjang seperti frekuensi */
     .sozo-sku-rf-body-wrapper .rs-info__value {
       font-size: 13px !important;
       white-space: nowrap !important;
+    }
+
+    .sozo-sku-rf-body-wrapper .rs-info__value--wrap {
+      white-space: normal !important;
+    }
+
+    .sozo-sku-rf-body-wrapper .rs-info__br {
+      display: block !important;
     }
 
     .sozo-sku-rf-body-wrapper .btn {
@@ -1297,7 +1307,7 @@
             <span class="rs-info__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></span>
             <span class="rs-info__text">
               <span class="rs-info__label">Frekuensi Sesi</span>
-              <span class="rs-info__value">Tiap 1–2 Minggu</span>
+              <span class="rs-info__value rs-info__value--wrap">Tiap 1–2 <span class="rs-info__br">Minggu</span></span>
             </span>
           </li>
           <li class="rs-info__item">

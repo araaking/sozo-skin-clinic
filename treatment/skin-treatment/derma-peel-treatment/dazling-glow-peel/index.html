@@ -8,6 +8,8 @@
                Jadwal + Lihat Lokasi, gambar)
                -> Tentang Treatment (deskripsi ringkas + Baca Selengkapnya)
                -> Lokasi (chip kota/klinik) -> FAQ -> Floating WhatsApp
+     Yoast   : Title: Dazzling Glow Peel - Samarkan Flek & Ratakan Warna Kulit
+               Desc : Dazzling Glow Peel adalah peeling medis 30 menit untuk menyamarkan flek hitam, noda bekas jerawat, dan warna kulit belang. Rp 499.000 di Sozo.
      Pakai   : Copy seluruh file ke widget HTML Elementor halaman ini.
      CSS+JS  : Sudah digabung di file ini (Font Awesome preload, Poppins,
                CSS .sozo-sku-dazzling-wrapper, JS FAQ, Baca Selengkapnya, floating WA).
@@ -25,8 +27,8 @@
       "@type": "WebPage",
       "@id": "https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/dazling-glow-peel/#webpage",
       "url": "https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/dazling-glow-peel/",
-      "name": "Dazzling Glow Peel Treatment",
-      "description": "Dazzling Glow Peel adalah peeling medis untuk membantu mencerahkan wajah, menyamarkan flek hitam, dan meratakan warna kulit agar tampak lebih cerah dan sehat.",
+      "name": "Dazzling Glow Peel - Samarkan Flek & Ratakan Warna Kulit",
+      "description": "Dazzling Glow Peel adalah peeling medis 30 menit untuk menyamarkan flek hitam, noda bekas jerawat, dan warna kulit belang. Rp 499.000 di Sozo.",
       "inLanguage": "id",
       "isPartOf": {
         "@id": "https://sozoskinclinic.com/#website"
@@ -964,10 +966,18 @@
       line-height: 1.3 !important;
     }
 
-    /* Nilai tidak dipotong ke baris baru (mis. "Rp 7.798.000") */
+    /* Nilai tidak dipotong ke baris baru (mis. "Rp 7.798.000"), kecuali teks panjang seperti frekuensi */
     .sozo-sku-dazzling-wrapper .rs-info__value {
       font-size: 13px !important;
       white-space: nowrap !important;
+    }
+
+    .sozo-sku-dazzling-wrapper .rs-info__value--wrap {
+      white-space: normal !important;
+    }
+
+    .sozo-sku-dazzling-wrapper .rs-info__br {
+      display: block !important;
     }
 
     .sozo-sku-dazzling-wrapper .btn {
@@ -1264,7 +1274,7 @@
             <span class="rs-info__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></span>
             <span class="rs-info__text">
               <span class="rs-info__label">Frekuensi Sesi</span>
-              <span class="rs-info__value">Tiap 4–6 Minggu</span>
+              <span class="rs-info__value rs-info__value--wrap">Tiap 4–6 <span class="rs-info__br">Minggu</span></span>
             </span>
           </li>
           <li class="rs-info__item">

@@ -8,6 +8,8 @@
                Jadwal + Lihat Lokasi, gambar)
                -> Tentang Treatment (deskripsi ringkas + Baca Selengkapnya)
                -> Lokasi (chip kota/klinik) -> FAQ -> Floating WhatsApp
+     Yoast   : Title: Glow Peel Treatment - Peeling Ringan untuk Cerahkan Wajah
+               Desc : Ingin wajah lebih cerah dan halus tanpa peeling berat? Glow Peel angkat sel kulit mati secara bertahap dan ramah untuk kulit sensitif.
      Pakai   : Copy seluruh file ke widget HTML Elementor halaman ini.
      CSS+JS  : Sudah digabung di file ini (Font Awesome preload, Poppins,
                CSS .sozo-sku-glow-peel-wrapper, JS FAQ, Baca Selengkapnya, floating WA).
@@ -25,8 +27,8 @@
       "@type": "WebPage",
       "@id": "https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/glow-peel/#webpage",
       "url": "https://sozoskinclinic.com/skin-treatment/derma-peel-treatment/glow-peel/",
-      "name": "Glow Peel Treatment",
-      "description": "Glow Peel adalah chemical peeling ringan yang membantu mengangkat sel kulit mati, mencerahkan kulit kusam, dan membuat wajah tampak lebih glowing serta segar secara bertahap.",
+      "name": "Glow Peel Treatment - Peeling Ringan untuk Cerahkan Wajah",
+      "description": "Ingin wajah lebih cerah dan halus tanpa peeling berat? Glow Peel angkat sel kulit mati secara bertahap dan ramah untuk kulit sensitif.",
       "inLanguage": "id",
       "isPartOf": {
         "@id": "https://sozoskinclinic.com/#website"
@@ -129,7 +131,7 @@
             "name": "Berapa kali sesi Glow Peel yang diperlukan?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Jumlah sesi Glow Peel dapat berbeda pada setiap orang. Untuk hasil yang lebih terjaga, perawatan biasanya disarankan secara rutin sesuai rekomendasi dokter berdasarkan kondisi kulit Anda."
+              "text": "Jumlah sesi Glow Peel dapat berbeda pada setiap orang. Untuk hasil yang lebih terjaga, perawatan umumnya dilakukan 1–2 kali seminggu sesuai rekomendasi dokter berdasarkan kondisi kulit Anda."
             }
           },
           {
@@ -1012,10 +1014,18 @@
       line-height: 1.3 !important;
     }
 
-    /* Nilai tidak dipotong ke baris baru (mis. "Rp 7.798.000") */
+    /* Nilai tidak dipotong ke baris baru (mis. "Rp 7.798.000"), kecuali teks panjang seperti frekuensi */
     .sozo-sku-glow-peel-wrapper .rs-info__value {
       font-size: 13px !important;
       white-space: nowrap !important;
+    }
+
+    .sozo-sku-glow-peel-wrapper .rs-info__value--wrap {
+      white-space: normal !important;
+    }
+
+    .sozo-sku-glow-peel-wrapper .rs-info__br {
+      display: block !important;
     }
 
     .sozo-sku-glow-peel-wrapper .btn {
@@ -1312,7 +1322,7 @@
             <span class="rs-info__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></span>
             <span class="rs-info__text">
               <span class="rs-info__label">Frekuensi Sesi</span>
-              <span class="rs-info__value">Tiap 4–6 Minggu</span>
+              <span class="rs-info__value rs-info__value--wrap">1–2x <span class="rs-info__br">Seminggu</span></span>
             </span>
           </li>
           <li class="rs-info__item">
@@ -1385,7 +1395,7 @@
 
           <h3 class="rs-content__subtitle">Berapa Lama dan Berapa Sesi?</h3>
           <p class="rs-content__desc">
-            Satu sesi berlangsung sekitar 30 menit. Peeling ringan umumnya diulang setiap 4–6 minggu. Kulit dapat mengelupas halus selama beberapa hari, jadi gunakan pelembap dan sunscreen setiap hari.
+            Satu sesi berlangsung sekitar 30 menit dengan frekuensi 1–2 kali seminggu sesuai anjuran dokter. Kulit dapat mengelupas halus selama beberapa hari, jadi gunakan pelembap dan sunscreen setiap hari.
           </p>
 
           <h3 class="rs-content__subtitle">Treatment Terkait</h3>
@@ -1507,7 +1517,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </button></h3>
         <div class="rs-faq__answer" id="rs-faq-7-content" role="region" aria-labelledby="rs-faq-7-trigger">
-          <p>Jumlah sesi Glow Peel dapat berbeda pada setiap orang. Untuk hasil yang lebih terjaga, perawatan biasanya disarankan secara rutin sesuai rekomendasi dokter berdasarkan kondisi kulit Anda.</p>
+          <p>Jumlah sesi Glow Peel dapat berbeda pada setiap orang. Untuk hasil yang lebih terjaga, perawatan umumnya dilakukan 1–2 kali seminggu sesuai rekomendasi dokter berdasarkan kondisi kulit Anda.</p>
         </div>
       </div>
 

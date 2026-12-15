@@ -8,6 +8,8 @@
                Jadwal + Lihat Lokasi, gambar)
                -> Tentang Treatment (deskripsi ringkas + Baca Selengkapnya)
                -> Lokasi (chip kota/klinik) -> FAQ -> Floating WhatsApp
+     Yoast   : Title: Biolight Hair Treatment - Terapi Cahaya untuk Rambut Rontok
+               Desc : Perawatan rambut rontok dan menipis tanpa jarum dalam 10–20 menit. Biolight Hair melancarkan sirkulasi kulit kepala & folikel rambut.
      Pakai   : Copy seluruh file ke widget HTML Elementor halaman ini.
      CSS+JS  : Sudah digabung di file ini (Font Awesome preload, Poppins,
                CSS .sozo-sku-biolight-hair-wrapper, JS FAQ, Baca Selengkapnya, floating WA).
@@ -25,8 +27,8 @@
       "@type": "WebPage",
       "@id": "https://sozoskinclinic.com/hair-treatment/biolight-hair-treatment/#webpage",
       "url": "https://sozoskinclinic.com/hair-treatment/biolight-hair-treatment/",
-      "name": "Biolight Hair Treatment",
-      "description": "Biolight Hair Treatment adalah perawatan rambut dengan teknologi Red Light Therapy yang membantu merangsang folikel rambut, meningkatkan sirkulasi darah di kulit kepala, dan mendukung pertumbuhan rambut agar tampak lebih sehat dan kuat.",
+      "name": "Biolight Hair Treatment - Terapi Cahaya untuk Rambut Rontok",
+      "description": "Perawatan rambut rontok dan menipis tanpa jarum dalam 10–20 menit. Biolight Hair melancarkan sirkulasi kulit kepala & folikel rambut.",
       "inLanguage": "id",
       "isPartOf": {
         "@id": "https://sozoskinclinic.com/#website"
@@ -99,7 +101,7 @@
             "name": "Berapa lama satu sesi Biolight Hair Treatment?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Durasi Biolight Hair Treatment umumnya berkisar antara 20 hingga 30 menit, tergantung pada kondisi rambut dan area kulit kepala yang ditangani. Waktu tersebut belum termasuk proses konsultasi dan evaluasi yang dilakukan dokter sebelum treatment. Lama perawatan dapat berbeda pada setiap pasien sesuai kebutuhan dan program yang direkomendasikan."
+              "text": "Durasi Biolight Hair Treatment umumnya berkisar antara 10 hingga 20 menit, tergantung pada kondisi rambut dan area kulit kepala yang ditangani. Waktu tersebut belum termasuk proses konsultasi dan evaluasi yang dilakukan dokter sebelum treatment. Lama perawatan dapat berbeda pada setiap pasien sesuai kebutuhan dan program yang direkomendasikan."
             }
           },
           {
@@ -115,7 +117,7 @@
             "name": "Berapa kali Biolight Hair Treatment sebaiknya dilakukan?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Jumlah sesi Biolight Hair Treatment akan disesuaikan dengan kondisi rambut dan tujuan perawatan setiap pasien. Karena pertumbuhan rambut merupakan proses yang berlangsung secara bertahap, dokter biasanya akan merekomendasikan treatment secara berkala agar stimulasi terhadap folikel rambut dapat berlangsung secara optimal. Evaluasi juga dilakukan secara berkala untuk memantau perkembangan hasil treatment."
+              "text": "Jumlah sesi Biolight Hair Treatment akan disesuaikan dengan kondisi rambut dan tujuan perawatan setiap pasien. Karena pertumbuhan rambut merupakan proses yang berlangsung secara bertahap, dokter biasanya akan merekomendasikan treatment secara berkala dengan interval 3–5 minggu sekali agar stimulasi terhadap folikel rambut dapat berlangsung secara optimal. Evaluasi juga dilakukan secara berkala untuk memantau perkembangan hasil treatment."
             }
           },
           {
@@ -1006,10 +1008,18 @@
       line-height: 1.3 !important;
     }
 
-    /* Nilai tidak dipotong ke baris baru (mis. "Rp 7.798.000") */
+    /* Nilai tidak dipotong ke baris baru (mis. "Rp 7.798.000"), kecuali teks panjang seperti frekuensi */
     .sozo-sku-biolight-hair-wrapper .rs-info__value {
       font-size: 13px !important;
       white-space: nowrap !important;
+    }
+
+    .sozo-sku-biolight-hair-wrapper .rs-info__value--wrap {
+      white-space: normal !important;
+    }
+
+    .sozo-sku-biolight-hair-wrapper .rs-info__br {
+      display: block !important;
     }
 
     .sozo-sku-biolight-hair-wrapper .btn {
@@ -1298,14 +1308,14 @@
             <span class="rs-info__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
             <span class="rs-info__text">
               <span class="rs-info__label">Estimasi Treatment</span>
-              <span class="rs-info__value">20–30 Menit</span>
+              <span class="rs-info__value">10–20 Menit</span>
             </span>
           </li>
           <li class="rs-info__item">
             <span class="rs-info__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></span>
             <span class="rs-info__text">
               <span class="rs-info__label">Frekuensi Sesi</span>
-              <span class="rs-info__value">Sesuai Anjuran Dokter</span>
+              <span class="rs-info__value rs-info__value--wrap">Tiap 3–5 <span class="rs-info__br">Minggu</span></span>
             </span>
           </li>
           <li class="rs-info__item">
@@ -1358,7 +1368,7 @@
             <li><strong>Tanpa downtime:</strong> Anda bisa langsung kembali beraktivitas.</li>
           </ul>
 
-          <h3 class="rs-content__subtitle">Tahapan Biolight Hair (20–30 Menit)</h3>
+          <h3 class="rs-content__subtitle">Tahapan Biolight Hair (10–20 Menit)</h3>
           <ol class="rs-content__steps">
             <li><strong>Konsultasi medis.</strong> Dokter menganalisis kondisi rambut dan kulit kepala</li>
             <li><strong>Persiapan kulit kepala.</strong> Area kulit kepala dibersihkan sebelum treatment</li>
@@ -1378,7 +1388,7 @@
 
           <h3 class="rs-content__subtitle">Berapa Lama dan Berapa Sesi?</h3>
           <p class="rs-content__desc">
-            Satu sesi berlangsung sekitar 20–30 menit. Karena pertumbuhan rambut berlangsung bertahap, dokter akan merekomendasikan jumlah sesi sesuai kondisi rambut Anda.
+            Satu sesi berlangsung sekitar 10–20 menit dengan interval 3–5 minggu sekali. Karena pertumbuhan rambut berlangsung bertahap, dokter akan merekomendasikan jumlah sesi sesuai kondisi rambut Anda.
           </p>
 
           <h3 class="rs-content__subtitle">Treatment Terkait</h3>
@@ -1470,7 +1480,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </button></h3>
         <div class="rs-faq__answer" id="rs-faq-4-content" role="region" aria-labelledby="rs-faq-4-trigger">
-          <p>Durasi Biolight Hair Treatment umumnya berkisar antara 20 hingga 30 menit, tergantung pada kondisi rambut dan area kulit kepala yang ditangani. Waktu tersebut belum termasuk proses konsultasi dan evaluasi yang dilakukan dokter sebelum treatment. Lama perawatan dapat berbeda pada setiap pasien sesuai kebutuhan dan program yang direkomendasikan.</p>
+          <p>Durasi Biolight Hair Treatment umumnya berkisar antara 10 hingga 20 menit, tergantung pada kondisi rambut dan area kulit kepala yang ditangani. Waktu tersebut belum termasuk proses konsultasi dan evaluasi yang dilakukan dokter sebelum treatment. Lama perawatan dapat berbeda pada setiap pasien sesuai kebutuhan dan program yang direkomendasikan.</p>
         </div>
       </div>
 
@@ -1490,7 +1500,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </button></h3>
         <div class="rs-faq__answer" id="rs-faq-6-content" role="region" aria-labelledby="rs-faq-6-trigger">
-          <p>Jumlah sesi Biolight Hair Treatment akan disesuaikan dengan kondisi rambut dan tujuan perawatan setiap pasien. Karena pertumbuhan rambut merupakan proses yang berlangsung secara bertahap, dokter biasanya akan merekomendasikan treatment secara berkala agar stimulasi terhadap folikel rambut dapat berlangsung secara optimal. Evaluasi juga dilakukan secara berkala untuk memantau perkembangan hasil treatment.</p>
+          <p>Jumlah sesi Biolight Hair Treatment akan disesuaikan dengan kondisi rambut dan tujuan perawatan setiap pasien. Karena pertumbuhan rambut merupakan proses yang berlangsung secara bertahap, dokter biasanya akan merekomendasikan treatment secara berkala dengan interval 3–5 minggu sekali agar stimulasi terhadap folikel rambut dapat berlangsung secara optimal. Evaluasi juga dilakukan secara berkala untuk memantau perkembangan hasil treatment.</p>
         </div>
       </div>
 

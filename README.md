@@ -132,7 +132,7 @@ Berikan data berikut ke AI sebelum meminta kode:
     - [x] Rejuran Healer (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/rejuran-healer/`) — Rp 6.499.000 (schema digabung di `index.html`)
     - [x] Rejuran HB (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/rejuran-hb-treatment/`) — Rp 4.099.000
     - [x] Rejuran Eye (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/rejuran-eye/`) — Rp 3.099.000
-    - [x] Rejuran Skin Booster (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/rejuran-skin-booster/`) — Rp 2.999.000 – Rp 8.198.000, revamp V1.1 (9 Des 2026, schema digabung di `index.html`)
+    - [x] Rejuran Skin Booster (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/rejuran-skin-booster/`) — Rp 6.499.000, revamp V1.1 (copy + harga + frekuensi 3–4 minggu + durasi 120 menit + Do's & Don'ts + FAQPage 12 pertanyaan diperbarui 2026-12-15 mengikuti dokumen internal & database harga, schema digabung di `index.html`)
     - [x] Restylane Skinbooster (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/restylane-skinbooster/`) — Rp 3.999.000
     - [x] Xela Rederm (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/xela-rederm-treatment/`) — Rp 8.600.000, revamp V1.1 (15 Des 2026, schema digabung di `index.html`)
     - [x] Glass Skin Booster (`https://sozoskinclinic.com/injectable-treatment/skin-booster-treatment/glass-skin-booster/`) — Rp 2.199.000
