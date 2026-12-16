@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sozo Skin Clinic — Hero V2 (Clinical White + Burgundy Spotlight)</title>
+  <style>body { margin: 0; padding: 0; background-color: #FFFFFF; }</style>
+</head>
+<body>
+
+<!-- Font resmi Sozo: Poppins 400-800 + Playfair Display Italic untuk aksen angka promo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600;1,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    /* ============================================================
+       HERO SECTION HOMEPAGE V2 — CLINICAL WHITE + BURGUNDY SPOTLIGHT
+       Token Sozo Design System V1.1 (selaras nano-laser/index.html)
+       ============================================================ */
+    .sozo-hero-v2 {
+        /* Color Tokens (Sozo Design System V1.1) */
+        --color-brand-primary: #1A2080;
+        --color-primary-hover: #151A6D;
+        --color-primary-subtle: rgba(26, 32, 128, 0.05);
+        --color-brand-almond: #E9DFD5;
+        --color-brand-dun: #D9C7B1;
+        --color-white: #FFFFFF;
+        --color-surface-warm: #FAF7F4;
+        --color-text-primary: #171715;
+        --color-text-secondary: #41413E;
+        --color-text-muted: #777771;
+        --color-border: #DFDBD4;
+        --color-campaign-deep: #3E0911;
+        --color-campaign-accent: #7A1226;
+        --color-campaign-blush: #FCE0D8;
+
+        /* Typography Tokens */
+        --font-family-primary: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --font-family-editorial: "Playfair Display", Georgia, "Times New Roman", serif;
+        --text-body: 16px;
+        --text-body-sm: 14px;
+        --text-label: 12px;
+        --leading-caption: 1.40;
+
+        /* Spacing & Layout Tokens */
+        --space-2: 8px;
+        --space-3: 12px;
+        --space-4: 16px;
+        --space-5: 24px;
+        --space-6: 32px;
+        --space-8: 48px;
+        --container-max: 1280px;
+        --container-pad: 32px;
+
+        /* Shape & Motion */
+        --radius-lg: 16px;
+        --radius-xl: 24px;
+        --radius-full: 999px;
+        --focus-ring: 2px solid var(--color-brand-primary);
+        --focus-offset: 3px;
+        --duration-fast: 180ms;
+        --ease-standard: ease;
+
+        position: relative !important;
+        width: 100% !important;
+        background: linear-gradient(180deg, var(--color-white) 0%, var(--color-surface-warm) 100%) !important;
+        border-bottom: 1px solid var(--color-border) !important;
+        padding-block: 56px !important;
+        overflow: hidden !important;
+        font-family: var(--font-family-primary) !important;
+        color: var(--color-text-primary) !important;
+        line-height: 1.5 !important;
+    }
+
+    @media (max-width: 768px) {
+        .sozo-hero-v2 {
+            --container-pad: 20px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .sozo-hero-v2 {
+            --duration-fast: 0ms;
+        }
+    }
+
+    .sozo-hero-v2,
+    .sozo-hero-v2 *,
+    .sozo-hero-v2 *::before,
+    .sozo-hero-v2 *::after {
+        box-sizing: border-box !important;
+    }
+
+    .sozo-hero-v2 a {
+        text-decoration: none !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__container {
+        width: min(100% - (var(--container-pad) * 2), var(--container-max)) !important;
+        margin-inline: auto !important;
+    }
+
+    /* ============ 2-COLUMN EDITORIAL GRID ============ */
+    .sozo-hero-v2 .sozo-hero-v2__grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) !important;
+        gap: var(--space-8) !important;
+        align-items: center !important;
+    }
+
+    /* ============ LEFT COLUMN (CLINICAL AUTHORITY) ============ */
+    .sozo-hero-v2 .sozo-hero-v2__content {
+        text-align: left !important;
+        min-width: 0 !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__badge {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: var(--space-2) !important;
+        min-height: 30px !important;
+        padding: 0 14px !important;
+        margin: 0 0 18px 0 !important;
+        border-radius: var(--radius-full) !important;
+        background-color: var(--color-brand-almond) !important;
+        color: var(--color-brand-primary) !important;
+        font-family: var(--font-family-primary) !important;
+        font-size: var(--text-label) !important;
+        font-weight: 600 !important;
+        line-height: var(--leading-caption) !important;
+        letter-spacing: 0.08em !important;
+        text-transform: uppercase !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__badge-dot {
+        width: 7px !important;
+        height: 7px !important;
+        border-radius: 50% !important;
+        background-color: var(--color-campaign-accent) !important;
+        flex: none !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__title {
+        margin: 0 0 14px 0 !important;
+        padding: 0 !important;
+        font-family: var(--font-family-primary) !important;
+        font-size: clamp(30px, 3.1vw, 42px) !important;
+        font-weight: 700 !important;
+        line-height: 1.2 !important;
+        letter-spacing: -0.015em !important;
+        color: var(--color-brand-primary) !important;
+        text-wrap: balance;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__desc {
+        margin: 0 0 28px 0 !important;
+        padding: 0 !important;
+        font-family: var(--font-family-primary) !important;
+        font-size: var(--text-body) !important;
+        font-weight: 400 !important;
+        line-height: 1.7 !important;
+        color: var(--color-text-secondary) !important;
+        max-width: 480px !important;
+    }
+
+    /* ============ BUTTONS (exact Sozo Design System V1.1) ============ */
+    .sozo-hero-v2 .sozo-hero-v2__cta {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: var(--space-3) !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__btn {
+        flex: 0 0 auto !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: var(--space-2) !important;
+        min-height: 48px !important;
+        padding: 0 28px !important;
+        border: 1px solid transparent !important;
+        border-radius: var(--radius-full) !important;
+        font-family: var(--font-family-primary) !important;
+        font-size: var(--text-body-sm) !important;
+        font-weight: 600 !important;
+        line-height: 1 !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+        cursor: pointer !important;
+        transition:
+            background-color var(--duration-fast) var(--ease-standard),
+            border-color var(--duration-fast) var(--ease-standard),
+            transform var(--duration-fast) var(--ease-standard) !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__btn:hover {
+        transform: translateY(-1px) !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__btn:active {
+        transform: translateY(0) !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__btn:focus-visible {
+        outline: var(--focus-ring) !important;
+        outline-offset: var(--focus-offset) !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__btn-icon {
+        width: 16px !important;
+        height: 16px !important;
+        flex: none !important;
+        stroke: currentColor !important;
+        fill: none !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__btn--primary,
+    .sozo-hero-v2 .sozo-hero-v2__btn--primary:visited {
+        background-color: var(--color-brand-primary) !important;
+        color: var(--color-white) !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__btn--primary:hover {
+        background-color: var(--color-primary-hover) !important;
+        color: var(--color-white) !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__btn--outline,
+    .sozo-hero-v2 .sozo-hero-v2__btn--outline:visited {
+        background-color: transparent !important;
+        border-color: var(--color-brand-primary) !important;
+        color: var(--color-brand-primary) !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__btn--outline:hover {
+        background-color: var(--color-primary-subtle) !important;
+        color: var(--color-brand-primary) !important;
+    }
+
+    /* ============ PROOF STRIP (EDITORIAL SERIF ACCENT ON CLEAN CANVAS) ============ */
+    .sozo-hero-v2 .sozo-hero-v2__proof {
+        list-style: none !important;
+        display: flex !important;
+        align-items: flex-start !important;
+        gap: 26px !important;
+        flex-wrap: wrap !important;
+        margin: 34px 0 0 0 !important;
+        padding: 24px 0 0 0 !important;
+        border-top: 1px solid var(--color-border) !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__proof-item {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 5px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        list-style: none !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__proof-item + .sozo-hero-v2__proof-item {
+        padding-left: 26px !important;
+        border-left: 1px solid var(--color-border) !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__proof-value {
+        display: inline-flex !important;
+        align-items: baseline !important;
+        gap: 5px !important;
+        line-height: 1.05 !important;
+        white-space: nowrap !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__proof-num {
+        font-family: var(--font-family-editorial) !important;
+        font-style: italic !important;
+        font-weight: 700 !important;
+        font-size: clamp(30px, 2.5vw, 36px) !important;
+        line-height: 0.98 !important;
+        letter-spacing: -0.02em !important;
+        color: var(--color-campaign-accent) !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__proof-unit {
+        font-family: var(--font-family-primary) !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        line-height: 1 !important;
+        color: var(--color-brand-primary) !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__proof-label {
+        font-family: var(--font-family-primary) !important;
+        font-size: 11px !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.07em !important;
+        text-transform: uppercase !important;
+        line-height: var(--leading-caption) !important;
+        color: var(--color-text-muted) !important;
+    }
+
+    /* ============ RIGHT COLUMN (FRAMED BURGUNDY CAMPAIGN CARD) ============ */
+    .sozo-hero-v2 .sozo-hero-v2__visual {
+        min-width: 0 !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__card {
+        position: relative !important;
+        width: 100% !important;
+        aspect-ratio: 16 / 10 !important;
+        min-height: 390px !important;
+        border-radius: var(--radius-xl) !important;
+        overflow: hidden !important;
+        background-color: var(--color-campaign-deep) !important;
+        box-shadow: 0 22px 48px -18px rgba(62, 9, 17, 0.28) !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__card-img {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: 88% 12% !important;
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__card-scrim {
+        position: absolute !important;
+        inset: 0 !important;
+        z-index: 1 !important;
+        pointer-events: none !important;
+        background: linear-gradient(
+            90deg,
+            rgba(60, 10, 19, 0.80) 0%,
+            rgba(62, 9, 17, 0.40) 42%,
+            rgba(62, 9, 17, 0) 64%
+        ) !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__card-overlay {
+        position: absolute !important;
+        inset: 0 !important;
+        z-index: 2 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        align-items: flex-start !important;
+        padding: 28px !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__card-lockup {
+        display: block !important;
+        width: 235px !important;
+        max-width: 48% !important;
+        height: auto !important;
+        margin: -24px 0 0 -6px !important;
+        padding: 0 !important;
+        border: none !important;
+        filter: drop-shadow(0 6px 16px rgba(24, 3, 8, 0.34)) !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__card-offer {
+        display: inline-flex !important;
+        flex-direction: column !important;
+        gap: 3px !important;
+        max-width: 48% !important;
+        padding: 14px 18px !important;
+        border-radius: var(--radius-lg) !important;
+        background: rgba(60, 10, 19, 0.58) !important;
+        border: 1px solid rgba(252, 224, 216, 0.24) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__card-kicker {
+        font-family: var(--font-family-primary) !important;
+        font-size: 10.5px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.1em !important;
+        text-transform: uppercase !important;
+        color: rgba(255, 245, 240, 0.76) !important;
+        line-height: 1.2 !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__card-discount {
+        font-family: var(--font-family-editorial) !important;
+        font-style: italic !important;
+        font-weight: 700 !important;
+        font-size: 28px !important;
+        line-height: 1.05 !important;
+        color: var(--color-campaign-blush) !important;
+        white-space: nowrap !important;
+    }
+
+    .sozo-hero-v2 .sozo-hero-v2__card-meta {
+        font-family: var(--font-family-primary) !important;
+        font-size: 12px !important;
+        font-weight: 400 !important;
+        color: rgba(255, 245, 240, 0.86) !important;
+        line-height: 1.3 !important;
+    }
+
+    /* ============================================================
+       RESPONSIVE (breakpoint Design System V1.1: 1024 / 768 / 380)
+       ============================================================ */
+    @media (max-width: 1024px) {
+        .sozo-hero-v2 {
+            padding-block: 40px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__grid {
+            grid-template-columns: minmax(0, 1fr) !important;
+            gap: 28px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__visual {
+            order: -1 !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__card {
+            min-height: 320px !important;
+            max-height: 380px !important;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .sozo-hero-v2 {
+            padding: 16px 0 32px 0 !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__grid {
+            gap: 20px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__card {
+            aspect-ratio: 16 / 10 !important;
+            min-height: 215px !important;
+            border-radius: 18px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__card-img {
+            object-position: 92% 10% !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__card-overlay {
+            padding: 16px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__card-lockup {
+            width: 150px !important;
+            max-width: 48% !important;
+            margin: -14px 0 0 -4px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__card-offer {
+            max-width: 52% !important;
+            padding: 9px 12px !important;
+            border-radius: 12px !important;
+            gap: 2px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__card-kicker {
+            font-size: 9px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__card-discount {
+            font-size: 19px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__card-meta {
+            font-size: 10px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__badge {
+            display: none !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__title {
+            margin: 0 0 8px 0 !important;
+            font-size: 24px !important;
+            line-height: 1.22 !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__desc {
+            margin: 0 0 18px 0 !important;
+            font-size: 13.5px !important;
+            line-height: 1.55 !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__cta {
+            gap: 10px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__btn {
+            min-height: 44px !important;
+            padding: 0 14px !important;
+            font-size: 12.5px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__btn-icon {
+            width: 14px !important;
+            height: 14px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__cta .sozo-hero-v2__btn--primary {
+            flex: 1.25 1 0 !important;
+            min-width: 0 !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__cta .sozo-hero-v2__btn--outline {
+            flex: 1 1 0 !important;
+            min-width: 0 !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__proof {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 10px !important;
+            margin: 22px 0 0 0 !important;
+            padding: 18px 0 0 0 !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__proof-item + .sozo-hero-v2__proof-item {
+            padding-left: 10px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__proof-value {
+            gap: 4px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__proof-num {
+            font-size: 24px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__proof-unit {
+            font-size: 11.5px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__proof-label {
+            font-size: 10px !important;
+            letter-spacing: 0.05em !important;
+        }
+    }
+
+    @media (max-width: 380px) {
+        .sozo-hero-v2 .sozo-hero-v2__card-lockup {
+            width: 128px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__card-discount {
+            font-size: 16px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__title {
+            font-size: 21px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__cta {
+            gap: 8px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__btn {
+            padding: 0 10px !important;
+            font-size: 11.5px !important;
+            gap: 5px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__proof-num {
+            font-size: 20px !important;
+        }
+
+        .sozo-hero-v2 .sozo-hero-v2__proof-unit {
+            font-size: 10.5px !important;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .sozo-hero-v2 .sozo-hero-v2__btn:hover {
+            transform: none !important;
+        }
+    }
+</style>
+
+<section class="sozo-hero-v2">
+    <div class="sozo-hero-v2__container">
+        <div class="sozo-hero-v2__grid">
+
+            <!-- Kolom Kiri: Copy & CTA (Sozo Design System V1.1) -->
+            <div class="sozo-hero-v2__content">
+                <span class="sozo-hero-v2__badge">
+                    <span class="sozo-hero-v2__badge-dot" aria-hidden="true"></span>
+                    <span>Year End Glow &middot; Diskon s.d. 70%</span>
+                </span>
+
+                <h1 class="sozo-hero-v2__title">Klinik Kecantikan Terdekat Dari Rumahmu</h1>
+                <p class="sozo-hero-v2__desc">Atasi Berbagai Masalah Kulit dan Wajah</p>
+
+                <div class="sozo-hero-v2__cta">
+                    <a href="#sozoPromoSection" id="btnScrollToPromoV2" class="sozo-hero-v2__btn sozo-hero-v2__btn--primary">
+                        <span>Klaim Promo s.d 70%</span>
+                        <svg class="sozo-hero-v2__btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                        </svg>
+                    </a>
+
+                    <a href="#treatment" id="btnScrollToTreatmentV2" class="sozo-hero-v2__btn sozo-hero-v2__btn--outline">
+                        Lihat Treatment
+                    </a>
+                </div>
+
+                <ul class="sozo-hero-v2__proof" aria-label="Keunggulan Promo Sozo Skin Clinic">
+                    <li class="sozo-hero-v2__proof-item">
+                        <span class="sozo-hero-v2__proof-value">
+                            <span class="sozo-hero-v2__proof-unit">Mulai</span>
+                            <span class="sozo-hero-v2__proof-num">199rb</span>
+                        </span>
+                        <span class="sozo-hero-v2__proof-label">Promo Year End</span>
+                    </li>
+                    <li class="sozo-hero-v2__proof-item">
+                        <span class="sozo-hero-v2__proof-value">
+                            <span class="sozo-hero-v2__proof-num">85+</span>
+                            <span class="sozo-hero-v2__proof-unit">Cabang</span>
+                        </span>
+                        <span class="sozo-hero-v2__proof-label">Lokasi Klinik</span>
+                    </li>
+                    <li class="sozo-hero-v2__proof-item">
+                        <span class="sozo-hero-v2__proof-value">
+                            <span class="sozo-hero-v2__proof-unit">Cicilan</span>
+                            <span class="sozo-hero-v2__proof-num">0%</span>
+                        </span>
+                        <span class="sozo-hero-v2__proof-label">Pembayaran</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Kolom Kanan: Kartu Visual Campaign Year End Glow -->
+            <div class="sozo-hero-v2__visual">
+                <div class="sozo-hero-v2__card">
+                    <img class="sozo-hero-v2__card-img"
+                         src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/hero-homepage-scaled.webp"
+                         alt="Year End Glow Promo Diskon hingga 70% di Sozo Skin Clinic"
+                         decoding="async"
+                         fetchpriority="high"
+                         width="1024"
+                         height="576">
+                    <div class="sozo-hero-v2__card-scrim" aria-hidden="true"></div>
+
+                    <div class="sozo-hero-v2__card-overlay">
+                        <img class="sozo-hero-v2__card-lockup"
+                             src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/yead-end-glow-nobg.webp"
+                             alt="Year End Glow - Steal The Show"
+                             decoding="async"
+                             fetchpriority="high">
+
+                        <div class="sozo-hero-v2__card-offer">
+                            <span class="sozo-hero-v2__card-kicker">Year End Special</span>
+                            <span class="sozo-hero-v2__card-discount">Up to 70% OFF</span>
+                            <span class="sozo-hero-v2__card-meta">Paylater &amp; Cicilan 0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        function bindSozoHeroV2Scroll() {
+            const promoBtn = document.getElementById('btnScrollToPromoV2');
+            if (promoBtn && !promoBtn.dataset.bound) {
+                promoBtn.dataset.bound = 'true';
+                promoBtn.addEventListener('click', function(e) {
+                    const promoSection = document.getElementById('sozoPromoSection');
+                    if (promoSection) {
+                        e.preventDefault();
+                        promoSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            }
+
+            const treatmentBtn = document.getElementById('btnScrollToTreatmentV2');
+            if (treatmentBtn && !treatmentBtn.dataset.bound) {
+                treatmentBtn.dataset.bound = 'true';
+                treatmentBtn.addEventListener('click', function(e) {
+                    const targetSection = document.querySelector('.clinic-services-wrapper');
+                    if (targetSection) {
+                        e.preventDefault();
+                        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bindSozoHeroV2Scroll);
+        } else {
+            bindSozoHeroV2Scroll();
+        }
+    })();
+</script>
+
+</body>
+</html>

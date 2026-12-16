@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sozo Skin Clinic — Hero V2-A (Full-Width Slider + Integrated Proof Strip)</title>
+  <style>body { margin: 0; padding: 0; background-color: #FFFFFF; }</style>
+</head>
+<body>
+
+<!-- Font resmi Sozo: Poppins 400-800 + Playfair Display Italic untuk aksen angka proof strip -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600;1,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    /* ============================================================
+       HERO SECTION V2-A — FULL-WIDTH CAROUSEL + INTEGRATED PROOF STRIP
+       Token Sozo Design System V1.1 (Elementor Safe)
+       ============================================================ */
+    .sozo-hero-v2a {
+        --color-brand-primary: #1A2080;
+        --color-brand-almond: #E9DFD5;
+        --color-white: #FFFFFF;
+        --hero-bg-top: #3C0A13;
+        --hero-bg-mid: #440B13;
+        --hero-bg-bottom: #3E0911;
+        --hero-border: rgba(233, 223, 213, 0.26);
+
+        --font-family-primary: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --font-family-editorial: "Playfair Display", Georgia, "Times New Roman", serif;
+        --container-max: 1280px;
+        --container-pad: 32px;
+        --radius-full: 999px;
+        --duration-fast: 180ms;
+        --ease-standard: ease;
+
+        width: 100% !important;
+        background-color: var(--hero-bg-bottom) !important;
+        padding: 0 !important;
+        font-family: var(--font-family-primary) !important;
+        color: var(--color-white) !important;
+        line-height: 1.5 !important;
+    }
+
+    @media (max-width: 768px) {
+        .sozo-hero-v2a {
+            --container-pad: 20px;
+        }
+    }
+
+    .sozo-hero-v2a,
+    .sozo-hero-v2a *,
+    .sozo-hero-v2a *::before,
+    .sozo-hero-v2a *::after {
+        box-sizing: border-box !important;
+    }
+
+    .sozo-hero-v2a a {
+        text-decoration: none !important;
+    }
+
+    /* ============ FULL-WIDTH CAROUSEL STAGE ============ */
+    .sozo-hero-v2a .v2a-stage {
+        position: relative !important;
+        width: 100% !important;
+        overflow: hidden !important;
+        background: linear-gradient(180deg, var(--hero-bg-top) 0%, var(--hero-bg-mid) 50%, var(--hero-bg-bottom) 100%) !important;
+    }
+
+    .sozo-hero-v2a .v2a-track {
+        display: flex !important;
+        width: 100% !important;
+        transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) !important;
+        will-change: transform !important;
+    }
+
+    .sozo-hero-v2a .v2a-slide {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        min-height: clamp(540px, 43vw, 680px) !important;
+        position: relative !important;
+        overflow: hidden !important;
+    }
+
+    /* ---- SLIDE 1: HERO UTAMA SEO (FULL-BLEED) ---- */
+    .sozo-hero-v2a .v2a-slide--hero {
+        display: flex !important;
+        align-items: center !important;
+        padding: 50px 0 74px 0 !important;
+        background: linear-gradient(180deg, var(--hero-bg-top) 0%, var(--hero-bg-mid) 50%, var(--hero-bg-bottom) 100%) !important;
+    }
+
+    .sozo-hero-v2a .v2a-hero-media {
+        position: absolute !important;
+        top: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: min(100%, 1440px) !important;
+        z-index: 0 !important;
+        pointer-events: none !important;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 100%) !important;
+        mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 100%) !important;
+    }
+
+    .sozo-hero-v2a .v2a-hero-bg-img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: right 16% !important;
+        display: block !important;
+    }
+
+    .sozo-hero-v2a .v2a-hero-scrim {
+        position: absolute !important;
+        inset: 0 !important;
+        z-index: 1 !important;
+        pointer-events: none !important;
+        background: linear-gradient(
+            90deg,
+            rgba(60, 10, 19, 0.90) 0%,
+            rgba(62, 9, 17, 0.66) 40%,
+            rgba(62, 9, 17, 0.16) 60%,
+            rgba(62, 9, 17, 0) 78%
+        ) !important;
+    }
+
+    .sozo-hero-v2a .v2a-inner {
+        position: relative !important;
+        z-index: 2 !important;
+        width: min(100% - (var(--container-pad) * 2), var(--container-max)) !important;
+        margin-inline: auto !important;
+    }
+
+    .sozo-hero-v2a .v2a-hero-content {
+        max-width: 650px !important;
+        text-align: left !important;
+    }
+
+    .sozo-hero-v2a .v2a-lockup-wrap {
+        margin: 0 0 12px 0 !important;
+    }
+
+    .sozo-hero-v2a .v2a-lockup {
+        display: block !important;
+        height: 168px !important;
+        width: auto !important;
+        max-width: 340px !important;
+        object-fit: contain !important;
+        object-position: left center !important;
+        margin: -34px 0 -36px -6px !important;
+        filter: drop-shadow(0 6px 16px rgba(24, 3, 8, 0.30)) !important;
+    }
+
+    .sozo-hero-v2a .v2a-title {
+        margin: 0 0 14px 0 !important;
+        padding: 0 !important;
+        font-family: var(--font-family-primary) !important;
+        font-size: clamp(30px, 3.2vw, 44px) !important;
+        font-weight: 700 !important;
+        line-height: 1.18 !important;
+        color: var(--color-white) !important;
+        text-wrap: balance;
+    }
+
+    .sozo-hero-v2a .v2a-desc {
+        margin: 0 0 28px 0 !important;
+        padding: 0 !important;
+        font-family: var(--font-family-primary) !important;
+        font-size: 16px !important;
+        font-weight: 400 !important;
+        line-height: 1.7 !important;
+        color: rgba(255, 245, 240, 0.88) !important;
+    }
+
+    .sozo-hero-v2a .v2a-cta {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 14px !important;
+    }
+
+    .sozo-hero-v2a .v2a-btn {
+        flex: 0 0 auto !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        min-height: 48px !important;
+        padding: 0 28px !important;
+        border: 1px solid transparent !important;
+        border-radius: var(--radius-full) !important;
+        font-family: var(--font-family-primary) !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+        cursor: pointer !important;
+        transition:
+            background-color var(--duration-fast) var(--ease-standard),
+            border-color var(--duration-fast) var(--ease-standard),
+            transform var(--duration-fast) var(--ease-standard) !important;
+    }
+
+    .sozo-hero-v2a .v2a-btn:hover {
+        transform: translateY(-1px) !important;
+    }
+
+    .sozo-hero-v2a .v2a-btn__icon {
+        width: 16px !important;
+        height: 16px !important;
+        flex: none !important;
+        stroke: currentColor !important;
+        fill: none !important;
+    }
+
+    .sozo-hero-v2a .v2a-btn--primary,
+    .sozo-hero-v2a .v2a-btn--primary:visited {
+        background-color: var(--color-white) !important;
+        color: var(--color-brand-primary) !important;
+    }
+
+    .sozo-hero-v2a .v2a-btn--primary:hover {
+        background-color: var(--color-brand-almond) !important;
+        color: var(--color-brand-primary) !important;
+    }
+
+    .sozo-hero-v2a .v2a-btn--outline,
+    .sozo-hero-v2a .v2a-btn--outline:visited {
+        background-color: transparent !important;
+        border-color: rgba(255, 255, 255, 0.72) !important;
+        color: var(--color-white) !important;
+    }
+
+    .sozo-hero-v2a .v2a-btn--outline:hover {
+        background-color: rgba(255, 255, 255, 0.14) !important;
+        border-color: var(--color-white) !important;
+    }
+
+    /* ---- SLIDE 2 & 3: PROMO BANNER FULL-BLEED (DESKTOP 21:9 + MOBILE 1:1 VIA <picture>) ---- */
+    .sozo-hero-v2a .v2a-slide--banner {
+        display: block !important;
+        background: linear-gradient(135deg, #680D1B 0%, #470914 58%, #B44D6D 100%) !important;
+    }
+
+    .sozo-hero-v2a .v2a-banner-link {
+        position: relative !important;
+        z-index: 1 !important;
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: clamp(540px, 43vw, 680px) !important;
+        padding: 0 !important;
+    }
+
+    .sozo-hero-v2a .v2a-banner-picture {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .sozo-hero-v2a .v2a-banner-img {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center 50% !important;
+        display: block !important;
+    }
+
+    .sozo-hero-v2a .v2a-banner-img--top {
+        object-position: center 30% !important;
+    }
+
+    @media (min-width: 769px) {
+        .sozo-hero-v2a .v2a-slide--promo-grid {
+            background: radial-gradient(ellipse 85% 90% at 50% 45%, #731331 0%, #5B0C21 58%, #470818 100%) !important;
+        }
+
+        .sozo-hero-v2a .v2a-slide--promo-grid .v2a-banner-link {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 16px 64px 40px 64px !important;
+        }
+
+        .sozo-hero-v2a .v2a-slide--promo-grid .v2a-banner-picture {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        .sozo-hero-v2a .v2a-slide--promo-grid .v2a-banner-img--top {
+            position: static !important;
+            inset: auto !important;
+            width: auto !important;
+            height: auto !important;
+            max-width: min(100%, 1380px) !important;
+            max-height: calc(clamp(540px, 43vw, 680px) - 56px) !important;
+            object-fit: contain !important;
+            object-position: center center !important;
+            -webkit-mask-image:
+                linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%),
+                linear-gradient(to bottom, transparent 0%, #000 5%, #000 88%, transparent 100%) !important;
+            -webkit-mask-composite: source-in !important;
+            mask-image:
+                linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%),
+                linear-gradient(to bottom, transparent 0%, #000 5%, #000 88%, transparent 100%) !important;
+            mask-composite: intersect !important;
+        }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+        .sozo-hero-v2a .v2a-slide--promo-grid .v2a-banner-link {
+            padding: 12px 54px 36px 54px !important;
+        }
+
+        .sozo-hero-v2a .v2a-slide--promo-grid .v2a-banner-img--top {
+            max-height: calc(clamp(380px, 43vw, 460px) - 48px) !important;
+        }
+    }
+
+    /* ---- CAROUSEL ARROWS & OVERLAY DOTS (KONTRAS AMAN DI SLIDE GELAP & TERANG) ---- */
+    .sozo-hero-v2a .v2a-arrow {
+        position: absolute !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        z-index: 6 !important;
+        width: 42px !important;
+        height: 42px !important;
+        border-radius: 50% !important;
+        border: 1px solid rgba(255, 255, 255, 0.34) !important;
+        background: rgba(36, 4, 12, 0.52) !important;
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+        box-shadow: 0 6px 18px rgba(23, 23, 21, 0.22) !important;
+        color: var(--color-white) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer !important;
+        padding: 0 !important;
+        transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard) !important;
+    }
+
+    .sozo-hero-v2a .v2a-arrow:hover {
+        background: var(--color-white) !important;
+        color: var(--color-brand-primary) !important;
+    }
+
+    .sozo-hero-v2a .v2a-arrow--prev { left: 20px !important; }
+    .sozo-hero-v2a .v2a-arrow--next { right: 20px !important; }
+
+    .sozo-hero-v2a .v2a-dots {
+        position: absolute !important;
+        left: 50% !important;
+        bottom: 12px !important;
+        transform: translateX(-50%) !important;
+        z-index: 6 !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        padding: 6px 12px !important;
+        border-radius: var(--radius-full) !important;
+        background: rgba(36, 4, 12, 0.58) !important;
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+    }
+
+    .sozo-hero-v2a .v2a-dot {
+        width: 8px !important;
+        height: 8px !important;
+        border-radius: var(--radius-full) !important;
+        border: none !important;
+        background-color: rgba(255, 255, 255, 0.48) !important;
+        padding: 0 !important;
+        cursor: pointer !important;
+        transition: width 0.25s ease, background-color 0.25s ease !important;
+    }
+
+    .sozo-hero-v2a .v2a-dot.is-active {
+        width: 26px !important;
+        background-color: var(--color-white) !important;
+    }
+
+    /* ============================================================
+       PROOF STRIP INTEGRATED (3 Item di Dalam Slide 1, Gaya V1)
+       ============================================================ */
+    .sozo-hero-v2a .v2a-proof {
+        list-style: none !important;
+        display: flex !important;
+        align-items: flex-start !important;
+        gap: 24px !important;
+        flex-wrap: nowrap !important;
+        margin: 34px 0 0 0 !important;
+        padding: 24px 0 0 0 !important;
+        border-top: 1px solid var(--hero-border) !important;
+        max-width: 650px !important;
+    }
+
+    .sozo-hero-v2a .v2a-proof__item {
+        margin: 0 !important;
+        padding: 0 !important;
+        list-style: none !important;
+        flex: 0 1 auto !important;
+    }
+
+    .sozo-hero-v2a .v2a-proof__item + .v2a-proof__item {
+        padding-left: 24px !important;
+        border-left: 1px solid rgba(252, 224, 216, 0.18) !important;
+    }
+
+    .sozo-hero-v2a .v2a-proof__link {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+        color: inherit !important;
+        transition: opacity var(--duration-fast) var(--ease-standard) !important;
+    }
+
+    .sozo-hero-v2a .v2a-proof__value {
+        display: inline-flex !important;
+        align-items: baseline !important;
+        gap: 5px !important;
+        line-height: 1.05 !important;
+        white-space: nowrap !important;
+    }
+
+    .sozo-hero-v2a .v2a-proof__num {
+        font-family: var(--font-family-editorial) !important;
+        font-style: italic !important;
+        font-weight: 700 !important;
+        font-size: clamp(27px, 2.3vw, 34px) !important;
+        line-height: 0.98 !important;
+        letter-spacing: -0.02em !important;
+        color: #FCE0D8 !important;
+        text-shadow: 0 2px 16px rgba(252, 224, 216, 0.25) !important;
+        transition: color var(--duration-fast) var(--ease-standard) !important;
+    }
+
+    .sozo-hero-v2a .v2a-proof__link:hover .v2a-proof__num {
+        color: var(--color-white) !important;
+    }
+
+    .sozo-hero-v2a .v2a-proof__unit {
+        font-family: var(--font-family-primary) !important;
+        font-size: 13.5px !important;
+        font-weight: 500 !important;
+        line-height: 1 !important;
+        color: rgba(255, 245, 240, 0.92) !important;
+    }
+
+    .sozo-hero-v2a .v2a-proof__label {
+        font-family: var(--font-family-primary) !important;
+        font-size: 11px !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.055em !important;
+        text-transform: uppercase !important;
+        line-height: 1.38 !important;
+        color: rgba(255, 245, 240, 0.68) !important;
+        white-space: nowrap !important;
+    }
+
+    /* ============================================================
+       RESPONSIVE (1420 / 1024 / 768 / 380)
+       ============================================================ */
+    @media (min-width: 769px) and (max-width: 1420px) {
+        .sozo-hero-v2a .v2a-slide--hero .v2a-inner {
+            padding-inline: 44px !important;
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .sozo-hero-v2a .v2a-slide,
+        .sozo-hero-v2a .v2a-banner-link {
+            min-height: clamp(380px, 43vw, 460px) !important;
+        }
+
+        .sozo-hero-v2a .v2a-hero-content {
+            max-width: 560px !important;
+        }
+
+        .sozo-hero-v2a .v2a-proof {
+            gap: 16px !important;
+        }
+
+        .sozo-hero-v2a .v2a-proof__item + .v2a-proof__item {
+            padding-left: 16px !important;
+        }
+
+        .sozo-hero-v2a .v2a-proof__num {
+            font-size: 24px !important;
+        }
+
+        .sozo-hero-v2a .v2a-proof__unit {
+            font-size: 12.5px !important;
+        }
+
+        .sozo-hero-v2a .v2a-proof__label {
+            font-size: 10px !important;
+            white-space: normal !important;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .sozo-hero-v2a .v2a-slide {
+            min-height: 0 !important;
+        }
+
+        .sozo-hero-v2a .v2a-slide--hero {
+            display: block !important;
+            padding: 0 !important;
+        }
+
+        .sozo-hero-v2a .v2a-hero-media {
+            position: absolute !important;
+            top: 0 !important;
+            right: 0 !important;
+            bottom: auto !important;
+            width: 100% !important;
+            height: clamp(245px, 64vw, 330px) !important;
+            -webkit-mask-image: none !important;
+            mask-image: none !important;
+        }
+
+        .sozo-hero-v2a .v2a-hero-bg-img {
+            object-position: 95% 10% !important;
+        }
+
+        .sozo-hero-v2a .v2a-hero-scrim {
+            inset: 0 0 -2px 0 !important;
+            background:
+                linear-gradient(
+                    to bottom,
+                    rgba(60, 10, 19, 0) 0%,
+                    rgba(60, 10, 19, 0) 52%,
+                    rgba(62, 9, 17, 0.80) 78%,
+                    #3E0911 94%,
+                    #3E0911 100%
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(60, 10, 19, 0.88) 0%,
+                    rgba(62, 9, 17, 0.56) 44%,
+                    rgba(62, 9, 17, 0) 64%
+                ) !important;
+        }
+
+        .sozo-hero-v2a .v2a-inner {
+            padding: 20px 0 54px 0 !important;
+        }
+
+        .sozo-hero-v2a .v2a-hero-content {
+            max-width: 100% !important;
+        }
+
+        .sozo-hero-v2a .v2a-lockup-wrap {
+            max-width: 54% !important;
+            margin: 0 0 8px 0 !important;
+        }
+
+        .sozo-hero-v2a .v2a-lockup {
+            height: clamp(82px, 22vw, 120px) !important;
+            max-width: 100% !important;
+            margin: -18px 0 -20px -4px !important;
+        }
+
+        .sozo-hero-v2a .v2a-title {
+            max-width: 54% !important;
+            margin: 0 0 6px 0 !important;
+            font-size: clamp(17px, 4.4vw, 22px) !important;
+            line-height: 1.2 !important;
+        }
+
+        .sozo-hero-v2a .v2a-desc {
+            max-width: 52% !important;
+            margin: 0 0 16px 0 !important;
+            font-size: clamp(11px, 2.7vw, 12.5px) !important;
+            line-height: 1.45 !important;
+        }
+
+        .sozo-hero-v2a .v2a-cta {
+            gap: 8px !important;
+            justify-content: flex-start !important;
+        }
+
+        .sozo-hero-v2a .v2a-btn {
+            height: 32px !important;
+            min-height: 32px !important;
+            padding: 0 14px !important;
+            font-size: 10.5px !important;
+            gap: 5px !important;
+        }
+
+        .sozo-hero-v2a .v2a-btn__icon {
+            width: 11px !important;
+            height: 11px !important;
+        }
+
+        .sozo-hero-v2a .v2a-cta .v2a-btn--primary,
+        .sozo-hero-v2a .v2a-cta .v2a-btn--outline {
+            flex: 0 1 auto !important;
+            min-width: 0 !important;
+        }
+
+        .sozo-hero-v2a .v2a-banner-link {
+            position: absolute !important;
+            inset: 0 !important;
+            display: block !important;
+            min-height: 0 !important;
+            height: 100% !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+        }
+
+        .sozo-hero-v2a .v2a-banner-picture {
+            display: block !important;
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        .sozo-hero-v2a .v2a-banner-img {
+            position: absolute !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            object-position: center 42% !important;
+        }
+
+        .sozo-hero-v2a .v2a-banner-img--top {
+            object-position: center 28% !important;
+        }
+
+        .sozo-hero-v2a .v2a-arrow {
+            display: flex !important;
+            top: auto !important;
+            bottom: 9px !important;
+            transform: none !important;
+            width: 28px !important;
+            height: 28px !important;
+            background: rgba(36, 4, 12, 0.58) !important;
+            border: 1px solid rgba(255, 255, 255, 0.30) !important;
+            box-shadow: 0 3px 10px rgba(20, 2, 7, 0.28) !important;
+        }
+
+        .sozo-hero-v2a .v2a-arrow svg {
+            width: 13px !important;
+            height: 13px !important;
+        }
+
+        .sozo-hero-v2a .v2a-arrow--prev { left: 14px !important; }
+        .sozo-hero-v2a .v2a-arrow--next { right: 14px !important; }
+
+        .sozo-hero-v2a .v2a-dots {
+            bottom: 12px !important;
+            padding: 5px 10px !important;
+        }
+
+        /* Proof strip 3 kolom menyatu di bawah CTA dalam Slide 1 */
+        .sozo-hero-v2a .v2a-proof {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 10px !important;
+            margin: 22px 0 0 0 !important;
+            padding: 18px 0 0 0 !important;
+            max-width: 100% !important;
+        }
+
+        .sozo-hero-v2a .v2a-proof__item + .v2a-proof__item {
+            padding-left: 10px !important;
+        }
+
+        .sozo-hero-v2a .v2a-proof__link {
+            gap: 4px !important;
+        }
+
+        .sozo-hero-v2a .v2a-proof__value {
+            flex-wrap: wrap !important;
+            white-space: normal !important;
+            column-gap: 4px !important;
+            row-gap: 2px !important;
+        }
+
+        .sozo-hero-v2a .v2a-proof__num {
+            font-size: clamp(17px, 4.8vw, 23px) !important;
+        }
+
+        .sozo-hero-v2a .v2a-proof__unit {
+            font-size: clamp(9.5px, 2.6vw, 11.5px) !important;
+        }
+
+        .sozo-hero-v2a .v2a-proof__label {
+            font-size: 9.5px !important;
+            letter-spacing: 0.03em !important;
+            line-height: 1.32 !important;
+            white-space: normal !important;
+        }
+    }
+
+    @media (min-width: 481px) and (max-width: 768px) {
+        .sozo-hero-v2a .v2a-banner-img {
+            object-fit: contain !important;
+            object-position: center center !important;
+        }
+    }
+
+    @media (max-width: 380px) {
+        .sozo-hero-v2a .v2a-title {
+            font-size: 16px !important;
+        }
+
+        .sozo-hero-v2a .v2a-desc {
+            font-size: 10.5px !important;
+        }
+
+        .sozo-hero-v2a .v2a-btn {
+            height: 30px !important;
+            min-height: 30px !important;
+            font-size: 10px !important;
+            padding: 0 11px !important;
+            gap: 4px !important;
+        }
+
+        .sozo-hero-v2a .v2a-proof {
+            gap: 8px !important;
+        }
+
+        .sozo-hero-v2a .v2a-proof__item + .v2a-proof__item {
+            padding-left: 8px !important;
+        }
+
+        .sozo-hero-v2a .v2a-proof__num {
+            font-size: 17px !important;
+        }
+
+        .sozo-hero-v2a .v2a-proof__unit {
+            font-size: 9.5px !important;
+        }
+
+        .sozo-hero-v2a .v2a-proof__label {
+            font-size: 9px !important;
+        }
+    }
+</style>
+
+<section class="sozo-hero-v2a" id="sozoHeroV2A">
+
+    <!-- Full-Width Carousel Stage (3 Slide) -->
+    <div class="v2a-stage" role="region" aria-label="Promo dan Layanan Unggulan Sozo Skin Clinic">
+        <div class="v2a-track" id="v2aTrack">
+
+            <!-- SLIDE 1: Hero Utama SEO + Year End Glow -->
+            <div class="v2a-slide v2a-slide--hero">
+                <div class="v2a-hero-media">
+                    <img class="v2a-hero-bg-img"
+                         src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/hero-homepage-scaled.webp"
+                         alt="Year End Glow Promo Diskon hingga 70% di Sozo Skin Clinic"
+                         decoding="async"
+                         fetchpriority="high"
+                         width="1024"
+                         height="576">
+                    <div class="v2a-hero-scrim" aria-hidden="true"></div>
+                </div>
+
+                <div class="v2a-inner">
+                    <div class="v2a-hero-content">
+                        <div class="v2a-lockup-wrap">
+                            <img class="v2a-lockup"
+                                 src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/yead-end-glow-nobg.webp"
+                                 alt="Year End Glow - Steal The Show"
+                                 decoding="async"
+                                 fetchpriority="high">
+                        </div>
+
+                        <h1 class="v2a-title">Klinik Kecantikan Terdekat Dari Rumahmu</h1>
+                        <p class="v2a-desc">Atasi Berbagai Masalah Kulit dan Wajah</p>
+
+                        <div class="v2a-cta">
+                            <a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20General%20di%20Sozo%20%5Bsrc%3AORG-General%5D" target="_blank" rel="noopener noreferrer" data-wa-src="organic" class="v2a-btn v2a-btn--primary">
+                                <span>Klaim Promo s.d 70%</span>
+                                <svg class="v2a-btn__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14"></path>
+                                    <path d="m12 5 7 7-7 7"></path>
+                                </svg>
+                            </a>
+
+                            <a href="#treatment" class="v2a-btn v2a-btn--outline">
+                                Lihat Treatment
+                            </a>
+                        </div>
+
+                        <ul class="v2a-proof" aria-label="Keunggulan Sozo Skin Clinic">
+                            <li class="v2a-proof__item">
+                                <a href="#sozoPromoSection" class="v2a-proof__link">
+                                    <span class="v2a-proof__value">
+                                        <span class="v2a-proof__unit">Promo Mulai</span>
+                                        <span class="v2a-proof__num">199rb</span>
+                                    </span>
+                                    <span class="v2a-proof__label">Year End Diskon s.d. 70%</span>
+                                </a>
+                            </li>
+                            <li class="v2a-proof__item">
+                                <a href="https://sozoskinclinic.com/lokasi/" class="v2a-proof__link">
+                                    <span class="v2a-proof__value">
+                                        <span class="v2a-proof__num">85+</span>
+                                        <span class="v2a-proof__unit">Lokasi Klinik</span>
+                                    </span>
+                                    <span class="v2a-proof__label">Tersebar di 30+ Kota</span>
+                                </a>
+                            </li>
+                            <li class="v2a-proof__item">
+                                <a href="/tim-dokter-sozo-skin/" class="v2a-proof__link">
+                                    <span class="v2a-proof__value">
+                                        <span class="v2a-proof__num">100+</span>
+                                        <span class="v2a-proof__unit">Dokter Ahli</span>
+                                    </span>
+                                    <span class="v2a-proof__label">Konsultasi Dokter Gratis</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: Promo New Customer Mulai 199RB (Desktop 21:9 + Mobile 1:1 via <picture>) -->
+            <div class="v2a-slide v2a-slide--banner v2a-slide--promo-grid">
+                <a href="#sozoPromoSection" class="v2a-banner-link" aria-label="Promo New Customer Mulai 199RB Sozo Skin Clinic">
+                    <picture class="v2a-banner-picture">
+                        <source media="(max-width: 768px)"
+                                srcset="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/Reformat_promo_banner_flyer_2c6178f0.webp">
+                        <img class="v2a-banner-img v2a-banner-img--top"
+                             src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/Create_website_hero_banner_104348c6-scaled.webp"
+                             alt="Promo New Customer Sozo Skin Clinic Mulai 199RB - Pink Lips Laser, IPL Glow, Sozo Signature Facial, Laser Picolux, Botox 10 Unit, 3in1 LHALA KoreanGlow"
+                             width="2560"
+                             height="1097"
+                             decoding="async"
+                             loading="lazy">
+                    </picture>
+                </a>
+            </div>
+
+            <!-- SLIDE 3: Tebus Murah Produk (Desktop 21:9 + Mobile 1:1 via <picture>) -->
+            <div class="v2a-slide v2a-slide--banner">
+                <a href="#sozoPromoSection" class="v2a-banner-link" aria-label="Promo Tebus Murah Produk Skincare Dokter Sozo Skin Clinic">
+                    <picture class="v2a-banner-picture">
+                        <source media="(max-width: 768px)"
+                                srcset="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/Skincare_product_hero_banner_design_7170025e.webp">
+                        <img class="v2a-banner-img"
+                             src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/Skincare_product_hero_banner_design_94d89e77-1-scaled.webp"
+                             alt="Tebus Murah Produk Skincare Sozo Skin Clinic Diskon hingga 50% - Rice Cleanser 76rb, White Silk Serum 149rb, Scalp Clear 339rb"
+                             width="2560"
+                             height="1097"
+                             decoding="async"
+                             loading="lazy">
+                    </picture>
+                </a>
+            </div>
+
+        </div>
+
+        <button type="button" class="v2a-arrow v2a-arrow--prev" id="v2aPrev" aria-label="Slide sebelumnya">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button type="button" class="v2a-arrow v2a-arrow--next" id="v2aNext" aria-label="Slide berikutnya">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+
+        <div class="v2a-dots" id="v2aDots" role="tablist" aria-label="Navigasi Slide Hero">
+            <button type="button" class="v2a-dot is-active" data-slide="0" aria-label="Slide 1: Year End Glow" aria-selected="true"></button>
+            <button type="button" class="v2a-dot" data-slide="1" aria-label="Slide 2: Promo New Customer Mulai 199RB" aria-selected="false"></button>
+            <button type="button" class="v2a-dot" data-slide="2" aria-label="Slide 3: Tebus Murah Produk" aria-selected="false"></button>
+        </div>
+    </div>
+
+</section>
+
+<script>
+    (function() {
+        function initHeroV2A() {
+            const root = document.getElementById('sozoHeroV2A');
+            if (!root || root.dataset.init) return;
+            root.dataset.init = 'true';
+
+            const track = document.getElementById('v2aTrack');
+            const prevBtn = document.getElementById('v2aPrev');
+            const nextBtn = document.getElementById('v2aNext');
+            const dots = root.querySelectorAll('.v2a-dot');
+            const stage = root.querySelector('.v2a-stage');
+            const total = dots.length;
+            let idx = 0;
+            let timer = null;
+
+            function goTo(n) {
+                idx = (n + total) % total;
+                track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+                dots.forEach(function(dot, i) {
+                    const active = i === idx;
+                    dot.classList.toggle('is-active', active);
+                    dot.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+            }
+
+            function startAuto() {
+                stopAuto();
+                timer = setInterval(function() { goTo(idx + 1); }, 9000);
+            }
+
+            function stopAuto() {
+                if (timer) { clearInterval(timer); timer = null; }
+            }
+
+            if (prevBtn) prevBtn.addEventListener('click', function() { goTo(idx - 1); startAuto(); });
+            if (nextBtn) nextBtn.addEventListener('click', function() { goTo(idx + 1); startAuto(); });
+            dots.forEach(function(dot) {
+                dot.addEventListener('click', function() {
+                    goTo(parseInt(dot.dataset.slide, 10));
+                    startAuto();
+                });
+            });
+
+            if (stage) {
+                stage.addEventListener('mouseenter', stopAuto);
+                stage.addEventListener('mouseleave', startAuto);
+
+                let startX = 0;
+                stage.addEventListener('touchstart', function(e) {
+                    startX = e.changedTouches[0].screenX;
+                    stopAuto();
+                }, { passive: true });
+                stage.addEventListener('touchend', function(e) {
+                    const diff = startX - e.changedTouches[0].screenX;
+                    if (Math.abs(diff) > 35) goTo(diff > 0 ? idx + 1 : idx - 1);
+                    startAuto();
+                }, { passive: true });
+            }
+
+            root.querySelectorAll('a[href="#sozoPromoSection"]').forEach(function(link) {
+                link.addEventListener('click', function(e) {
+                    const promoSection = document.getElementById('sozoPromoSection');
+                    if (promoSection) {
+                        e.preventDefault();
+                        promoSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+
+            root.querySelectorAll('a[href="#treatment"]').forEach(function(link) {
+                link.addEventListener('click', function(e) {
+                    const targetSection = document.querySelector('.clinic-services-wrapper');
+                    if (targetSection) {
+                        e.preventDefault();
+                        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+
+            startAuto();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initHeroV2A);
+        } else {
+            initHeroV2A();
+        }
+    })();
+</script>
+
+</body>
+</html>

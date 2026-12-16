@@ -2723,6 +2723,458 @@
 })();
 </script>
 
+<!-- ==================== FLOATING PROMO COUNTDOWN & WA "BUAT JADWAL" ==================== -->
+<style>
+  /* Ruang ekstra di bawah FAQ agar tidak tertutup floating promo bar */
+  .sozo-faq-section {
+    padding-bottom: 120px !important;
+  }
+
+  /* Floating Promo Countdown Bar (Year End Glow x Sozo) */
+  .sozo-float-promo {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 18px !important;
+    transform: translateX(-50%) translateY(16px) !important;
+    width: min(calc(100% - 32px), 940px) !important;
+    z-index: 9990 !important;
+    border-radius: 14px !important;
+    background:
+      radial-gradient(circle at 14% 25%, rgba(252, 224, 216, 0.22) 0, rgba(252, 224, 216, 0) 2px),
+      radial-gradient(circle at 38% 72%, rgba(255, 255, 255, 0.28) 0, rgba(255, 255, 255, 0) 2px),
+      radial-gradient(circle at 76% 24%, rgba(252, 224, 216, 0.26) 0, rgba(252, 224, 216, 0) 2.5px),
+      radial-gradient(circle at 90% 78%, rgba(255, 255, 255, 0.24) 0, rgba(255, 255, 255, 0) 2px),
+      linear-gradient(100deg, #3A0812 0%, #5C0F22 52%, #7D1630 100%) !important;
+    border: 1px solid rgba(252, 224, 216, 0.30) !important;
+    box-shadow: 0 14px 36px rgba(34, 4, 11, 0.34) !important;
+    color: #FFFFFF !important;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    padding: 11px 16px 11px 22px !important;
+    box-sizing: border-box !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  .sozo-float-promo.is-visible {
+    opacity: 1 !important;
+    transform: translateX(-50%) translateY(0) !important;
+    pointer-events: auto !important;
+  }
+
+  .sozo-float-promo.is-dismissed {
+    opacity: 0 !important;
+    transform: translateX(-50%) translateY(20px) !important;
+    pointer-events: none !important;
+  }
+
+  .sozo-float-promo *,
+  .sozo-float-promo *::before,
+  .sozo-float-promo *::after {
+    box-sizing: border-box !important;
+  }
+
+  .sozo-float-promo__inner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+  }
+
+  .sozo-float-promo__copy {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+  }
+
+  .sozo-float-promo__title {
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    color: #FFFFFF !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .sozo-float-promo__spark {
+    color: #FCE0D8 !important;
+    margin-inline: 3px !important;
+  }
+
+  .sozo-float-promo__sub {
+    font-size: 11.5px !important;
+    font-weight: 400 !important;
+    line-height: 1.35 !important;
+    color: rgba(255, 245, 240, 0.86) !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .sozo-float-promo__timer {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex: none !important;
+  }
+
+  .sozo-float-promo__box {
+    min-width: 36px !important;
+    height: 36px !important;
+    padding: 0 6px !important;
+    border-radius: 8px !important;
+    background-color: #FFF7F2 !important;
+    border: 1px solid #E9DFD5 !important;
+    color: #5C0F22 !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    font-variant-numeric: tabular-nums !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    box-shadow: 0 2px 6px rgba(24, 3, 8, 0.16) !important;
+  }
+
+  .sozo-float-promo__sep {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: #FCE0D8 !important;
+    line-height: 1 !important;
+  }
+
+  .sozo-float-promo__actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex: none !important;
+  }
+
+  .sozo-float-promo__cta,
+  .sozo-float-promo__cta:visited {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    background-color: #FFFFFF !important;
+    color: #1A2080 !important;
+    border: 1px solid #FFFFFF !important;
+    border-radius: 999px !important;
+    padding: 9px 18px !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    transition: background-color 180ms ease, transform 180ms ease !important;
+  }
+
+  .sozo-float-promo__cta:hover {
+    background-color: #E9DFD5 !important;
+    color: #1A2080 !important;
+    transform: translateY(-1px) !important;
+  }
+
+  .sozo-float-promo__close {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 50% !important;
+    border: none !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #FFFFFF !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    flex: none !important;
+    transition: background-color 180ms ease !important;
+  }
+
+  .sozo-float-promo__close:hover {
+    background: rgba(255, 255, 255, 0.24) !important;
+  }
+
+  /* Floating WhatsApp "Buat Jadwal" (Muncul setelah banner promo ditutup) */
+  .sozo-wa-float-btn {
+    position: fixed !important;
+    right: 24px !important;
+    bottom: 32px !important;
+    z-index: 9985 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    height: 48px !important;
+    padding: 0 24px !important;
+    border-radius: 999px !important;
+    background-color: #E9DFD5 !important;
+    color: #1A2080 !important;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    box-shadow: 0 16px 40px rgba(23, 23, 21, 0.14) !important;
+    text-decoration: none !important;
+    transition:
+      opacity 220ms ease,
+      visibility 220ms ease,
+      transform 220ms ease,
+      background-color 180ms ease,
+      color 180ms ease !important;
+  }
+
+  .sozo-wa-float-btn.is-hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateY(10px) !important;
+  }
+
+  .sozo-wa-float-btn:hover {
+    background-color: #1A2080 !important;
+    color: #FFFFFF !important;
+    transform: translateY(-1px) !important;
+  }
+
+  .sozo-wa-float-btn:focus-visible {
+    outline: 2px solid #1A2080 !important;
+    outline-offset: 3px !important;
+  }
+
+  .sozo-wa-float-btn i {
+    font-size: 18px !important;
+    line-height: 1 !important;
+  }
+
+  @media (max-width: 768px) {
+    .sozo-faq-section {
+      padding-bottom: 148px !important;
+    }
+
+    .sozo-float-promo {
+      bottom: 10px !important;
+      width: calc(100% - 20px) !important;
+      max-width: 400px !important;
+      border-radius: 14px !important;
+      padding: 11px 14px 12px 14px !important;
+    }
+
+    .sozo-float-promo__inner {
+      flex-direction: column !important;
+      align-items: center !important;
+      text-align: center !important;
+      gap: 8px !important;
+    }
+
+    .sozo-float-promo__copy {
+      align-items: center !important;
+      padding: 0 22px !important;
+    }
+
+    .sozo-float-promo__title {
+      font-size: 13px !important;
+      white-space: normal !important;
+    }
+
+    .sozo-float-promo__sub {
+      font-size: 10.5px !important;
+      white-space: normal !important;
+    }
+
+    .sozo-float-promo__timer {
+      gap: 5px !important;
+    }
+
+    .sozo-float-promo__box {
+      min-width: 32px !important;
+      height: 31px !important;
+      font-size: 13px !important;
+      border-radius: 7px !important;
+    }
+
+    .sozo-float-promo__sep {
+      font-size: 13px !important;
+    }
+
+    .sozo-float-promo__actions {
+      width: 100% !important;
+      justify-content: center !important;
+    }
+
+    .sozo-float-promo__cta {
+      padding: 8px 20px !important;
+      font-size: 11.5px !important;
+    }
+
+    .sozo-float-promo__close {
+      position: absolute !important;
+      top: 8px !important;
+      right: 8px !important;
+      width: 24px !important;
+      height: 24px !important;
+      background: rgba(255, 255, 255, 0.14) !important;
+    }
+
+    .sozo-wa-float-btn {
+      right: 16px !important;
+      bottom: 24px !important;
+      gap: 6px !important;
+      height: 42px !important;
+      padding: 0 16px !important;
+      font-size: 12px !important;
+    }
+
+    .sozo-wa-float-btn i {
+      font-size: 16px !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sozo-wa-float-btn,
+    .sozo-wa-float-btn:hover {
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+<aside class="sozo-float-promo" id="sozoFloatPromo" role="region" aria-label="Promo Year End Glow Terbatas">
+  <div class="sozo-float-promo__inner">
+    <div class="sozo-float-promo__copy">
+      <p class="sozo-float-promo__title">
+        <span class="sozo-float-promo__spark" aria-hidden="true">&#10022;</span>Year End Glow Deals!<span class="sozo-float-promo__spark" aria-hidden="true">&#10022;</span>
+      </p>
+      <p class="sozo-float-promo__sub">Diskon s.d. 70% &middot; Treatment Mulai 199RB</p>
+    </div>
+
+    <div class="sozo-float-promo__timer" aria-label="Sisa waktu promo">
+      <span class="sozo-float-promo__box" id="sozoCdDays">00</span>
+      <span class="sozo-float-promo__sep" aria-hidden="true">:</span>
+      <span class="sozo-float-promo__box" id="sozoCdHours">00</span>
+      <span class="sozo-float-promo__sep" aria-hidden="true">:</span>
+      <span class="sozo-float-promo__box" id="sozoCdMins">00</span>
+      <span class="sozo-float-promo__sep" aria-hidden="true">:</span>
+      <span class="sozo-float-promo__box" id="sozoCdSecs">00</span>
+    </div>
+
+    <div class="sozo-float-promo__actions">
+      <a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20sozo%20di%20Klinik%20Kecantikan%20Surabaya%20%5Bsrc%3AORG-SBY%5D" target="_blank" rel="noopener noreferrer" data-wa-src="organic" class="sozo-float-promo__cta" id="sozoFloatPromoCta">
+        <span>Klaim Promo</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
+      <button type="button" class="sozo-float-promo__close" id="sozoFloatPromoClose" aria-label="Tutup banner promo">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20sozo%20di%20Klinik%20Kecantikan%20Surabaya%20%5Bsrc%3AORG-SBY%5D"
+   class="sozo-wa-float-btn is-hidden"
+   id="sozoSbyWaFloat"
+   target="_blank"
+   rel="noopener noreferrer"
+   data-wa-src="organic"
+   aria-label="Buat Jadwal via WhatsApp">
+  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+  <span>Buat Jadwal</span>
+</a>
+
+<script data-no-optimize="1">
+(function() {
+  function initSozoFloatPromo() {
+    const bar = document.getElementById('sozoFloatPromo');
+    const fab = document.getElementById('sozoSbyWaFloat');
+    if (!bar || bar.dataset.init) return;
+    bar.dataset.init = 'true';
+
+    /* Pindahkan ke <body> agar position: fixed aman di dalam Elementor */
+    if (bar.parentElement !== document.body) document.body.appendChild(bar);
+    if (fab && fab.parentElement !== document.body) document.body.appendChild(fab);
+
+    const elD = document.getElementById('sozoCdDays');
+    const elH = document.getElementById('sozoCdHours');
+    const elM = document.getElementById('sozoCdMins');
+    const elS = document.getElementById('sozoCdSecs');
+    const closeBtn = document.getElementById('sozoFloatPromoClose');
+
+    let promoDismissed = false;
+    let ticking = false;
+
+    function updateFabVisibility() {
+      ticking = false;
+      if (!fab || !promoDismissed) return;
+      const zone = window.innerWidth <= 768 ? 220 : 180;
+      const distanceToBottom = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+      fab.classList.toggle('is-hidden', distanceToBottom < zone);
+    }
+
+    const targetTime = new Date('2026-12-31T23:59:59+07:00').getTime();
+
+    function pad(n) {
+      return n < 10 ? '0' + n : String(n);
+    }
+
+    function updateTimer() {
+      const diff = Math.max(0, targetTime - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      if (elD) elD.textContent = pad(days);
+      if (elH) elH.textContent = pad(hours);
+      if (elM) elM.textContent = pad(mins);
+      if (elS) elS.textContent = pad(secs);
+    }
+
+    updateTimer();
+    const timerId = setInterval(updateTimer, 1000);
+
+    setTimeout(function() {
+      if (!bar.classList.contains('is-dismissed')) {
+        bar.classList.add('is-visible');
+      }
+    }, 350);
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function() {
+        promoDismissed = true;
+        bar.classList.remove('is-visible');
+        bar.classList.add('is-dismissed');
+        clearInterval(timerId);
+        if (fab) {
+          setTimeout(function() {
+            fab.classList.remove('is-hidden');
+            updateFabVisibility();
+          }, 180);
+        }
+      });
+    }
+
+    window.addEventListener('scroll', function() {
+      if (!promoDismissed || ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(updateFabVisibility);
+    }, { passive: true });
+    window.addEventListener('resize', updateFabVisibility);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSozoFloatPromo);
+  } else {
+    initSozoFloatPromo();
+  }
+})();
+</script>
+
 <!-- ==================== SCHEMA MARKUP (WEBPAGE + BREADCRUMBLIST + FAQPAGE) ==================== -->
 <script type="application/ld+json">
 {
