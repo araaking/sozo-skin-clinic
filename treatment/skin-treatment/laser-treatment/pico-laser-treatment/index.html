@@ -1591,7 +1591,287 @@
 </div>
 
 <!-- FLOATING WHATSAPP -->
-<a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Laser%20Picolux%20di%20Sozo%20%5Bsrc%3AORG-Pico%5D" class="sozo-wa-float" id="rsWaFloat" target="_blank" rel="noopener noreferrer" aria-label="Buat Jadwal via WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Buat Jadwal</span></a>
+<a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Laser%20Picolux%20di%20Sozo%20%5Bsrc%3AORG-Pico%5D" class="sozo-wa-float is-hidden" id="rsWaFloat" target="_blank" rel="noopener noreferrer" aria-label="Buat Jadwal via WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Buat Jadwal</span></a>
+
+<!-- ==================== FLOATING PROMO COUNTDOWN ==================== -->
+<style>
+  /* Ruang ekstra di bawah FAQ agar tidak tertutup floating promo bar */
+  html body .sozo-sku-pico-laser-wrapper .rs-faq {
+    padding-bottom: 120px !important;
+  }
+
+  /* Floating Promo Countdown Bar (Year End Glow x Sozo) */
+  .sozo-float-promo {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 18px !important;
+    transform: translateX(-50%) translateY(16px) !important;
+    width: min(calc(100% - 32px), 940px) !important;
+    z-index: 9990 !important;
+    border-radius: 14px !important;
+    background:
+      radial-gradient(circle at 14% 25%, rgba(252, 224, 216, 0.22) 0, rgba(252, 224, 216, 0) 2px),
+      radial-gradient(circle at 38% 72%, rgba(255, 255, 255, 0.28) 0, rgba(255, 255, 255, 0) 2px),
+      radial-gradient(circle at 76% 24%, rgba(252, 224, 216, 0.26) 0, rgba(252, 224, 216, 0) 2.5px),
+      radial-gradient(circle at 90% 78%, rgba(255, 255, 255, 0.24) 0, rgba(255, 255, 255, 0) 2px),
+      linear-gradient(100deg, #3A0812 0%, #5C0F22 52%, #7D1630 100%) !important;
+    border: 1px solid rgba(252, 224, 216, 0.30) !important;
+    box-shadow: 0 14px 36px rgba(34, 4, 11, 0.34) !important;
+    color: #FFFFFF !important;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    padding: 11px 16px 11px 22px !important;
+    box-sizing: border-box !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  .sozo-float-promo.is-visible {
+    opacity: 1 !important;
+    transform: translateX(-50%) translateY(0) !important;
+    pointer-events: auto !important;
+  }
+
+  .sozo-float-promo.is-dismissed {
+    opacity: 0 !important;
+    transform: translateX(-50%) translateY(20px) !important;
+    pointer-events: none !important;
+  }
+
+  .sozo-float-promo *,
+  .sozo-float-promo *::before,
+  .sozo-float-promo *::after {
+    box-sizing: border-box !important;
+  }
+
+  .sozo-float-promo__inner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+  }
+
+  .sozo-float-promo__copy {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+  }
+
+  .sozo-float-promo__title {
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    color: #FFFFFF !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .sozo-float-promo__spark {
+    color: #FCE0D8 !important;
+    margin-inline: 3px !important;
+  }
+
+  .sozo-float-promo__sub {
+    font-size: 11.5px !important;
+    font-weight: 400 !important;
+    line-height: 1.35 !important;
+    color: rgba(255, 245, 240, 0.86) !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .sozo-float-promo__timer {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex: none !important;
+  }
+
+  .sozo-float-promo__box {
+    min-width: 36px !important;
+    height: 36px !important;
+    padding: 0 6px !important;
+    border-radius: 8px !important;
+    background-color: #FFF7F2 !important;
+    border: 1px solid #E9DFD5 !important;
+    color: #5C0F22 !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    font-variant-numeric: tabular-nums !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    box-shadow: 0 2px 6px rgba(24, 3, 8, 0.16) !important;
+  }
+
+  .sozo-float-promo__sep {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: #FCE0D8 !important;
+    line-height: 1 !important;
+  }
+
+  .sozo-float-promo__actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex: none !important;
+  }
+
+  .sozo-float-promo__cta,
+  .sozo-float-promo__cta:visited {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    background-color: #FFFFFF !important;
+    color: #1A2080 !important;
+    border: 1px solid #FFFFFF !important;
+    border-radius: 999px !important;
+    padding: 9px 18px !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    transition: background-color 180ms ease, transform 180ms ease !important;
+  }
+
+  .sozo-float-promo__cta:hover {
+    background-color: #E9DFD5 !important;
+    color: #1A2080 !important;
+    transform: translateY(-1px) !important;
+  }
+
+  .sozo-float-promo__close {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 50% !important;
+    border: none !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #FFFFFF !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    flex: none !important;
+    transition: background-color 180ms ease !important;
+  }
+
+  .sozo-float-promo__close:hover {
+    background: rgba(255, 255, 255, 0.24) !important;
+  }
+
+  @media (max-width: 768px) {
+    html body .sozo-sku-pico-laser-wrapper .rs-faq {
+      padding-bottom: 148px !important;
+    }
+
+    .sozo-float-promo {
+      bottom: 10px !important;
+      width: calc(100% - 20px) !important;
+      max-width: 400px !important;
+      border-radius: 14px !important;
+      padding: 11px 14px 12px 14px !important;
+    }
+
+    .sozo-float-promo__inner {
+      flex-direction: column !important;
+      align-items: center !important;
+      text-align: center !important;
+      gap: 8px !important;
+    }
+
+    .sozo-float-promo__copy {
+      align-items: center !important;
+      padding: 0 22px !important;
+    }
+
+    .sozo-float-promo__title {
+      font-size: 13px !important;
+      white-space: normal !important;
+    }
+
+    .sozo-float-promo__sub {
+      font-size: 10.5px !important;
+      white-space: normal !important;
+    }
+
+    .sozo-float-promo__timer {
+      gap: 5px !important;
+    }
+
+    .sozo-float-promo__box {
+      min-width: 32px !important;
+      height: 31px !important;
+      font-size: 13px !important;
+      border-radius: 7px !important;
+    }
+
+    .sozo-float-promo__sep {
+      font-size: 13px !important;
+    }
+
+    .sozo-float-promo__actions {
+      width: 100% !important;
+      justify-content: center !important;
+    }
+
+    .sozo-float-promo__cta {
+      padding: 8px 20px !important;
+      font-size: 11.5px !important;
+    }
+
+    .sozo-float-promo__close {
+      position: absolute !important;
+      top: 8px !important;
+      right: 8px !important;
+      width: 24px !important;
+      height: 24px !important;
+      background: rgba(255, 255, 255, 0.14) !important;
+    }
+  }
+</style>
+
+<aside class="sozo-float-promo" id="sozoFloatPromo" role="region" aria-label="Promo Year End Glow Terbatas">
+  <div class="sozo-float-promo__inner">
+    <div class="sozo-float-promo__copy">
+      <p class="sozo-float-promo__title">
+        <span class="sozo-float-promo__spark" aria-hidden="true">&#10022;</span>Year End Glow Deals!<span class="sozo-float-promo__spark" aria-hidden="true">&#10022;</span>
+      </p>
+      <p class="sozo-float-promo__sub">Diskon s.d. 70% &middot; Treatment Mulai 199RB</p>
+    </div>
+
+    <div class="sozo-float-promo__timer" aria-label="Sisa waktu promo">
+      <span class="sozo-float-promo__box" id="sozoCdDays">00</span>
+      <span class="sozo-float-promo__sep" aria-hidden="true">:</span>
+      <span class="sozo-float-promo__box" id="sozoCdHours">00</span>
+      <span class="sozo-float-promo__sep" aria-hidden="true">:</span>
+      <span class="sozo-float-promo__box" id="sozoCdMins">00</span>
+      <span class="sozo-float-promo__sep" aria-hidden="true">:</span>
+      <span class="sozo-float-promo__box" id="sozoCdSecs">00</span>
+    </div>
+
+    <div class="sozo-float-promo__actions">
+      <a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20Laser%20Picolux%20di%20Sozo%20%5Bsrc%3AORG-Pico%5D" target="_blank" rel="noopener noreferrer" data-wa-src="organic" class="sozo-float-promo__cta" id="sozoFloatPromoCta">
+        <span>Klaim Promo</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
+      <button type="button" class="sozo-float-promo__close" id="sozoFloatPromoClose" aria-label="Tutup banner promo">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</aside>
 
 <!-- data-no-optimize: dikecualikan dari LiteSpeed "Delay JS" supaya onclick FAQ & Baca Selengkapnya langsung jalan di klik pertama -->
 <script data-no-optimize="1">
@@ -1625,21 +1905,130 @@
     btnText.textContent = !isExpanded ? 'Tampilkan Lebih Sedikit' : 'Baca Selengkapnya';
   }
 
-  (function initPicoLaserWaFloat() {
-    var fab = document.getElementById('rsWaFloat');
-    if (!fab) return;
-    document.body.appendChild(fab);
-    var ticking = false;
-    function updateFab() {
-      ticking = false;
-      var zone = window.innerWidth <= 768 ? 700 : 400;
-      var distanceToBottom = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
-      fab.classList.toggle('is-hidden', distanceToBottom < zone);
+  (function () {
+    function initPicoLaserFloatPromo() {
+      var bar = document.getElementById('sozoFloatPromo');
+      var fab = document.getElementById('rsWaFloat');
+      if (!bar || bar.dataset.init) return;
+      bar.dataset.init = 'true';
+
+      function getFixedWaButtons() {
+        var seen = [];
+        var links = document.querySelectorAll('.sozo-wa-float, .sozo-wa-float-btn, .sozo-floating-wa, .sozo-home-wa-float, a');
+        Array.prototype.forEach.call(links, function (el) {
+          if (seen.indexOf(el) !== -1) return;
+          var isWaClass = el.classList.contains('sozo-wa-float') ||
+            el.classList.contains('sozo-wa-float-btn') ||
+            el.classList.contains('sozo-floating-wa') ||
+            el.classList.contains('sozo-home-wa-float');
+          var label = (el.getAttribute('aria-label') || el.textContent || '').trim().toLowerCase();
+          if (!isWaClass && label.indexOf('buat jadwal') === -1) return;
+          if (window.getComputedStyle(el).position === 'fixed') {
+            seen.push(el);
+          }
+        });
+        return seen;
+      }
+
+      function syncFabs(promoClosed) {
+        var allFabs = getFixedWaButtons();
+        if (!fab && allFabs.length) fab = allFabs[0];
+        Array.prototype.forEach.call(allFabs, function (el) {
+          if (fab && el !== fab && el.parentNode) {
+            el.parentNode.removeChild(el);
+          }
+        });
+        if (!fab) return;
+        if (fab.parentElement !== document.body) document.body.appendChild(fab);
+        if (!promoClosed) {
+          fab.classList.add('is-hidden');
+          fab.style.setProperty('display', 'none', 'important');
+        } else {
+          fab.style.removeProperty('display');
+        }
+      }
+
+      if (bar.parentElement !== document.body) document.body.appendChild(bar);
+
+      var elD = document.getElementById('sozoCdDays');
+      var elH = document.getElementById('sozoCdHours');
+      var elM = document.getElementById('sozoCdMins');
+      var elS = document.getElementById('sozoCdSecs');
+      var closeBtn = document.getElementById('sozoFloatPromoClose');
+
+      var promoDismissed = false;
+      var ticking = false;
+
+      syncFabs(false);
+
+      function updateFab() {
+        ticking = false;
+        if (!fab || !promoDismissed) return;
+        var zone = window.innerWidth <= 768 ? 700 : 400;
+        var distanceToBottom = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+        fab.classList.toggle('is-hidden', distanceToBottom < zone);
+      }
+
+      var targetTime = new Date('2026-12-31T23:59:59+07:00').getTime();
+
+      function pad(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function updateTimer() {
+        var diff = Math.max(0, targetTime - Date.now());
+        var days = Math.floor(diff / 86400000);
+        var hours = Math.floor((diff % 86400000) / 3600000);
+        var mins = Math.floor((diff % 3600000) / 60000);
+        var secs = Math.floor((diff % 60000) / 1000);
+        if (elD) elD.textContent = pad(days);
+        if (elH) elH.textContent = pad(hours);
+        if (elM) elM.textContent = pad(mins);
+        if (elS) elS.textContent = pad(secs);
+      }
+
+      updateTimer();
+      var timerId = setInterval(updateTimer, 1000);
+
+      setTimeout(function () {
+        if (!bar.classList.contains('is-dismissed')) {
+          bar.classList.add('is-visible');
+        }
+        syncFabs(promoDismissed);
+      }, 350);
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          promoDismissed = true;
+          bar.classList.remove('is-visible');
+          bar.classList.add('is-dismissed');
+          clearInterval(timerId);
+          setTimeout(function () {
+            syncFabs(true);
+            if (fab) {
+              fab.classList.remove('is-hidden');
+              updateFab();
+            }
+          }, 180);
+        });
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!promoDismissed || ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(updateFab);
+      }, { passive: true });
+      window.addEventListener('resize', updateFab);
+      window.addEventListener('load', function () {
+        syncFabs(promoDismissed);
+        updateFab();
+      });
     }
-    window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; window.requestAnimationFrame(updateFab); }
-    }, { passive: true });
-    window.addEventListener('resize', updateFab);
-    window.addEventListener('load', updateFab);
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPicoLaserFloatPromo);
+    } else {
+      initPicoLaserFloatPromo();
+    }
   })();
 </script>
