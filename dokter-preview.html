@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Preview: Section Dokter Sozo</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body { margin: 0; }</style>
+</head>
+<body>
+
+<!-- ==================== SECTION DOKTER ==================== -->
+<style>
+  .sozo-doc2,
+  .sozo-doc2 * {
+    box-sizing: border-box !important;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  }
+
+  .sozo-doc2 {
+    --doc-navy: #1A2080;
+    --doc-text: #555550;
+    width: 100% !important;
+    padding: 80px 32px !important;
+    background: #FFFFFF !important;
+    color: var(--doc-text) !important;
+  }
+
+  .sozo-doc2__inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-areas:
+      "head more"
+      "list list" !important;
+    align-items: end !important;
+    column-gap: 40px !important;
+    row-gap: 36px !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+  }
+
+  .sozo-doc2__head {
+    grid-area: head !important;
+  }
+
+  .sozo-doc2__title {
+    margin: 0 0 12px 0 !important;
+    padding: 0 !important;
+    max-width: 20ch !important;
+    font-size: clamp(26px, 2.6vw, 34px) !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+    text-align: left !important;
+    text-transform: none !important;
+    color: var(--doc-navy) !important;
+    text-wrap: balance;
+  }
+
+  .sozo-doc2__desc {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 52ch !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    line-height: 1.65 !important;
+    text-align: left !important;
+    color: var(--doc-text) !important;
+    text-wrap: pretty;
+  }
+
+  .sozo-doc2__more {
+    grid-area: more !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 48px !important;
+    padding: 0 26px !important;
+    border: 1.5px solid var(--doc-navy) !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    color: var(--doc-navy) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    transition: background-color 0.2s ease, color 0.2s ease !important;
+  }
+
+  .sozo-doc2__more:hover {
+    background: var(--doc-navy) !important;
+    color: #FFFFFF !important;
+  }
+
+  .sozo-doc2__list {
+    grid-area: list !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 32px !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .sozo-doc2__item {
+    position: relative !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+
+  .sozo-doc2__photo {
+    aspect-ratio: 1 / 1 !important;
+    margin: 0 0 20px 0 !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    background: #E9E8F0 !important;
+  }
+
+  .sozo-doc2__photo img {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+  }
+
+  .sozo-doc2__name {
+    margin: 0 0 2px 0 !important;
+    padding: 0 !important;
+    font-size: 19px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    letter-spacing: -0.01em !important;
+    text-align: left !important;
+    text-transform: none !important;
+    color: var(--doc-navy) !important;
+  }
+
+  .sozo-doc2__name a {
+    color: inherit !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    text-decoration: none !important;
+  }
+
+  /* Seluruh kartu bisa diketuk lewat satu link di nama */
+  .sozo-doc2__name a::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    border-radius: 16px !important;
+  }
+
+  .sozo-doc2__item:hover .sozo-doc2__name a {
+    text-decoration: underline !important;
+    text-decoration-thickness: 1.5px !important;
+    text-underline-offset: 4px !important;
+  }
+
+  .sozo-doc2__name a:focus-visible {
+    outline: none !important;
+  }
+
+  .sozo-doc2__name a:focus-visible::after,
+  .sozo-doc2__more:focus-visible {
+    outline: 2px solid var(--doc-navy) !important;
+    outline-offset: 4px !important;
+  }
+
+  .sozo-doc2__role,
+  .sozo-doc2__skill,
+  .sozo-doc2__str {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+    text-align: left !important;
+    color: var(--doc-text) !important;
+  }
+
+  .sozo-doc2__role {
+    font-weight: 500 !important;
+    color: #2B2B29 !important;
+  }
+
+  .sozo-doc2__skill {
+    margin-top: 10px !important;
+    text-wrap: pretty;
+  }
+
+  .sozo-doc2__str {
+    margin-top: 4px !important;
+    font-size: 13px !important;
+    font-variant-numeric: tabular-nums !important;
+    color: #6B6B66 !important;
+  }
+
+  @media (max-width: 1024px) {
+    .sozo-doc2__list {
+      gap: 20px !important;
+    }
+
+    .sozo-doc2__name {
+      font-size: 17px !important;
+    }
+
+    .sozo-doc2__role,
+    .sozo-doc2__skill {
+      font-size: 14px !important;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .sozo-doc2 {
+      padding: 28px 16px !important;
+    }
+
+    .sozo-doc2__inner {
+      grid-template-columns: minmax(0, 1fr) !important;
+      grid-template-areas:
+        "head"
+        "list"
+        "more" !important;
+      row-gap: 16px !important;
+    }
+
+    .sozo-doc2__title {
+      margin-bottom: 8px !important;
+      max-width: none !important;
+      font-size: 22px !important;
+    }
+
+    .sozo-doc2__desc {
+      font-size: 14px !important;
+      line-height: 1.6 !important;
+    }
+
+    /* Slider geser: kartu berikutnya sengaja mengintip di tepi kanan */
+    .sozo-doc2__list {
+      display: flex !important;
+      gap: 14px !important;
+      margin: 0 -16px !important;
+      padding: 0 16px !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      scroll-snap-type: x mandatory !important;
+      scroll-padding-left: 16px !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+    }
+
+    .sozo-doc2__list::-webkit-scrollbar {
+      display: none !important;
+    }
+
+    .sozo-doc2__item {
+      flex: 0 0 72% !important;
+      max-width: 300px !important;
+      scroll-snap-align: start !important;
+    }
+
+    .sozo-doc2__photo {
+      margin-bottom: 14px !important;
+      border-radius: 14px !important;
+    }
+
+    .sozo-doc2__name {
+      font-size: 16px !important;
+    }
+
+    .sozo-doc2__name a:focus-visible::after {
+      outline-offset: -2px !important;
+    }
+
+    .sozo-doc2__skill {
+      margin-top: 6px !important;
+    }
+
+    .sozo-doc2__str {
+      margin-top: 4px !important;
+      font-size: 12.5px !important;
+    }
+
+    .sozo-doc2__more {
+      margin-top: 4px !important;
+    }
+  }
+</style>
+
+<section class="sozo-doc2" aria-labelledby="sozoDocTitle">
+  <div class="sozo-doc2__inner">
+    <div class="sozo-doc2__head">
+      <h2 class="sozo-doc2__title" id="sozoDocTitle">Ditangani Langsung Oleh Dokter Berpengalaman</h2>
+      <p class="sozo-doc2__desc">Kenalan dulu dengan dokter komite Sozo. Pendidikan dan pengalamannya bisa kamu baca di profil masing-masing.</p>
+    </div>
+
+    <ul class="sozo-doc2__list">
+      <li class="sozo-doc2__item">
+        <div class="sozo-doc2__photo">
+          <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/07/dr-eli.webp" alt="dr. Elisabeth Ryan, Sp.D.V.E" width="1024" height="1024" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <h3 class="sozo-doc2__name"><a href="https://sozoskinclinic.com/tim-dokter-sozo-skin/elisabeth-ryan/">dr. Elisabeth Ryan, Sp.D.V.E</a></h3>
+          <p class="sozo-doc2__role">Dermatologi &amp; Estetika</p>
+          <p class="sozo-doc2__skill">Keahlian: Trikoskopi, Bedah Kulit &amp; Estetika</p>
+          <p class="sozo-doc2__str">STR UI00001652595312</p>
+        </div>
+      </li>
+      <li class="sozo-doc2__item">
+        <div class="sozo-doc2__photo">
+          <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/07/dr.-Gesha-Kautzar-Putri-M.Biomed-AAM.webp" alt="dr. Gesha Kautzar Putri, M.Biomed (AAM)" width="1024" height="1024" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <h3 class="sozo-doc2__name"><a href="https://sozoskinclinic.com/tim-dokter-sozo-skin/gesha-kautzar-putri/">dr. Gesha Kautzar P, M.Biomed</a></h3>
+          <p class="sozo-doc2__role">Anti-Aging &amp; Estetika</p>
+          <p class="sozo-doc2__skill">Keahlian: Threadlift &amp; Laser</p>
+          <p class="sozo-doc2__str">STR KT00000123255767</p>
+        </div>
+      </li>
+      <li class="sozo-doc2__item">
+        <div class="sozo-doc2__photo">
+          <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/07/dr.-Audi-Sugiharto-Sp.D.V.E.webp" alt="dr. Audi Sugiharto, Sp.D.V.E" width="1024" height="1024" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <h3 class="sozo-doc2__name"><a href="https://sozoskinclinic.com/tim-dokter-sozo-skin/audi-sugiharto/">dr. Audi Sugiharto, Sp.D.V.E</a></h3>
+          <p class="sozo-doc2__role">Dermatologi &amp; Estetika</p>
+          <p class="sozo-doc2__skill">Keahlian: Bedah Kulit &amp; Bedah Kecantikan</p>
+          <p class="sozo-doc2__str">STR VP00000073538568</p>
+        </div>
+      </li>
+    </ul>
+
+    <a class="sozo-doc2__more" href="https://sozoskinclinic.com/tim-dokter-sozo-skin/">Lihat Semua Dokter</a>
+  </div>
+</section>
+
+</body>
+</html>

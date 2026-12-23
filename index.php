@@ -712,6 +712,40 @@ if (!function_exists('sozo_homepage_shortcode')) {
         object-position: center 30% !important;
     }
 
+    .sozo-hero-v2a .v2a-slide--cimahi {
+        background: linear-gradient(90deg, #0075FF 0%, #0038D8 28%, #0012AA 52%, #0058D0 74%, #00AEE0 100%) !important;
+    }
+
+    @media (max-width: 440px) {
+        /* Naikkan sedikit gambar supaya tanggal tidak tertutup titik slider */
+        .sozo-hero-v2a .v2a-slide--cimahi .v2a-banner-img {
+            object-position: center 62% !important;
+        }
+    }
+
+    /* Tablet: slide lebih tinggi dari rasio gambar, jadi tampilkan utuh menempel di bawah */
+    @media (min-width: 769px) and (max-width: 1100px) {
+        /* Latar = 2% baris teratas gambar yang ditarik, supaya warna sambungan sama persis */
+        .sozo-hero-v2a .v2a-slide--cimahi {
+            background: url("https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/grand-opening-cimahi-scaled.webp") center top / 100% 5000% no-repeat #0012AA !important;
+        }
+
+        .sozo-hero-v2a .v2a-banner-img--cimahi {
+            top: auto !important;
+            height: auto !important;
+            aspect-ratio: 2560 / 1097 !important;
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 3%) !important;
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 3%) !important;
+        }
+    }
+
+    @media (min-width: 769px) {
+        /* Crop condong ke atas supaya kepala model tidak terpotong di layar lebar */
+        .sozo-hero-v2a .v2a-banner-img--cimahi {
+            object-position: center 15% !important;
+        }
+    }
+
     @media (min-width: 769px) {
         .sozo-hero-v2a .v2a-slide--promo-grid {
             background: radial-gradient(ellipse 85% 90% at 50% 45%, #731331 0%, #5B0C21 58%, #470818 100%) !important;
@@ -1184,11 +1218,249 @@ if (!function_exists('sozo_homepage_shortcode')) {
             font-size: 9px !important;
         }
     }
+
+    /* ============================================================
+       SLIDE KOREAN LHALA PEEL (latar cerah, teks dari HTML)
+       ============================================================ */
+    .sozo-hero-v2a .v2a-slide--lhala {
+        display: flex !important;
+        align-items: center !important;
+        padding: 50px 0 74px 0 !important;
+        background: #F4F8FA !important;
+    }
+
+    .sozo-hero-v2a .v2a-lhala__media {
+        position: absolute !important;
+        inset: 0 !important;
+        z-index: 0 !important;
+        display: block !important;
+        pointer-events: none !important;
+    }
+
+    .sozo-hero-v2a .v2a-lhala__img {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none !important;
+        object-fit: cover !important;
+        object-position: right 30% !important;
+    }
+
+    .sozo-hero-v2a .v2a-lhala__content {
+        max-width: 560px !important;
+        text-align: left !important;
+    }
+
+    .sozo-hero-v2a .v2a-lhala__logo {
+        display: block !important;
+        width: auto !important;
+        height: 30px !important;
+        max-width: none !important;
+        margin: 0 0 22px -4px !important;
+    }
+
+    .sozo-hero-v2a .v2a-lhala__title {
+        margin: 0 0 14px 0 !important;
+        padding: 0 !important;
+        font-family: var(--font-family-primary) !important;
+        font-size: clamp(34px, 3.9vw, 56px) !important;
+        font-weight: 700 !important;
+        line-height: 1.12 !important;
+        letter-spacing: -0.02em !important;
+        color: var(--color-brand-primary) !important;
+        text-wrap: balance;
+    }
+
+    .sozo-hero-v2a .v2a-lhala__desc {
+        margin: 0 0 26px 0 !important;
+        padding: 0 !important;
+        max-width: 500px !important;
+        font-family: var(--font-family-primary) !important;
+        font-size: 17px !important;
+        font-weight: 400 !important;
+        line-height: 1.6 !important;
+        color: #475569 !important;
+        text-wrap: balance;
+    }
+
+    .sozo-hero-v2a .v2a-lhala__price {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: baseline !important;
+        column-gap: 14px !important;
+        margin: 0 0 26px 0 !important;
+        padding: 0 !important;
+        font-family: var(--font-family-primary) !important;
+        color: var(--color-brand-primary) !important;
+    }
+
+    .sozo-hero-v2a .v2a-lhala__from {
+        flex: 0 0 100% !important;
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        line-height: 1.4 !important;
+    }
+
+    .sozo-hero-v2a .v2a-lhala__now {
+        font-size: clamp(46px, 5vw, 72px) !important;
+        font-weight: 700 !important;
+        line-height: 1.05 !important;
+        letter-spacing: -0.03em !important;
+    }
+
+    .sozo-hero-v2a .v2a-lhala__now sup {
+        position: relative !important;
+        top: -0.1em !important;
+        margin-left: 2px !important;
+        font-size: 0.42em !important;
+        font-weight: 600 !important;
+        line-height: 0 !important;
+        vertical-align: super !important;
+    }
+
+    .sozo-hero-v2a .v2a-lhala__old {
+        font-size: clamp(18px, 1.7vw, 24px) !important;
+        font-weight: 500 !important;
+        color: #64748B !important;
+        text-decoration: line-through !important;
+    }
+
+    .sozo-hero-v2a .v2a-lhala__btn,
+    .sozo-hero-v2a .v2a-lhala__btn:visited {
+        background-color: var(--color-brand-primary) !important;
+        color: var(--color-white) !important;
+    }
+
+    .sozo-hero-v2a .v2a-lhala__btn:hover {
+        background-color: #2A33A3 !important;
+        color: var(--color-white) !important;
+    }
+
+    .sozo-hero-v2a .v2a-lhala__btn:focus-visible {
+        outline: 2px solid var(--color-brand-primary) !important;
+        outline-offset: 3px !important;
+    }
+
+    .sozo-hero-v2a .v2a-lhala__note {
+        margin: 12px 0 0 0 !important;
+        padding: 0 !important;
+        font-family: var(--font-family-primary) !important;
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+        color: #64748B !important;
+    }
+
+    @media (min-width: 769px) and (max-width: 1420px) {
+        .sozo-hero-v2a .v2a-slide--lhala .v2a-inner {
+            padding-inline: 44px !important;
+        }
+    }
+
+    /* Layar lebar: foto rata kanan selebar rasio aslinya (680px tinggi) supaya botol tidak terpotong */
+    @media (min-width: 1588px) {
+        .sozo-hero-v2a .v2a-lhala__media {
+            left: auto !important;
+            width: 1587px !important;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%) !important;
+            mask-image: linear-gradient(to right, transparent 0%, #000 18%) !important;
+        }
+    }
+
+    /* Tablet: kolom teks dipersempit supaya tidak menyentuh botol */
+    @media (max-width: 1100px) {
+        .sozo-hero-v2a .v2a-lhala__content {
+            max-width: 36vw !important;
+        }
+
+        .sozo-hero-v2a .v2a-lhala__desc {
+            font-size: 15px !important;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .sozo-hero-v2a .v2a-slide--lhala {
+            padding: 0 !important;
+        }
+
+        .sozo-hero-v2a .v2a-slide--lhala .v2a-inner {
+            padding: 14px 0 44px 0 !important;
+        }
+
+        .sozo-hero-v2a .v2a-lhala__logo {
+            height: 18px !important;
+            margin: 0 0 10px -2px !important;
+        }
+
+        .sozo-hero-v2a .v2a-lhala__title {
+            margin-bottom: 8px !important;
+            font-size: clamp(21px, 6vw, 30px) !important;
+        }
+
+        .sozo-hero-v2a .v2a-lhala__desc {
+            margin-bottom: 14px !important;
+            font-size: clamp(12px, 3.2vw, 14px) !important;
+            line-height: 1.5 !important;
+        }
+
+        .sozo-hero-v2a .v2a-lhala__price {
+            column-gap: 8px !important;
+            margin-bottom: 14px !important;
+        }
+
+        .sozo-hero-v2a .v2a-lhala__from {
+            font-size: 12px !important;
+        }
+
+        .sozo-hero-v2a .v2a-lhala__now {
+            font-size: clamp(33px, 9.6vw, 46px) !important;
+        }
+
+        .sozo-hero-v2a .v2a-lhala__old {
+            font-size: 14px !important;
+        }
+
+        .sozo-hero-v2a .v2a-lhala__btn {
+            height: 36px !important;
+            min-height: 36px !important;
+            padding: 0 16px !important;
+            font-size: 12px !important;
+        }
+
+        .sozo-hero-v2a .v2a-lhala__note {
+            margin-top: 8px !important;
+            font-size: 11px !important;
+        }
+    }
+
+    /* HP: foto 1:1, teks di separuh kiri */
+    @media (max-width: 600px) {
+        .sozo-hero-v2a .v2a-lhala__content {
+            max-width: 49% !important;
+        }
+
+        .sozo-hero-v2a .v2a-lhala__img {
+            object-position: right 20% !important;
+        }
+    }
+
+    @media (max-width: 380px) {
+        .sozo-hero-v2a .v2a-lhala__price {
+            column-gap: 5px !important;
+        }
+
+        .sozo-hero-v2a .v2a-lhala__now {
+            font-size: 31px !important;
+        }
+
+        .sozo-hero-v2a .v2a-lhala__old {
+            font-size: 12px !important;
+        }
+    }
 </style>
 
 <section class="sozo-hero-v2a" id="sozoHeroV2A">
 
-    <!-- Full-Width Carousel Stage (3 Slide) -->
+    <!-- Full-Width Carousel Stage (5 Slide) -->
     <div class="v2a-stage" role="region" aria-label="Promo dan Layanan Unggulan Sozo Skin Clinic">
         <div class="v2a-track" id="v2aTrack">
 
@@ -1265,7 +1537,69 @@ if (!function_exists('sozo_homepage_shortcode')) {
                 </div>
             </div>
 
-            <!-- SLIDE 2: Promo New Customer Mulai 199RB (Desktop 21:9 + Mobile 1:1 via <picture>) -->
+            <!-- SLIDE 2: Korean LHALA Peel (foto polos via <picture>, teks & harga dari HTML) -->
+            <div class="v2a-slide v2a-slide--lhala">
+                <picture class="v2a-lhala__media">
+                    <source media="(max-width: 600px)"
+                            srcset="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/lhalapeel-mobile.webp">
+                    <img class="v2a-lhala__img"
+                         src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/lhalapeel-desktop-scaled.webp"
+                         alt="Korean LHALA Peel di Sozo Skin Clinic"
+                         width="2560"
+                         height="1097"
+                         decoding="async"
+                         loading="lazy">
+                </picture>
+
+                <div class="v2a-inner">
+                    <div class="v2a-lhala__content">
+                        <img class="v2a-lhala__logo"
+                             src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/06/LOGO_SOZO-SKIN-WEB.webp"
+                             alt="Sozo Skin Clinic"
+                             width="500"
+                             height="110"
+                             decoding="async"
+                             loading="lazy">
+                        <h2 class="v2a-lhala__title">Korean LHALA Peel</h2>
+                        <p class="v2a-lhala__desc">Kusamnya terangkat, untuk wajah tampak lebih cerah</p>
+
+                        <p class="v2a-lhala__price">
+                            <span class="v2a-lhala__from">Mulai dari</span>
+                            <span class="v2a-lhala__now">299RB<sup>*</sup></span>
+                            <del class="v2a-lhala__old">789RB</del>
+                        </p>
+
+                        <a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20General%20di%20Sozo%20%5Bsrc%3AORG-General%5D" target="_blank" rel="noopener noreferrer" data-wa-src="organic" class="v2a-btn v2a-lhala__btn">
+                            <span>Booking Sekarang</span>
+                            <svg class="v2a-btn__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14"></path>
+                                <path d="m12 5 7 7-7 7"></path>
+                            </svg>
+                        </a>
+
+                        <p class="v2a-lhala__note">*S&amp;K berlaku</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: Grand Opening Cimahi, s.d. 4 Januari 2027 (Desktop 21:9 + Mobile 1:1 via <picture>) -->
+            <div class="v2a-slide v2a-slide--banner v2a-slide--cimahi">
+                <a href="https://sozoskinclinic.com/lokasi/sozo-cimahi/" class="v2a-banner-link" aria-label="Promo Grand Opening Sozo Skin Clinic Cimahi">
+                    <picture class="v2a-banner-picture">
+                        <source media="(max-width: 768px)"
+                                srcset="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/cimahi-mobila.webp">
+                        <img class="v2a-banner-img v2a-banner-img--cimahi"
+                             src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/grand-opening-cimahi-scaled.webp"
+                             alt="Grand Opening Sozo Skin Clinic Cimahi Diskon s.d. 80% Khusus Customer Baru, Mulai 149RB, 22 Desember 2026 - 4 Januari 2027"
+                             width="2560"
+                             height="1097"
+                             decoding="async"
+                             loading="lazy">
+                    </picture>
+                </a>
+            </div>
+
+            <!-- SLIDE 4: Promo New Customer Mulai 199RB (Desktop 21:9 + Mobile 1:1 via <picture>) -->
             <div class="v2a-slide v2a-slide--banner v2a-slide--promo-grid">
                 <a href="#sozoPromoSection" class="v2a-banner-link" aria-label="Promo New Customer Mulai 199RB Sozo Skin Clinic">
                     <picture class="v2a-banner-picture">
@@ -1282,7 +1616,7 @@ if (!function_exists('sozo_homepage_shortcode')) {
                 </a>
             </div>
 
-            <!-- SLIDE 3: Tebus Murah Produk (Desktop 21:9 + Mobile 1:1 via <picture>) -->
+            <!-- SLIDE 5: Tebus Murah Produk (Desktop 21:9 + Mobile 1:1 via <picture>) -->
             <div class="v2a-slide v2a-slide--banner">
                 <a href="#sozoPromoSection" class="v2a-banner-link" aria-label="Promo Tebus Murah Produk Skincare Dokter Sozo Skin Clinic">
                     <picture class="v2a-banner-picture">
@@ -1310,8 +1644,10 @@ if (!function_exists('sozo_homepage_shortcode')) {
 
         <div class="v2a-dots" id="v2aDots" role="tablist" aria-label="Navigasi Slide Hero">
             <button type="button" class="v2a-dot is-active" data-slide="0" aria-label="Slide 1: Year End Glow" aria-selected="true"></button>
-            <button type="button" class="v2a-dot" data-slide="1" aria-label="Slide 2: Promo New Customer Mulai 199RB" aria-selected="false"></button>
-            <button type="button" class="v2a-dot" data-slide="2" aria-label="Slide 3: Tebus Murah Produk" aria-selected="false"></button>
+            <button type="button" class="v2a-dot" data-slide="1" aria-label="Slide 2: Korean LHALA Peel" aria-selected="false"></button>
+            <button type="button" class="v2a-dot" data-slide="2" aria-label="Slide 3: Grand Opening Sozo Cimahi" aria-selected="false"></button>
+            <button type="button" class="v2a-dot" data-slide="3" aria-label="Slide 4: Promo New Customer Mulai 199RB" aria-selected="false"></button>
+            <button type="button" class="v2a-dot" data-slide="4" aria-label="Slide 5: Tebus Murah Produk" aria-selected="false"></button>
         </div>
     </div>
 
@@ -3076,6 +3412,27 @@ if (!function_exists('sozo_homepage_shortcode')) {
     fill: #1A2080 !important;
   }
 
+  .sozo-location-wrapper .sozo-badge-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    column-gap: 6px !important;
+  }
+
+  .sozo-location-wrapper .sozo-new-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    color: #FFFFFF !important;
+    background: #1A2080 !important;
+    padding: 4px 10px !important;
+    border-radius: 50px !important;
+    margin: 0 0 8px 0 !important;
+  }
+
   .sozo-location-wrapper .sozo-card-content h3 {
     color: #1A2080 !important;
     font-size: 16px !important;
@@ -3364,6 +3721,11 @@ if (!function_exists('sozo_homepage_shortcode')) {
     .sozo-location-wrapper .sozo-region-badge {
       display: none !important;
     }
+    .sozo-location-wrapper .sozo-new-badge {
+      font-size: 10.5px !important;
+      padding: 3px 9px !important;
+      margin-bottom: 6px !important;
+    }
     .sozo-location-wrapper .sozo-card-content h3 {
       font-size: 14px !important;
       margin: 0 0 4px 0 !important;
@@ -3544,12 +3906,13 @@ if (!function_exists('sozo_homepage_shortcode')) {
     });
   }
 
+  // isNew: label "Cabang Baru". promoEnd: teks promo hilang otomatis lewat waktu ini (WIB).
   const clinicsData = [
+    {"name": "Sozo Skin Clinic - Citra Raya", "province": "Banten", "url": "https://sozoskinclinic.com/lokasi/sozo-citra-raya/", "address": "Ruko Citra Raya Blok L1 Nomor 12R, Jl. Citra Raya Boulevard, Kel. Cikupa, Kec. Cikupa, Kabupaten Tangerang, Banten 15710", "image": "https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-citra-raya-1.webp", "isNew": true, "promoText": "Diskon s.d. 80%", "promoEnd": "2026-12-29T23:59:59+07:00", "waBranch": "Sozo Skin Clinic Citra Raya"},
+    {"name": "Sozo Skin Clinic - Cimahi", "province": "Jawa Barat", "url": "https://sozoskinclinic.com/lokasi/sozo-cimahi/", "address": "Jl. Jend. H. Amir Machmud (Jl. Raya Barat) No. 749 C, Kel. Padasuka, Kec. Cimahi Tengah, Cimahi, Jawa Barat 40526", "image": "https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-cimahi-1.webp", "isNew": true, "promoText": "Diskon s.d. 80%", "promoEnd": "2027-01-04T23:59:59+07:00", "waBranch": "Sozo Skin Clinic Cimahi"},
     {"name": "Sozo Skin Clinic - Arteri Pondok Indah", "province": "DKI Jakarta", "url": "https://sozoskinclinic.com/lokasi/sozo-arteri-pondok-indah/", "address": "Jl. Iskandar Muda No.68A, RT.3/RW.2, Kec. Kby. Lama, Jakarta Selatan, DKI Jakarta 12240", "image": "https://asset.sozoskinclinic.com/wp-content/uploads/2026/10/sozo-skin-arteri-depan.webp"},
     {"name": "Sozo Skin Clinic - Kelapa Gading Boulevard", "province": "DKI Jakarta", "url": "https://sozoskinclinic.com/lokasi/sozo-kelapa-gading-boulevard/", "address": "Jl. Boulevard Raya Blok H4 No. 6, RT.1/RW.2, Kelapa Gading Timur, Jakarta Utara, DKI Jakarta 14240", "image": "https://asset.sozoskinclinic.com/wp-content/uploads/2026/11/sozo-skin-clinic-kelapa-gading-boulevard-1.webp"},
-    {"name": "Sozo Skin Clinic - Balikpapan", "province": "Kalimantan Timur", "url": "https://sozoskinclinic.com/lokasi/sozo-balikpapan-ruhui-rahayu/", "address": "Jl. Ruhui Rahayu Ring Road No. 1, Sepinggan, Kec. Balikpapan Selatan, Kota Balikpapan, Kalimantan Timur 76115", "image": "https://asset.sozoskinclinic.com/wp-content/uploads/2026/10/sozo-skin-clinic-balikpapan-depan.webp"},
     {"name": "Sozo Skin Clinic - Bali", "province": "Bali", "url": "https://sozoskinclinic.com/lokasi/sozo-bali-renon/", "address": "Jl. Raya Puputan No.190 A, Renon, Denpasar Selatan, Kota Denpasar, Bali 80226", "image": "https://asset.sozoskinclinic.com/wp-content/uploads/2026/10/sozo-skin-clinic-bali-depan.webp"},
-    {"name": "Sozo Skin Clinic - Serang", "province": "Banten", "url": "https://sozoskinclinic.com/lokasi/sozo-serang/", "address": "Jl. Jenderal Ahmad Yani No. 160, Sumurpecung, Kec. Serang, Kota Serang, Banten 42118", "image": "https://asset.sozoskinclinic.com/wp-content/uploads/2026/11/sozo-skin-clinic-serang-1.webp"},
     {"name": "Sozo Skin Clinic - Surabaya Bukit Darmo", "province": "Jawa Timur", "url": "https://sozoskinclinic.com/lokasi/sozo-surabaya-bukit-darmo/", "address": "Office Park, Jl. Mayjend. Jonosewojo, Pradahkalikendal, Kec. Dukuhpakis, Kota Surabaya, Jawa Timur 60225", "image": "https://asset.sozoskinclinic.com/wp-content/uploads/2026/11/sozo-skin-clinic-surabaya-bukit-darmo-1.webp"}
   ];
 
@@ -3578,7 +3941,13 @@ if (!function_exists('sozo_homepage_shortcode')) {
     visibleClinics.forEach(clinic => {
       const searchQuery = encodeURIComponent(clinic.name + ", " + clinic.address);
       const mapRedirectUrl = `https://www.google.com/maps/search/?api=1&query=${searchQuery}`;
-      const waLink = `https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20General%20di%20Sozo%20%5Bsrc%3AORG-General%5D`;
+      const waLink = clinic.waBranch
+        ? `https://api.whatsapp.com/send?phone=6285175225664&text=${encodeURIComponent(`Halo, saya mau booking promo treatment di ${clinic.waBranch} [src:ORG-General]`)}`
+        : `https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20General%20di%20Sozo%20%5Bsrc%3AORG-General%5D`;
+      const promoActive = clinic.promoText && Date.now() <= Date.parse(clinic.promoEnd);
+      const newBadge = clinic.isNew
+        ? `<span class="sozo-new-badge">Cabang Baru${promoActive ? ` · ${clinic.promoText}` : ""}</span>`
+        : "";
 
       const card = document.createElement("article");
       card.className = "sozo-map-card";
@@ -3587,10 +3956,13 @@ if (!function_exists('sozo_homepage_shortcode')) {
           <img src="${clinic.image}" alt="Tampak depan ${clinic.name}" loading="lazy" decoding="async" width="400" height="400">
         </div>
         <div class="sozo-card-content">
-          <span class="sozo-region-badge">
-            <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></svg>
-            ${clinic.province}
-          </span>
+          <div class="sozo-badge-row">
+            <span class="sozo-region-badge">
+              <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></svg>
+              ${clinic.province}
+            </span>
+            ${newBadge}
+          </div>
           <h3><a href="${clinic.url}" class="sozo-branch-link">${clinic.name}</a></h3>
           <p class="sozo-address">${clinic.address}</p>
           <div class="sozo-action-buttons">
@@ -4380,929 +4752,688 @@ if (!function_exists('sozo_homepage_shortcode')) {
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+<!-- ==================== SECTION DOKTER ==================== -->
 <style>
-/* ── Base Section ───────────────────────────────────── */
-.sz-doctor-wrapper {
-  width: 100% !important;
-  background: #FFFFFF !important;
-  padding: 60px 20px !important;
-  box-sizing: border-box !important;
-  font-family: 'Poppins', 'Inter', sans-serif !important;
-}
-
-.sz-doctor-section {
-  max-width: 1200px !important;
-  margin: 0 auto !important;
-  box-sizing: border-box !important;
-}
-
-.sz-doctor-wrapper *,
-.sz-doctor-wrapper *::before,
-.sz-doctor-wrapper *::after {
-  box-sizing: border-box !important;
-}
-
-/* ── Layout Grid 2 Kolom (Kiri: Teks, Kanan: Slider) ── */
-.sz-doctor-section .sz-layout {
-  display: grid !important;
-  grid-template-columns: 340px 1fr !important;
-  align-items: center !important;
-  gap: 48px !important;
-  position: relative !important;
-}
-
-/* ── Kolom Kiri: Info & Tombol ──────────────────────── */
-.sz-doctor-section .sz-info {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: flex-start !important;
-}
-
-.sz-doctor-section .sz-badge {
-  display: inline-block !important;
-  background: #ffffff !important;
-  color: #1A2080 !important;
-  border: 1px solid #E2E8F0 !important;
-  font-size: 13px !important;
-  font-weight: 700 !important;
-  padding: 6px 16px !important;
-  border-radius: 999px !important;
-  margin-bottom: 16px !important;
-  letter-spacing: 0.02em !important;
-  box-shadow: 0 2px 6px rgba(26, 32, 128, 0.04) !important;
-}
-
-.sz-doctor-section .sz-title {
-  font-size: clamp(26px, 3.5vw, 36px) !important;
-  font-weight: 800 !important;
-  line-height: 1.25 !important;
-  color: #1A2080 !important;
-  letter-spacing: -0.5px !important;
-  margin: 0 0 16px 0 !important;
-}
-
-.sz-doctor-section .sz-desc {
-  font-size: 15px !important;
-  line-height: 1.6 !important;
-  color: #475569 !important;
-  margin: 0 0 28px 0 !important;
-}
-
-.sz-doctor-section .sz-button {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 10px !important;
-  background: #1A2080 !important;
-  color: #ffffff !important;
-  font-size: 15px !important;
-  font-weight: 600 !important;
-  padding: 13px 30px !important;
-  border-radius: 50px !important;
-  text-decoration: none !important;
-  transition: all 0.3s ease !important;
-  box-shadow: 0 4px 15px rgba(26, 32, 128, 0.2) !important;
-  border: 2px solid #1A2080 !important;
-}
-
-.sz-doctor-section .sz-button svg {
-  width: 16px !important;
-  height: 16px !important;
-  fill: currentColor !important;
-  transition: transform 0.2s ease !important;
-}
-
-.sz-doctor-section .sz-button:hover {
-  background: transparent !important;
-  color: #1A2080 !important;
-  transform: translateY(-2px) !important;
-  box-shadow: 0 8px 20px rgba(26, 32, 128, 0.15) !important;
-}
-
-.sz-doctor-section .sz-button:hover svg {
-  transform: translateX(4px) !important;
-}
-
-/* ── Kolom Kanan: Slider Track ──────────────────────── */
-.sz-doctor-section .sz-slider-outer {
-  position: relative !important;
-  width: 100% !important;
-  min-width: 0 !important;
-}
-
-.sz-doctor-section .sz-slider-track {
-  display: flex !important;
-  gap: 20px !important;
-  overflow-x: auto !important;
-  scroll-behavior: smooth !important;
-  scroll-snap-type: x mandatory !important;
-  padding: 12px 6px 20px !important;
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
-  -webkit-overflow-scrolling: touch !important;
-}
-
-.sz-doctor-section .sz-slider-track::-webkit-scrollbar {
-  display: none !important;
-}
-
-/* ── Doctor Card (Format Lengkap) ───────────────────── */
-.sz-doctor-section .sz-doctor-card {
-  flex: 0 0 280px !important;
-  background: #ffffff !important;
-  border-radius: 18px !important;
-  overflow: hidden !important;
-  text-decoration: none !important;
-  color: inherit !important;
-  box-shadow: 0 8px 20px -4px rgba(26, 32, 128, 0.08) !important;
-  border: 1px solid #E2E8F0 !important;
-  scroll-snap-align: start !important;
-  transition: all 0.3s ease !important;
-  display: flex !important;
-  flex-direction: column !important;
-}
-
-.sz-doctor-section .sz-doctor-card:hover {
-  transform: translateY(-5px) !important;
-  border-color: #93C5FD !important;
-  box-shadow: 0 15px 25px -5px rgba(26, 32, 128, 0.15) !important;
-}
-
-.sz-doctor-section .sz-photo-box {
-  width: 100% !important;
-  aspect-ratio: 4 / 4.6 !important;
-  background: #f8fafc !important;
-  overflow: hidden !important;
-}
-
-.sz-doctor-section .sz-photo {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: center 20% !important;
-  display: block !important;
-  margin: 0 !important;
-  transition: transform 0.6s ease !important;
-}
-
-.sz-doctor-section .sz-doctor-card:hover .sz-photo {
-  transform: scale(1.05) !important;
-}
-
-.sz-doctor-section .sz-photo--head-up {
-  object-position: center 8% !important;
-}
-
-.sz-doctor-section .sz-card-body {
-  padding: 16px 14px 18px !important;
-  text-align: left !important;
-  display: flex !important;
-  flex-direction: column !important;
-  flex-grow: 1 !important;
-}
-
-.sz-doctor-section .sz-name {
-  font-size: 14.5px !important;
-  font-weight: 700 !important;
-  color: #0F172A !important;
-  margin: 0 0 4px 0 !important;
-  line-height: 1.35 !important;
-  transition: color 0.2s ease !important;
-}
-
-.sz-doctor-section .sz-doctor-card:hover .sz-name {
-  color: #1A2080 !important;
-}
-
-.sz-doctor-section .sz-role {
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  color: #2563EB !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.5px !important;
-  margin: 0 0 12px 0 !important;
-  line-height: 1.4 !important;
-}
-
-/* ── Meta (STR & Keahlian: Font & Fixed Height agar Selalu Sejajar) ── */
-.sz-doctor-section .sz-meta {
-  font-size: 11px !important;
-  color: #64748B !important;
-  line-height: 1.4 !important;
-  border-top: 1px dashed #E2E8F0 !important;
-  padding-top: 10px !important;
-  margin-top: auto !important;
-}
-
-.sz-doctor-section .sz-meta span {
-  display: block !important;
-  margin-bottom: 4px !important;
-}
-
-.sz-doctor-section .sz-meta span:last-child {
-  margin-bottom: 0 !important;
-  min-height: 32px !important;
-  display: flex !important;
-  align-items: flex-start !important;
-  flex-wrap: wrap !important;
-}
-
-.sz-doctor-section .sz-meta strong {
-  color: #334155 !important;
-  font-weight: 600 !important;
-}
-
-.sz-doctor-section .str-number {
-  font-family: 'Inter', monospace !important;
-  color: #1A2080 !important;
-  background-color: #FAF8F5 !important;
-  border: 1px solid #E9DFD5 !important;
-  padding: 2px 5px !important;
-  border-radius: 4px !important;
-  font-size: 10.5px !important;
-  letter-spacing: 0.3px !important;
-}
-
-/* ── Nav Arrow Buttons (Style Bulat Seperti Section Lokasi) ── */
-.sz-doctor-section .sz-nav-arrow {
-  position: absolute !important;
-  top: 50% !important;
-  transform: translateY(-50%) !important;
-  width: 40px !important;
-  height: 40px !important;
-  border-radius: 50% !important;
-  background: rgba(255, 255, 255, 0.95) !important;
-  backdrop-filter: blur(4px) !important;
-  border: 1px solid rgba(0, 0, 0, 0.08) !important;
-  color: #1A2080 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  cursor: pointer !important;
-  z-index: 10 !important;
-  transition: all 0.3s ease !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12) !important;
-  padding: 0 !important;
-  font-size: 15px !important;
-}
-
-.sz-doctor-section .sz-nav-arrow:hover {
-  background: #1A2080 !important;
-  color: #ffffff !important;
-}
-
-.sz-doctor-section .sz-nav-arrow.sz-prev {
-  left: -20px !important;
-}
-
-.sz-doctor-section .sz-nav-arrow.sz-next {
-  right: -20px !important;
-}
-
-/* ── Responsive Tablet ──────────────────────────────── */
-@media (max-width: 992px) {
-  .sz-doctor-wrapper {
-    padding: 50px 20px !important;
+  .sozo-doc2,
+  .sozo-doc2 * {
+    box-sizing: border-box !important;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   }
 
-  .sz-doctor-section .sz-layout {
-    grid-template-columns: 1fr !important;
-    gap: 32px !important;
+  .sozo-doc2 {
+    --doc-navy: #1A2080;
+    --doc-text: #555550;
+    width: 100% !important;
+    padding: 80px 32px !important;
+    background: #FFFFFF !important;
+    color: var(--doc-text) !important;
   }
 
-  .sz-doctor-section .sz-info {
-    text-align: center !important;
+  .sozo-doc2__inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-areas:
+      "head more"
+      "list list" !important;
+    align-items: end !important;
+    column-gap: 40px !important;
+    row-gap: 36px !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+  }
+
+  .sozo-doc2__head {
+    grid-area: head !important;
+  }
+
+  .sozo-doc2__title {
+    margin: 0 0 12px 0 !important;
+    padding: 0 !important;
+    max-width: 20ch !important;
+    font-size: clamp(26px, 2.6vw, 34px) !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+    text-align: left !important;
+    text-transform: none !important;
+    color: var(--doc-navy) !important;
+    text-wrap: balance;
+  }
+
+  .sozo-doc2__desc {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 52ch !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    line-height: 1.65 !important;
+    text-align: left !important;
+    color: var(--doc-text) !important;
+    text-wrap: pretty;
+  }
+
+  .sozo-doc2__more {
+    grid-area: more !important;
+    display: inline-flex !important;
     align-items: center !important;
+    justify-content: center !important;
+    min-height: 48px !important;
+    padding: 0 26px !important;
+    border: 1.5px solid var(--doc-navy) !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    color: var(--doc-navy) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    transition: background-color 0.2s ease, color 0.2s ease !important;
   }
 
-  .sz-doctor-section .sz-title {
-    font-size: 26px !important;
+  .sozo-doc2__more:hover {
+    background: var(--doc-navy) !important;
+    color: #FFFFFF !important;
   }
 
-  .sz-doctor-section .sz-nav-arrow {
-    display: none !important;
+  .sozo-doc2__list {
+    grid-area: list !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 32px !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
-  .sz-doctor-section .sz-slider-track {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-  }
-}
-
-/* ── Responsive Mobile ──────────────────────────────── */
-@media (max-width: 540px) {
-  .sz-doctor-wrapper {
-    padding: 40px 16px !important;
+  .sozo-doc2__item {
+    position: relative !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
   }
 
-  .sz-doctor-section .sz-title {
-    font-size: 22px !important;
+  .sozo-doc2__photo {
+    aspect-ratio: 1 / 1 !important;
+    margin: 0 0 20px 0 !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    background: #E9E8F0 !important;
   }
 
-  .sz-doctor-section .sz-desc {
+  .sozo-doc2__photo img {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+  }
+
+  .sozo-doc2__name {
+    margin: 0 0 2px 0 !important;
+    padding: 0 !important;
+    font-size: 19px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    letter-spacing: -0.01em !important;
+    text-align: left !important;
+    text-transform: none !important;
+    color: var(--doc-navy) !important;
+  }
+
+  .sozo-doc2__name a {
+    color: inherit !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    text-decoration: none !important;
+  }
+
+  /* Seluruh kartu bisa diketuk lewat satu link di nama */
+  .sozo-doc2__name a::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    border-radius: 16px !important;
+  }
+
+  .sozo-doc2__item:hover .sozo-doc2__name a {
+    text-decoration: underline !important;
+    text-decoration-thickness: 1.5px !important;
+    text-underline-offset: 4px !important;
+  }
+
+  .sozo-doc2__name a:focus-visible {
+    outline: none !important;
+  }
+
+  .sozo-doc2__name a:focus-visible::after,
+  .sozo-doc2__more:focus-visible {
+    outline: 2px solid var(--doc-navy) !important;
+    outline-offset: 4px !important;
+  }
+
+  .sozo-doc2__role,
+  .sozo-doc2__skill,
+  .sozo-doc2__str {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+    text-align: left !important;
+    color: var(--doc-text) !important;
+  }
+
+  .sozo-doc2__role {
+    font-weight: 500 !important;
+    color: #2B2B29 !important;
+  }
+
+  .sozo-doc2__skill {
+    margin-top: 10px !important;
+    text-wrap: pretty;
+  }
+
+  .sozo-doc2__str {
+    margin-top: 4px !important;
     font-size: 13px !important;
-    margin-bottom: 20px !important;
+    font-variant-numeric: tabular-nums !important;
+    color: #6B6B66 !important;
   }
 
-  .sz-doctor-section .sz-button {
-    font-size: 12.5px !important;
-    padding: 9px 20px !important;
-    border-radius: 24px !important;
+  @media (max-width: 1024px) {
+    .sozo-doc2__list {
+      gap: 20px !important;
+    }
+
+    .sozo-doc2__name {
+      font-size: 17px !important;
+    }
+
+    .sozo-doc2__role,
+    .sozo-doc2__skill {
+      font-size: 14px !important;
+    }
   }
 
-  .sz-doctor-section .sz-doctor-card {
-    flex: 0 0 240px !important;
-    border-radius: 14px !important;
-  }
+  @media (max-width: 768px) {
+    .sozo-doc2 {
+      padding: 28px 16px !important;
+    }
 
-  .sz-doctor-section .sz-card-body {
-    padding: 14px 12px 16px !important;
-  }
+    .sozo-doc2__inner {
+      grid-template-columns: minmax(0, 1fr) !important;
+      grid-template-areas:
+        "head"
+        "list"
+        "more" !important;
+      row-gap: 16px !important;
+    }
 
-  .sz-doctor-section .sz-name {
-    font-size: 13.5px !important;
-  }
+    .sozo-doc2__title {
+      margin-bottom: 8px !important;
+      max-width: none !important;
+      font-size: 22px !important;
+    }
 
-  .sz-doctor-section .sz-meta {
-    font-size: 10.5px !important;
-  }
+    .sozo-doc2__desc {
+      font-size: 14px !important;
+      line-height: 1.6 !important;
+    }
 
-  .sz-doctor-section .str-number {
-    font-size: 9.5px !important;
+    /* Slider geser: kartu berikutnya sengaja mengintip di tepi kanan */
+    .sozo-doc2__list {
+      display: flex !important;
+      gap: 14px !important;
+      margin: 0 -16px !important;
+      padding: 0 16px !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      scroll-snap-type: x mandatory !important;
+      scroll-padding-left: 16px !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+    }
+
+    .sozo-doc2__list::-webkit-scrollbar {
+      display: none !important;
+    }
+
+    .sozo-doc2__item {
+      flex: 0 0 72% !important;
+      max-width: 300px !important;
+      scroll-snap-align: start !important;
+    }
+
+    .sozo-doc2__photo {
+      margin-bottom: 14px !important;
+      border-radius: 14px !important;
+    }
+
+    .sozo-doc2__name {
+      font-size: 16px !important;
+    }
+
+    .sozo-doc2__name a:focus-visible::after {
+      outline-offset: -2px !important;
+    }
+
+    .sozo-doc2__skill {
+      margin-top: 6px !important;
+    }
+
+    .sozo-doc2__str {
+      margin-top: 4px !important;
+      font-size: 12.5px !important;
+    }
+
+    .sozo-doc2__more {
+      margin-top: 4px !important;
+    }
   }
-}
 </style>
 
-<div class="sz-doctor-wrapper">
-  <section class="sz-doctor-section" aria-labelledby="sz-doctor-section-title">
-    <div class="sz-layout">
-      
-      <!-- Kolom Kiri -->
-      <div class="sz-info">
-        <span class="sz-badge">Dokter Ahli</span>
-        <h2 id="sz-doctor-section-title" class="sz-title">Ditangani Langsung Oleh Dokter Berpengalaman</h2>
-        <p class="sz-desc">Konsultasikan kondisi Anda bersama dokter spesialis dan profesional bersertifikasi resmi untuk mendapatkan solusi medis yang akurat.</p>
-        <a href="/tim-dokter-sozo-skin/" class="sz-button">
-          <span>Lihat Semua Dokter</span>
-          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
-
-      <!-- Kolom Kanan (Slider 3 Dokter) -->
-      <div class="sz-slider-outer">
-        <button type="button" class="sz-nav-arrow sz-prev" onclick="szSlideLeft()" aria-label="Slide sebelumnya">
-          <i class="fa-solid fa-chevron-left"></i>
-        </button>
-        
-        <div class="sz-slider-track" id="szDoctorSlider">
-          
-          <!-- Dokter 1 -->
-          <a href="/tim-dokter-sozo-skin/elisabeth-ryan/" class="sz-doctor-card">
-            <div class="sz-photo-box">
-              <img
-                class="sz-photo sz-photo--head-up"
-                src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/07/dr-eli.webp"
-                alt="dr. Elisabeth Ryan, Sp.D.V.E"
-                loading="lazy"
-                decoding="async"
-                width="400"
-                height="400"
-              />
-            </div>
-            <div class="sz-card-body">
-              <h3 class="sz-name">dr. Elisabeth Ryan, Sp.D.V.E</h3>
-              <span class="sz-role">Dermatologi &amp; Estetika</span>
-              <div class="sz-meta">
-                <span>STR: <strong class="str-number">UI00001652595312</strong></span>
-                <span>Keahlian:&nbsp;<strong>Trikoskopi, Bedah Kulit &amp; Estetika</strong></span>
-              </div>
-            </div>
-          </a>
-
-          <!-- Dokter 2 -->
-          <a href="/tim-dokter-sozo-skin/gesha-kautzar-putri/" class="sz-doctor-card">
-            <div class="sz-photo-box">
-              <img
-                class="sz-photo"
-                src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/07/dr.-Gesha-Kautzar-Putri-M.Biomed-AAM.webp"
-                alt="dr. Gesha Kautzar Putri, M.Biomed"
-                loading="lazy"
-                decoding="async"
-                width="400"
-                height="400"
-              />
-            </div>
-            <div class="sz-card-body">
-              <h3 class="sz-name">dr. Gesha Kautzar P, M.Biomed</h3>
-              <span class="sz-role">Anti-Aging &amp; Estetika</span>
-              <div class="sz-meta">
-                <span>STR: <strong class="str-number">KT00000123255767</strong></span>
-                <span>Keahlian:&nbsp;<strong>Threadlift &amp; Laser</strong></span>
-              </div>
-            </div>
-          </a>
-
-          <!-- Dokter 3 -->
-          <a href="/tim-dokter-sozo-skin/audi-sugiharto/" class="sz-doctor-card">
-            <div class="sz-photo-box">
-              <img
-                class="sz-photo"
-                src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/07/dr.-Audi-Sugiharto-Sp.D.V.E.webp"
-                alt="dr. Audi Sugiharto, Sp.D.V.E"
-                loading="lazy"
-                decoding="async"
-                width="400"
-                height="400"
-              />
-            </div>
-            <div class="sz-card-body">
-              <h3 class="sz-name">dr. Audi Sugiharto, Sp.D.V.E</h3>
-              <span class="sz-role">Dermatologi &amp; Estetika</span>
-              <div class="sz-meta">
-                <span>STR: <strong class="str-number">VP00000073538568</strong></span>
-                <span>Keahlian:&nbsp;<strong>Bedah Kulit &amp; Bedah Kecantikan</strong></span>
-              </div>
-            </div>
-          </a>
-
-        </div>
-        
-        <button type="button" class="sz-nav-arrow sz-next" onclick="szSlideRight()" aria-label="Slide berikutnya">
-          <i class="fa-solid fa-chevron-right"></i>
-        </button>
-      </div>
-
+<section class="sozo-doc2" aria-labelledby="sozoDocTitle">
+  <div class="sozo-doc2__inner">
+    <div class="sozo-doc2__head">
+      <h2 class="sozo-doc2__title" id="sozoDocTitle">Ditangani Langsung Oleh Dokter Berpengalaman</h2>
+      <p class="sozo-doc2__desc">Kenalan dulu dengan dokter komite Sozo. Pendidikan dan pengalamannya bisa kamu baca di profil masing-masing.</p>
     </div>
-  </section>
-</div>
 
-<script>
-  function szSlideLeft() {
-    const slider = document.getElementById('szDoctorSlider');
-    if (slider) slider.scrollBy({ left: -300, behavior: 'smooth' });
-  }
-  function szSlideRight() {
-    const slider = document.getElementById('szDoctorSlider');
-    if (slider) slider.scrollBy({ left: 300, behavior: 'smooth' });
-  }
-</script>
+    <ul class="sozo-doc2__list">
+      <li class="sozo-doc2__item">
+        <div class="sozo-doc2__photo">
+          <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/07/dr-eli.webp" alt="dr. Elisabeth Ryan, Sp.D.V.E" width="1024" height="1024" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <h3 class="sozo-doc2__name"><a href="https://sozoskinclinic.com/tim-dokter-sozo-skin/elisabeth-ryan/">dr. Elisabeth Ryan, Sp.D.V.E</a></h3>
+          <p class="sozo-doc2__role">Dermatologi &amp; Estetika</p>
+          <p class="sozo-doc2__skill">Keahlian: Trikoskopi, Bedah Kulit &amp; Estetika</p>
+          <p class="sozo-doc2__str">STR UI00001652595312</p>
+        </div>
+      </li>
+      <li class="sozo-doc2__item">
+        <div class="sozo-doc2__photo">
+          <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/07/dr.-Gesha-Kautzar-Putri-M.Biomed-AAM.webp" alt="dr. Gesha Kautzar Putri, M.Biomed (AAM)" width="1024" height="1024" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <h3 class="sozo-doc2__name"><a href="https://sozoskinclinic.com/tim-dokter-sozo-skin/gesha-kautzar-putri/">dr. Gesha Kautzar P, M.Biomed</a></h3>
+          <p class="sozo-doc2__role">Anti-Aging &amp; Estetika</p>
+          <p class="sozo-doc2__skill">Keahlian: Threadlift &amp; Laser</p>
+          <p class="sozo-doc2__str">STR KT00000123255767</p>
+        </div>
+      </li>
+      <li class="sozo-doc2__item">
+        <div class="sozo-doc2__photo">
+          <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/07/dr.-Audi-Sugiharto-Sp.D.V.E.webp" alt="dr. Audi Sugiharto, Sp.D.V.E" width="1024" height="1024" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <h3 class="sozo-doc2__name"><a href="https://sozoskinclinic.com/tim-dokter-sozo-skin/audi-sugiharto/">dr. Audi Sugiharto, Sp.D.V.E</a></h3>
+          <p class="sozo-doc2__role">Dermatologi &amp; Estetika</p>
+          <p class="sozo-doc2__skill">Keahlian: Bedah Kulit &amp; Bedah Kecantikan</p>
+          <p class="sozo-doc2__str">STR VP00000073538568</p>
+        </div>
+      </li>
+    </ul>
+
+    <a class="sozo-doc2__more" href="https://sozoskinclinic.com/tim-dokter-sozo-skin/">Lihat Semua Dokter</a>
+  </div>
+</section>
 
 <!-- SYSTEM PRELOAD FONTAWESOME (Menghindari Render-Blocking CSS) -->
 <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
+<!-- ==================== SECTION KEUNGGULAN + ANGKA ==================== -->
 <style>
-  /* ==========================================================
-     CSS OPTIMIZED WHY CHOOSE US (Content-Visibility & Performance)
-     ========================================================== */
-  .sozo-why-section {
-    font-family: 'Poppins', sans-serif;
-    background-color: #1A2080;
-    color: #ffffff;
-    padding: 80px 20px;
-    width: 100%;
-    box-sizing: border-box;
-    position: relative;
-    overflow: hidden;
-    content-visibility: auto;
-    contain-intrinsic-size: 0 500px; 
+  .sozo-why2,
+  .sozo-why2 * {
+    box-sizing: border-box !important;
   }
 
-  .sozo-why-section::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -10%;
-    width: 50%;
-    height: 150%;
-    background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
-    pointer-events: none;
+  .sozo-why2 {
+    --why-navy: #1A2080;
+    --why-text: #555550;
+    --why-line: #DFDBD4;
+    width: 100% !important;
+    padding: 80px 32px !important;
+    background: #FAF8F5 !important;
+    border-top: 1px solid #ECE8E2 !important;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    color: var(--why-text) !important;
   }
 
-  .sozo-why-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 1;
+  .sozo-why2__grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: auto auto 1fr !important;
+    grid-template-areas:
+      "media head"
+      "media list"
+      "media cta"
+      "stats stats" !important;
+    column-gap: 64px !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
   }
 
-  .sozo-why-header {
-    text-align: center;
-    max-width: 700px;
-    margin: 0 auto 50px auto;
+  .sozo-why2__media {
+    grid-area: media !important;
+    min-height: 480px !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    position: relative !important;
   }
 
-  .sozo-why-header h2 {
-    font-size: clamp(28px, 4vw, 36px);
-    color: #ffffff;
-    margin: 0 0 16px 0;
-    font-weight: 700;
+  .sozo-why2__media img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 35% !important;
+    display: block !important;
   }
 
-  .sozo-why-header p {
-    font-size: 16px;
-    color: rgba(255, 255, 255, 0.8);
-    line-height: 1.6;
-    margin: 0;
+  .sozo-why2__head {
+    grid-area: head !important;
+    margin: 0 0 12px 0 !important;
   }
 
-  /* DESKTOP OPTIMIZATION: Diubah menjadi 3 kolom ke samping (otomatis jadi 2 baris) */
-  .sozo-why-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+  .sozo-why2__desc {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 52ch !important;
+    font-family: inherit !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    line-height: 1.65 !important;
+    color: var(--why-text) !important;
+    text-wrap: pretty;
   }
 
-  .sozo-why-card {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 20px;
-    padding: 35px 25px; /* Sedikit disesuaikan agar pas dalam 3 kolom */
-    display: flex;
-    flex-direction: column; /* Mengubah susunan ikon di atas tulisan untuk estetika 3 kolom */
-    align-items: center;
-    text-align: center;
-    gap: 20px;
-    will-change: transform, box-shadow;
-    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
-    backdrop-filter: blur(10px);
+  .sozo-why2__title {
+    margin: 0 0 12px 0 !important;
+    padding: 0 !important;
+    font-family: inherit !important;
+    font-size: clamp(26px, 2.6vw, 34px) !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--why-navy) !important;
+    text-wrap: balance;
   }
 
-  .sozo-why-card:hover {
-    background: rgba(255, 255, 255, 0.1);
-    transform: translateY(-5px);
-    border-color: rgba(255, 255, 255, 0.3);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  .sozo-why2__list {
+    grid-area: list !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
-  .sozo-why-icon {
-    width: 60px;
-    height: 60px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 26px;
-    color: #ffffff;
-    flex-shrink: 0;
-    transition: all 0.3s ease;
+  .sozo-why2__item {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 18px !important;
+    margin: 0 !important;
+    padding: 18px 0 !important;
+    border-bottom: 1px solid var(--why-line) !important;
+    list-style: none !important;
   }
 
-  .sozo-why-card:hover .sozo-why-icon {
-    background: #ffffff;
-    color: #1A2080;
-    transform: scale(1.1);
+  .sozo-why2__item svg {
+    flex: none !important;
+    width: 26px !important;
+    height: 26px !important;
+    margin-top: 1px !important;
+    fill: none !important;
+    stroke: var(--why-navy) !important;
+    stroke-width: 1.7 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
   }
 
-  .sozo-why-card-title {
-    font-size: 18px;
-    color: #ffffff;
-    margin: 0 0 10px 0;
-    font-weight: 600;
-    line-height: 1.4;
+  .sozo-why2__item strong {
+    display: block !important;
+    margin: 0 0 2px 0 !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    color: var(--why-navy) !important;
   }
 
-  .sozo-why-card-text {
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.85);
-    margin: 0;
-    line-height: 1.6;
+  .sozo-why2__item span {
+    display: block !important;
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+    color: var(--why-text) !important;
   }
 
-  /* TABLET RESPONSIVE (Ubah jadi 2 kolom jika layar kekecilan) */
-  @media (max-width: 991px) {
-    .sozo-why-grid {
-      grid-template-columns: repeat(2, 1fr);
+  .sozo-why2__cta {
+    grid-area: cta !important;
+    align-self: start !important;
+    justify-self: start !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 48px !important;
+    margin-top: 28px !important;
+    padding: 0 28px !important;
+    border-radius: 999px !important;
+    background: var(--why-navy) !important;
+    color: #FFFFFF !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    text-decoration: none !important;
+    transition: background-color 0.2s ease !important;
+  }
+
+  .sozo-why2__cta:hover {
+    background: #151A6D !important;
+  }
+
+  .sozo-why2__cta:focus-visible {
+    outline: 2px solid var(--why-navy) !important;
+    outline-offset: 3px !important;
+  }
+
+  .sozo-why2__stats {
+    grid-area: stats !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    margin: 56px 0 0 0 !important;
+    padding: 0 !important;
+  }
+
+  .sozo-why2__stat {
+    display: flex !important;
+    flex-direction: column-reverse !important;
+    margin: 0 !important;
+    padding: 4px 12px !important;
+    text-align: center !important;
+  }
+
+  .sozo-why2__stat + .sozo-why2__stat {
+    border-left: 1px solid var(--why-line) !important;
+  }
+
+  .sozo-why2__stat dt {
+    margin: 0 !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    color: var(--why-text) !important;
+  }
+
+  .sozo-why2__stat dd {
+    margin: 0 !important;
+    font-size: clamp(36px, 4vw, 52px) !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.02em !important;
+    font-variant-numeric: tabular-nums !important;
+    color: var(--why-navy) !important;
+  }
+
+  @media (max-width: 1024px) {
+    .sozo-why2__grid {
+      grid-template-areas:
+        "head head"
+        "media list"
+        "media cta"
+        "stats stats" !important;
+      column-gap: 36px !important;
+    }
+
+    .sozo-why2__head {
+      margin-bottom: 28px !important;
+    }
+
+    .sozo-why2__item:first-child {
+      padding-top: 0 !important;
+    }
+
+    /* Foto persegi supaya ketiga wajah tetap utuh */
+    .sozo-why2__media {
+      align-self: start !important;
+      min-height: 0 !important;
+      aspect-ratio: 1 / 1 !important;
     }
   }
 
-  /* MOBILE RESPONSIVE (Ubah jadi 1 kolom memanjang di HP) */
-  @media (max-width: 767px) {
-    .sozo-why-section {
-      padding: 60px 15px;
+  @media (max-width: 768px) {
+    .sozo-why2 {
+      padding: 28px 16px !important;
     }
-    .sozo-why-grid {
-      grid-template-columns: 1fr;
-      gap: 20px;
+
+    .sozo-why2__grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+      grid-template-rows: none !important;
+      grid-template-areas:
+        "head"
+        "media"
+        "stats"
+        "list"
+        "cta" !important;
     }
-    .sozo-why-card {
-      flex-direction: row; /* Di HP tata letak kembali horizontal agar hemat ruang layar */
-      text-align: left;
-      align-items: flex-start;
-      padding: 25px 20px;
-      gap: 15px;
+
+    .sozo-why2__head {
+      margin-bottom: 20px !important;
     }
-    .sozo-why-icon {
-      width: 50px;
-      height: 50px;
-      font-size: 22px;
-      border-radius: 12px;
+
+    .sozo-why2__title {
+      margin-bottom: 8px !important;
+      font-size: 22px !important;
     }
-    .sozo-why-card-title {
-      font-size: 16px;
-      margin-bottom: 6px;
+
+    .sozo-why2__desc {
+      font-size: 14px !important;
+      line-height: 1.6 !important;
     }
-    .sozo-why-card-text {
-      font-size: 13px;
+
+    .sozo-why2__media {
+      min-height: 0 !important;
+      aspect-ratio: 4 / 3 !important;
+      border-radius: 16px !important;
+    }
+
+    .sozo-why2__media img {
+      object-position: center 30% !important;
+    }
+
+    .sozo-why2__stats {
+      grid-template-columns: 1fr 1.6fr 1fr !important;
+      margin: 20px 0 8px 0 !important;
+    }
+
+    .sozo-why2__stat {
+      padding: 2px 4px !important;
+    }
+
+    .sozo-why2__stat dd {
+      font-size: clamp(21px, 6.2vw, 30px) !important;
+    }
+
+    .sozo-why2__stat dt {
+      font-size: 13px !important;
+    }
+
+    .sozo-why2__item {
+      gap: 14px !important;
+      padding: 14px 0 !important;
+    }
+
+    .sozo-why2__item:first-child {
+      padding-top: 14px !important;
+    }
+
+    .sozo-why2__item:last-child {
+      border-bottom: none !important;
+    }
+
+    .sozo-why2__item svg {
+      width: 24px !important;
+      height: 24px !important;
+    }
+
+    .sozo-why2__item strong {
+      font-size: 15px !important;
+    }
+
+    .sozo-why2__item span {
+      font-size: 13.5px !important;
+    }
+
+    .sozo-why2__cta {
+      justify-self: stretch !important;
+      margin-top: 12px !important;
     }
   }
 </style>
 
-<section class="sozo-why-section">
-  <div class="sozo-why-container">
-    
-    <div class="sozo-why-header">
-      <h2>Keunggulan Sozo Dibanding Beauty Clinic Lain</h2>
-      <p>Komitmen kami adalah memberikan pelayanan terbaik, aman, dan tepercaya untuk pancarkan pesona alami Anda.</p>
+<section class="sozo-why2" aria-labelledby="sozoWhyTitle">
+  <div class="sozo-why2__grid">
+    <div class="sozo-why2__head">
+      <h2 class="sozo-why2__title" id="sozoWhyTitle">Keunggulan Sozo Dibanding Beauty Clinic Lain</h2>
+      <p class="sozo-why2__desc">Kami berkomitmen memberi perawatan yang aman dan tepercaya, supaya pesona alamimu makin terpancar.</p>
     </div>
 
-    <div class="sozo-why-grid">
-      
-      <!-- Point 1 -->
-      <article class="sozo-why-card">
-        <div class="sozo-why-icon" aria-hidden="true">
-          <i class="fa-solid fa-user-doctor"></i>
-        </div>
-        <div class="sozo-why-content">
-          <strong class="sozo-why-card-title" style="display:block;">Tenaga Medis Profesional</strong>
-          <p class="sozo-why-card-text">Ditangani oleh Dokter berpengalaman.</p>
-        </div>
-      </article>
-
-      <!-- Point 2 -->
-      <article class="sozo-why-card">
-        <div class="sozo-why-icon" aria-hidden="true">
-          <i class="fa-solid fa-microscope"></i>
-        </div>
-        <div class="sozo-why-content">
-          <strong class="sozo-why-card-title" style="display:block;">Teknologi Terkini</strong>
-          <p class="sozo-why-card-text">Mesin berkualitas tinggi untuk hasil maksimal.</p>
-        </div>
-      </article>
-
-      <!-- Point 3 -->
-      <article class="sozo-why-card">
-        <div class="sozo-why-icon" aria-hidden="true">
-          <i class="fa-solid fa-heart-pulse"></i>
-        </div>
-        <div class="sozo-why-content">
-          <strong class="sozo-why-card-title" style="display:block;">Pelayanan Terbaik</strong>
-          <p class="sozo-why-card-text">Klinik kecantikan yang nyaman dan ramah.</p>
-        </div>
-      </article>
-
-      <!-- Point 4 -->
-      <article class="sozo-why-card">
-        <div class="sozo-why-icon" aria-hidden="true">
-          <i class="fa-solid fa-handshake-angle"></i>
-        </div>
-        <div class="sozo-why-content">
-          <strong class="sozo-why-card-title" style="display:block;">Konsultasi Dokter Gratis</strong>
-          <p class="sozo-why-card-text">Reservasi sekarang, diskon 100rb!</p>
-        </div>
-      </article>
-
-      <!-- Point 5 -->
-      <article class="sozo-why-card">
-        <div class="sozo-why-icon" aria-hidden="true">
-          <i class="fa-solid fa-tags"></i>
-        </div>
-        <div class="sozo-why-content">
-          <strong class="sozo-why-card-title" style="display:block;">Harga Terjangkau</strong>
-          <p class="sozo-why-card-text">Perawatan premium dengan harga terjangkau.</p>
-        </div>
-      </article>
-
-      <!-- Point 6 -->
-      <article class="sozo-why-card">
-        <div class="sozo-why-icon" aria-hidden="true">
-          <i class="fa-solid fa-location-dot"></i>
-        </div>
-        <div class="sozo-why-content">
-          <strong class="sozo-why-card-title" style="display:block;">Klinik Kecantikan Terdekat</strong>
-          <p class="sozo-why-card-text">60+ cabang di Jakarta, Bogor, Depok, Tangerang, Bekasi, Medan, dan Semarang.</p>
-        </div>
-      </article>
-
+    <div class="sozo-why2__media">
+      <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2024/03/tim-klinik-kecantikan-terdekat-sozo-skin-clinic-1024x1024.jpg.webp" alt="Tim dokter dan perawat Sozo Skin Clinic" width="1024" height="1024" loading="lazy" decoding="async">
     </div>
+
+    <dl class="sozo-why2__stats">
+      <div class="sozo-why2__stat"><dt>Dokter</dt><dd>100+</dd></div>
+      <div class="sozo-why2__stat"><dt>Pasien</dt><dd>500.000+</dd></div>
+      <div class="sozo-why2__stat"><dt>Cabang</dt><dd>85+</dd></div>
+    </dl>
+
+    <ul class="sozo-why2__list">
+      <li class="sozo-why2__item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v5a5 5 0 0 0 10 0V3"/><path d="M4 3h2M14 3h2"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg>
+        <div><strong>Ditangani dokter</strong><span>Perawatanmu dipegang dokter berpengalaman.</span></div>
+      </li>
+      <li class="sozo-why2__item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg>
+        <div><strong>Konsultasi dokter gratis</strong><span>Tanya dulu soal kulitmu sebelum pilih treatment.</span></div>
+      </li>
+      <li class="sozo-why2__item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.5l-7 7a2 2 0 0 1-2.8 0L3 12.8V4a1 1 0 0 1 1-1h8.8l7.7 7.7a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.4"/></svg>
+        <div><strong>Harga terjangkau</strong><span>Promo treatment mulai dari 199rb.</span></div>
+      </li>
+      <li class="sozo-why2__item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7.5-6.4 7.5-12a7.5 7.5 0 0 0-15 0c0 5.600 7.500 12 7.500 12z"/><circle cx="12" cy="9.500" r="2.700"/></svg>
+        <div><strong>Dekat dari rumahmu</strong><span>85+ klinik tersebar di 30+ kota.</span></div>
+      </li>
+    </ul>
+
+    <a class="sozo-why2__cta" href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20General%20di%20Sozo%20%5Bsrc%3AORG-General%5D" target="_blank" rel="noopener noreferrer" data-wa-src="organic">Konsultasi Gratis</a>
   </div>
 </section>
-
-<style>
-  /* --- GLOBAL RESET & GRID LAYOUT --- */
-  .sozo-stats-wrapper {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
-  }
-
-  .sozo-stat-card {
-    position: relative;
-    min-height: 420px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-
-  /* --- BACKGROUND IMAGE LAYER --- */
-  .sozo-stat-bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-size: cover;
-    background-position: center;
-    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-    z-index: 1;
-  }
-
-  /* --- GRADIENT OVERLAY (Sozo Blue) --- */
-  .sozo-stat-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    /* Gradasi dari biru solid di bawah ke biru transparan di atas */
-    background: linear-gradient(to top, rgba(26, 32, 128, 0.95) 0%, rgba(26, 32, 128, 0.5) 100%);
-    transition: background 0.5s ease;
-    z-index: 2;
-  }
-
-  /* --- CONTENT LAYER --- */
-  .sozo-stat-content {
-    position: relative;
-    z-index: 3;
-    text-align: center;
-    color: #ffffff;
-    padding: 40px 20px;
-    transform: translateY(10px);
-    transition: transform 0.5s ease;
-  }
-
-  /* --- NUMBER STYLING --- */
-  .sozo-stat-number-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: clamp(48px, 4.5vw, 64px);
-    font-weight: 800;
-    line-height: 1;
-    margin-bottom: 16px;
-    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-  }
-
-  /* --- LABEL STYLING --- */
-  .sozo-stat-label {
-    font-size: clamp(18px, 1.8vw, 22px);
-    font-weight: 600;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.9);
-  }
-
-  /* Garis pemisah kecil di atas label */
-  .sozo-stat-label::before {
-    content: "";
-    display: block;
-    width: 40px;
-    height: 3px;
-    background-color: #ffffff;
-    margin: 0 auto 16px auto;
-    border-radius: 2px;
-    transition: width 0.4s ease;
-  }
-
-  /* --- HOVER EFFECTS --- */
-  .sozo-stat-card:hover .sozo-stat-bg {
-    transform: scale(1.08); /* Efek zoom in pada gambar */
-  }
-
-  .sozo-stat-card:hover .sozo-stat-overlay {
-    /* Overlay sedikit lebih terang saat di-hover */
-    background: linear-gradient(to top, rgba(26, 32, 128, 0.85) 0%, rgba(26, 32, 128, 0.3) 100%);
-  }
-
-  .sozo-stat-card:hover .sozo-stat-content {
-    transform: translateY(0); /* Teks sedikit naik */
-  }
-
-  .sozo-stat-card:hover .sozo-stat-label::before {
-    width: 60px; /* Garis memanjang */
-  }
-
-  /* --- RESPONSIVE MOBILE --- */
-  @media (max-width: 991px) {
-    .sozo-stats-wrapper {
-      grid-template-columns: 1fr; /* Tumpuk vertikal di tablet/HP */
-    }
-    .sozo-stat-card {
-      min-height: 300px;
-    }
-  }
-</style>
-
-<div class="sozo-stats-wrapper">
-  
-  <!-- ITEM 1: DOKTER (Gambar Tim Klinik) -->
-  <div class="sozo-stat-card">
-    <div class="sozo-stat-bg" style="background-image: url('https://asset.sozoskinclinic.com/wp-content/uploads/2024/03/tim-klinik-kecantikan-terdekat-sozo-skin-clinic-1024x1024.jpg.webp');"></div>
-    <div class="sozo-stat-overlay"></div>
-    <div class="sozo-stat-content">
-      <div class="sozo-stat-number-wrap">
-        <span class="sozo-counter-val" data-target="100">0</span>
-        <span>+</span>
-      </div>
-      <div class="sozo-stat-label">Dokter</div>
-    </div>
-  </div>
-
-  <!-- ITEM 2: PASIEN (Gambar Perawatan) -->
-  <div class="sozo-stat-card">
-    <div class="sozo-stat-bg" style="background-image: url('https://asset.sozoskinclinic.com/wp-content/uploads/2024/03/perawatan-klinik-kecantikan-terdekat-sozo-skin-clinic-1024x1024.jpg.webp');"></div>
-    <div class="sozo-stat-overlay"></div>
-    <div class="sozo-stat-content">
-      <div class="sozo-stat-number-wrap">
-        <span class="sozo-counter-val" data-target="500000">0</span>
-        <span>+</span>
-      </div>
-      <div class="sozo-stat-label">Pasien</div>
-    </div>
-  </div>
-
-  <!-- ITEM 3: CABANG (Gambar Ruang Tunggu) -->
-  <div class="sozo-stat-card">
-    <div class="sozo-stat-bg" style="background-image: url('https://asset.sozoskinclinic.com/wp-content/uploads/2024/03/ruang-tunggu-klinik-kecantikan-terdekat-sozo-skin-clinic-1024x1024.jpg.webp');"></div>
-    <div class="sozo-stat-overlay"></div>
-    <div class="sozo-stat-content">
-      <div class="sozo-stat-number-wrap">
-        <span class="sozo-counter-val" data-target="85">0</span>
-        <span>+</span>
-      </div>
-      <div class="sozo-stat-label">Cabang</div>
-    </div>
-  </div>
-
-</div>
-
-<script>
-  (function() {
-    function initSozoBlueCounters() {
-      const counters = document.querySelectorAll('.sozo-counter-val');
-      if (counters.length === 0) return;
-
-      // Format angka pakai titik (500.000)
-      const formatter = new Intl.NumberFormat('id-ID');
-
-      const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const counter = entry.target;
-            const target = +counter.getAttribute('data-target');
-            const duration = 2000; // 2 detik animasi jalan
-            const frameRate = 16;
-            const totalFrames = duration / frameRate;
-            const increment = target / totalFrames;
-            let currentNumber = 0;
-            
-            const timer = setInterval(() => {
-              currentNumber += increment;
-              if (currentNumber >= target) {
-                counter.innerText = formatter.format(target);
-                clearInterval(timer);
-              } else {
-                counter.innerText = formatter.format(Math.ceil(currentNumber));
-              }
-            }, frameRate);
-            
-            obs.unobserve(counter);
-          }
-        });
-      }, { threshold: 0.5 }); // Jalan saat setengah tampilan terlihat di layar
-
-      counters.forEach(counter => {
-        observer.observe(counter);
-      });
-    }
-
-    // Fix anti gagal untuk Elementor
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initSozoBlueCounters);
-    } else {
-      initSozoBlueCounters();
-    }
-    
-    if (window.elementorFrontend) {
-      window.addEventListener('elementor/frontend/init', () => {
-        elementorFrontend.hooks.addAction('frontend/element_ready/global', initSozoBlueCounters);
-      });
-    }
-  })();
-</script>
 
 <style>
 /* ===== PAYLATER INFINITE SLIDER ===== */
@@ -5985,22 +6116,6 @@ if (!function_exists('sozo_homepage_shortcode')) {
         .sozo-promo-header {
             margin-bottom: 16px !important;
             gap: 10px !important;
-        }
-
-        .sz-doctor-wrapper {
-            padding: 28px 16px !important;
-        }
-
-        .sozo-why-section {
-            padding: 36px 16px !important;
-        }
-
-        .sozo-stats-wrapper .sozo-stat-card {
-            min-height: 185px !important;
-        }
-
-        .sozo-stats-wrapper .sozo-stat-content {
-            padding: 24px 16px !important;
         }
 
         .paylater-wrapper {

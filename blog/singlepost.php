@@ -1740,18 +1740,18 @@ body.single-post .site-main {
     display: none !important;
 }
 
-/* Floating WhatsApp Pill (Mobile Only setelah promo ditutup — Resolution Blue Sozo) */
+/* Floating WhatsApp Pill "Buat Jadwal" (Desktop selalu tampil; Mobile tampil setelah promo ditutup) */
 .sz-custom-wa-float {
     position: fixed !important;
-    bottom: 20px !important;
-    right: 16px !important;
+    bottom: 28px !important;
+    right: 24px !important;
     z-index: 999998 !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     gap: 8px !important;
     min-height: 48px !important;
-    padding: 0 20px !important;
+    padding: 0 22px !important;
     border: 2px solid var(--color-white) !important;
     border-radius: var(--radius-full) !important;
     background-color: var(--color-brand-primary) !important;
@@ -1759,6 +1759,7 @@ body.single-post .site-main {
     font-size: 14px !important;
     font-weight: 600 !important;
     line-height: 1 !important;
+    white-space: nowrap !important;
     text-decoration: none !important;
     box-shadow: var(--shadow-lg) !important;
     opacity: 0 !important;
@@ -1791,9 +1792,13 @@ body.single-post .site-main {
     transform: translateY(0) !important;
 }
 
-@media (min-width: 769px) {
+@media (max-width: 768px) {
     .sz-custom-wa-float {
-        display: none !important;
+        bottom: 20px !important;
+        right: 16px !important;
+        min-height: 44px !important;
+        padding: 0 18px !important;
+        font-size: 13px !important;
     }
 }
 
@@ -3342,11 +3347,11 @@ if (!function_exists('sz_single_post_shortcode')) {
                 </a>
             </div>
 
-            <a href="<?php echo esc_url($sidebar_cta_button_url); ?>" target="_blank" rel="noopener" class="sz-custom-wa-float" id="sz-custom-wa-float" aria-label="Konsultasi via WhatsApp">
+            <a href="<?php echo esc_url($sidebar_cta_button_url); ?>" target="_blank" rel="noopener noreferrer" data-wa-src="organic" class="sz-custom-wa-float" id="sz-custom-wa-float" aria-label="Buat Jadwal via WhatsApp">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.882-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.015-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.81 11.81 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.8 11.8 0 0 0-3.48-8.413Z"/>
                 </svg>
-                <span>Chat WhatsApp</span>
+                <span>Buat Jadwal</span>
             </a>
 
             <script>
@@ -3355,6 +3360,21 @@ if (!function_exists('sz_single_post_shortcode')) {
                 var waFloat = document.getElementById('sz-custom-wa-float');
                 var storageKey = 'sz_mobile_cta_dismissed';
 
+                if (waFloat && waFloat.dataset.init) {
+                    return;
+                }
+                if (waFloat) {
+                    waFloat.dataset.init = 'true';
+                }
+
+                /* Pindahkan ke <body> agar position: fixed aman dari ancestor transform */
+                if (floatBanner && floatBanner.parentElement !== document.body) {
+                    document.body.appendChild(floatBanner);
+                }
+                if (waFloat && waFloat.parentElement !== document.body) {
+                    document.body.appendChild(waFloat);
+                }
+
                 var isBannerDismissed = false;
                 try {
                     if (sessionStorage.getItem(storageKey) === '1') {
@@ -3362,19 +3382,44 @@ if (!function_exists('sz_single_post_shortcode')) {
                     }
                 } catch (e) {}
 
-                if (isBannerDismissed) {
-                    if (waFloat) {
-                        waFloat.classList.add('is-visible');
+                var mqDesktop = window.matchMedia ? window.matchMedia('(min-width: 769px)') : null;
+
+                function syncFloatingState() {
+                    var isDesktop = mqDesktop ? mqDesktop.matches : window.innerWidth >= 769;
+
+                    if (isDesktop) {
+                        if (floatBanner) {
+                            floatBanner.classList.remove('is-visible');
+                        }
+                        if (waFloat) {
+                            waFloat.classList.add('is-visible');
+                        }
+                        return;
                     }
-                    return;
+
+                    if (isBannerDismissed) {
+                        if (floatBanner) {
+                            floatBanner.classList.remove('is-visible');
+                            floatBanner.classList.add('is-dismissed');
+                        }
+                        if (waFloat) {
+                            waFloat.classList.add('is-visible');
+                        }
+                    } else {
+                        if (waFloat) {
+                            waFloat.classList.remove('is-visible');
+                        }
+                        if (floatBanner && !floatBanner.classList.contains('is-dismissed')) {
+                            floatBanner.classList.add('is-visible');
+                        }
+                    }
                 }
 
                 if (floatBanner) {
-                    floatBanner.classList.add('is-visible');
-
                     var closeBtn = floatBanner.querySelector('.sz-mobile-cta-close');
                     if (closeBtn) {
                         closeBtn.addEventListener('click', function () {
+                            isBannerDismissed = true;
                             floatBanner.classList.remove('is-visible');
                             floatBanner.classList.add('is-dismissed');
 
@@ -3389,6 +3434,14 @@ if (!function_exists('sz_single_post_shortcode')) {
                             }, 200);
                         });
                     }
+                }
+
+                syncFloatingState();
+
+                if (mqDesktop && mqDesktop.addEventListener) {
+                    mqDesktop.addEventListener('change', syncFloatingState);
+                } else {
+                    window.addEventListener('resize', syncFloatingState);
                 }
             })();
             </script>

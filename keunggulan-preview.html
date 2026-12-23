@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Preview: Section Keunggulan Sozo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body { margin: 0; }</style>
+</head>
+<body>
+
+<!-- ==================== SECTION KEUNGGULAN (pengganti .sozo-why-section + .sozo-stats-wrapper) ==================== -->
+<style>
+  .sozo-why2,
+  .sozo-why2 * {
+    box-sizing: border-box !important;
+  }
+
+  .sozo-why2 {
+    --why-navy: #1A2080;
+    --why-text: #555550;
+    --why-line: #DFDBD4;
+    width: 100% !important;
+    padding: 80px 32px !important;
+    background: #FAF8F5 !important;
+    border-top: 1px solid #ECE8E2 !important;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    color: var(--why-text) !important;
+  }
+
+  .sozo-why2__grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: auto auto 1fr !important;
+    grid-template-areas:
+      "media head"
+      "media list"
+      "media cta"
+      "stats stats" !important;
+    column-gap: 64px !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+  }
+
+  .sozo-why2__media {
+    grid-area: media !important;
+    min-height: 480px !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    position: relative !important;
+  }
+
+  .sozo-why2__media img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 35% !important;
+    display: block !important;
+  }
+
+  .sozo-why2__head {
+    grid-area: head !important;
+    margin: 0 0 12px 0 !important;
+  }
+
+  .sozo-why2__desc {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 52ch !important;
+    font-family: inherit !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    line-height: 1.65 !important;
+    color: var(--why-text) !important;
+    text-wrap: pretty;
+  }
+
+  .sozo-why2__title {
+    margin: 0 0 12px 0 !important;
+    padding: 0 !important;
+    font-family: inherit !important;
+    font-size: clamp(26px, 2.6vw, 34px) !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--why-navy) !important;
+    text-wrap: balance;
+  }
+
+  .sozo-why2__list {
+    grid-area: list !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .sozo-why2__item {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 18px !important;
+    margin: 0 !important;
+    padding: 18px 0 !important;
+    border-bottom: 1px solid var(--why-line) !important;
+    list-style: none !important;
+  }
+
+  .sozo-why2__item svg {
+    flex: none !important;
+    width: 26px !important;
+    height: 26px !important;
+    margin-top: 1px !important;
+    fill: none !important;
+    stroke: var(--why-navy) !important;
+    stroke-width: 1.7 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+
+  .sozo-why2__item strong {
+    display: block !important;
+    margin: 0 0 2px 0 !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    color: var(--why-navy) !important;
+  }
+
+  .sozo-why2__item span {
+    display: block !important;
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+    color: var(--why-text) !important;
+  }
+
+  .sozo-why2__cta {
+    grid-area: cta !important;
+    align-self: start !important;
+    justify-self: start !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 48px !important;
+    margin-top: 28px !important;
+    padding: 0 28px !important;
+    border-radius: 999px !important;
+    background: var(--why-navy) !important;
+    color: #FFFFFF !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    text-decoration: none !important;
+    transition: background-color 0.2s ease !important;
+  }
+
+  .sozo-why2__cta:hover {
+    background: #151A6D !important;
+  }
+
+  .sozo-why2__cta:focus-visible {
+    outline: 2px solid var(--why-navy) !important;
+    outline-offset: 3px !important;
+  }
+
+  .sozo-why2__stats {
+    grid-area: stats !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    margin: 56px 0 0 0 !important;
+    padding: 0 !important;
+  }
+
+  .sozo-why2__stat {
+    display: flex !important;
+    flex-direction: column-reverse !important;
+    margin: 0 !important;
+    padding: 4px 12px !important;
+    text-align: center !important;
+  }
+
+  .sozo-why2__stat + .sozo-why2__stat {
+    border-left: 1px solid var(--why-line) !important;
+  }
+
+  .sozo-why2__stat dt {
+    margin: 0 !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    color: var(--why-text) !important;
+  }
+
+  .sozo-why2__stat dd {
+    margin: 0 !important;
+    font-size: clamp(36px, 4vw, 52px) !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.02em !important;
+    font-variant-numeric: tabular-nums !important;
+    color: var(--why-navy) !important;
+  }
+
+  @media (max-width: 1024px) {
+    .sozo-why2__grid {
+      grid-template-areas:
+        "head head"
+        "media list"
+        "media cta"
+        "stats stats" !important;
+      column-gap: 36px !important;
+    }
+
+    .sozo-why2__head {
+      margin-bottom: 28px !important;
+    }
+
+    .sozo-why2__item:first-child {
+      padding-top: 0 !important;
+    }
+
+    /* Foto persegi supaya ketiga wajah tetap utuh */
+    .sozo-why2__media {
+      align-self: start !important;
+      min-height: 0 !important;
+      aspect-ratio: 1 / 1 !important;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .sozo-why2 {
+      padding: 40px 16px !important;
+    }
+
+    .sozo-why2__grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+      grid-template-rows: none !important;
+      grid-template-areas:
+        "head"
+        "media"
+        "stats"
+        "list"
+        "cta" !important;
+    }
+
+    .sozo-why2__head {
+      margin-bottom: 20px !important;
+    }
+
+    .sozo-why2__title {
+      margin-bottom: 8px !important;
+      font-size: 22px !important;
+    }
+
+    .sozo-why2__desc {
+      font-size: 14px !important;
+      line-height: 1.6 !important;
+    }
+
+    .sozo-why2__media {
+      min-height: 0 !important;
+      aspect-ratio: 4 / 3 !important;
+      border-radius: 16px !important;
+    }
+
+    .sozo-why2__media img {
+      object-position: center 30% !important;
+    }
+
+    .sozo-why2__stats {
+      grid-template-columns: 1fr 1.6fr 1fr !important;
+      margin: 20px 0 8px 0 !important;
+    }
+
+    .sozo-why2__stat {
+      padding: 2px 4px !important;
+    }
+
+    .sozo-why2__stat dd {
+      font-size: clamp(21px, 6.2vw, 30px) !important;
+    }
+
+    .sozo-why2__stat dt {
+      font-size: 13px !important;
+    }
+
+    .sozo-why2__item {
+      gap: 14px !important;
+      padding: 14px 0 !important;
+    }
+
+    .sozo-why2__item:first-child {
+      padding-top: 14px !important;
+    }
+
+    .sozo-why2__item:last-child {
+      border-bottom: none !important;
+    }
+
+    .sozo-why2__item svg {
+      width: 24px !important;
+      height: 24px !important;
+    }
+
+    .sozo-why2__item strong {
+      font-size: 15px !important;
+    }
+
+    .sozo-why2__item span {
+      font-size: 13.5px !important;
+    }
+
+    .sozo-why2__cta {
+      justify-self: stretch !important;
+      margin-top: 12px !important;
+    }
+  }
+</style>
+
+<section class="sozo-why2" aria-labelledby="sozoWhyTitle">
+  <div class="sozo-why2__grid">
+    <div class="sozo-why2__head">
+      <h2 class="sozo-why2__title" id="sozoWhyTitle">Keunggulan Sozo Dibanding Beauty Clinic Lain</h2>
+      <p class="sozo-why2__desc">Kami berkomitmen memberi perawatan yang aman dan tepercaya, supaya pesona alamimu makin terpancar.</p>
+    </div>
+
+    <div class="sozo-why2__media">
+      <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2024/03/tim-klinik-kecantikan-terdekat-sozo-skin-clinic-1024x1024.jpg.webp" alt="Tim dokter dan perawat Sozo Skin Clinic" width="1024" height="1024" loading="lazy" decoding="async">
+    </div>
+
+    <dl class="sozo-why2__stats">
+      <div class="sozo-why2__stat"><dt>Dokter</dt><dd>100+</dd></div>
+      <div class="sozo-why2__stat"><dt>Pasien</dt><dd>500.000+</dd></div>
+      <div class="sozo-why2__stat"><dt>Cabang</dt><dd>85+</dd></div>
+    </dl>
+
+    <ul class="sozo-why2__list">
+      <li class="sozo-why2__item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v5a5 5 0 0 0 10 0V3"/><path d="M4 3h2M14 3h2"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg>
+        <div><strong>Ditangani dokter</strong><span>Perawatanmu dipegang dokter berpengalaman.</span></div>
+      </li>
+      <li class="sozo-why2__item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg>
+        <div><strong>Konsultasi dokter gratis</strong><span>Tanya dulu soal kulitmu sebelum pilih treatment.</span></div>
+      </li>
+      <li class="sozo-why2__item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.5l-7 7a2 2 0 0 1-2.8 0L3 12.8V4a1 1 0 0 1 1-1h8.8l7.7 7.7a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.4"/></svg>
+        <div><strong>Harga terjangkau</strong><span>Promo treatment mulai dari 199rb.</span></div>
+      </li>
+      <li class="sozo-why2__item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7.5-6.4 7.5-12a7.5 7.5 0 0 0-15 0c0 5.600 7.500 12 7.500 12z"/><circle cx="12" cy="9.500" r="2.700"/></svg>
+        <div><strong>Dekat dari rumahmu</strong><span>85+ klinik tersebar di 30+ kota.</span></div>
+      </li>
+    </ul>
+
+    <a class="sozo-why2__cta" href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20General%20di%20Sozo%20%5Bsrc%3AORG-General%5D" target="_blank" rel="noopener noreferrer" data-wa-src="organic">Konsultasi Gratis</a>
+  </div>
+</section>
+
+</body>
+</html>

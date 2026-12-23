@@ -23,6 +23,143 @@
     width: 100% !important;
   }
 
+  /* --- ANNOUNCEMENT BAR (GRAND OPENING CITRA RAYA) --- */
+  .sozo-header-wrapper .sozo-announce {
+    position: relative !important;
+    background-color: #1A2080 !important;
+    color: #ffffff !important;
+    width: 100% !important;
+    min-height: 38px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 8px 44px !important;
+  }
+
+  .sozo-header-wrapper .sozo-announce[hidden] {
+    display: none !important;
+  }
+
+  .sozo-header-wrapper .sozo-announce__link,
+  .sozo-header-wrapper .sozo-announce__link:visited {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    text-align: center !important;
+  }
+
+  .sozo-header-wrapper .sozo-announce__desktop {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  .sozo-header-wrapper .sozo-announce__mobile {
+    display: none !important;
+  }
+
+  .sozo-header-wrapper .sozo-announce__tag {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: #D9C7B1 !important;
+  }
+
+  .sozo-header-wrapper .sozo-announce__dot {
+    color: rgba(255, 255, 255, 0.45) !important;
+  }
+
+  .sozo-header-wrapper .sozo-announce__cta {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    margin-left: 4px !important;
+    font-weight: 600 !important;
+    color: #ffffff !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px !important;
+    white-space: nowrap !important;
+  }
+
+  .sozo-header-wrapper .sozo-announce__cta svg {
+    flex: none !important;
+    transition: transform 0.2s ease !important;
+  }
+
+  .sozo-header-wrapper .sozo-announce__link:hover .sozo-announce__cta svg {
+    transform: translateX(2px) !important;
+  }
+
+  .sozo-header-wrapper .sozo-announce__close {
+    all: unset !important;
+    position: absolute !important;
+    right: 10px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 28px !important;
+    height: 28px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    color: rgba(255, 255, 255, 0.72) !important;
+    cursor: pointer !important;
+    transition: color 0.2s ease, background-color 0.2s ease !important;
+  }
+
+  .sozo-header-wrapper .sozo-announce__close:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.14) !important;
+  }
+
+  .sozo-header-wrapper .sozo-announce__close:focus-visible,
+  .sozo-header-wrapper .sozo-announce__link:focus-visible {
+    outline: 2px solid #ffffff !important;
+    outline-offset: 2px !important;
+    border-radius: 4px !important;
+  }
+
+  @media (max-width: 767px) {
+    .sozo-header-wrapper .sozo-announce {
+      padding: 8px 36px !important;
+      justify-content: center !important;
+    }
+
+    .sozo-header-wrapper .sozo-announce__link {
+      font-size: 11.5px !important;
+      line-height: 1.35 !important;
+      text-align: center !important;
+    }
+
+    .sozo-header-wrapper .sozo-announce__desktop {
+      display: none !important;
+    }
+
+    .sozo-header-wrapper .sozo-announce__mobile {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-wrap: wrap !important;
+      gap: 3px 6px !important;
+    }
+
+    .sozo-header-wrapper .sozo-announce__cta {
+      margin-left: 0 !important;
+    }
+
+    .sozo-header-wrapper .sozo-announce__close {
+      right: 6px !important;
+    }
+  }
+
   /* --- LAYOUT UTAMA (DESKTOP) --- */
   .sozo-container-nav {
     max-width: 1200px !important;
@@ -549,6 +686,33 @@
 </style>
 
 <div class="sozo-header-wrapper">
+  <div class="sozo-announce" id="sozoAnnounceBar" role="region" aria-label="Pengumuman Grand Opening Sozo Skin Clinic Citra Raya">
+    <a href="https://sozoskinclinic.com/lokasi/sozo-citra-raya/" class="sozo-announce__link">
+      <span class="sozo-announce__desktop">
+        <span class="sozo-announce__tag">Cabang Baru</span>
+        <span class="sozo-announce__dot" aria-hidden="true">·</span>
+        <span>Grand Opening Sozo Citra Raya — Diskon s.d. 80% (16–29 Des 2026)</span>
+        <span class="sozo-announce__cta">
+          Lihat Promo
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </span>
+      <span class="sozo-announce__mobile">
+        <span>Grand Opening Citra Raya · Up to 80%</span>
+        <span class="sozo-announce__cta">
+          Lihat
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </span>
+    </a>
+    <button type="button" class="sozo-announce__close" id="sozoAnnounceClose" aria-label="Tutup pengumuman">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
   <div class="sozo-container-nav">
     
     <div class="sozo-nav-left">
@@ -696,8 +860,34 @@
   </div>
 </div>
 
-<script>
+<script data-no-optimize="1">
+  function initSozoAnnounce() {
+    const bar = document.getElementById('sozoAnnounceBar');
+    const closeBtn = document.getElementById('sozoAnnounceClose');
+    if (!bar) return;
+
+    const endMs = Date.parse('2026-12-29T23:59:59+07:00');
+    const curPath = (window.location.pathname || '').replace(/^\/+|\/+$/g, '').toLowerCase();
+    const isCitraPage = curPath === 'lokasi/sozo-citra-raya' || curPath.indexOf('lokasi/sozo-citra-raya/') === 0;
+
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem('sozo_go_citra_dismissed') === '1'; } catch (e) {}
+
+    if (isCitraPage || dismissed || (!isNaN(endMs) && Date.now() > endMs)) {
+      bar.hidden = true;
+      return;
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function() {
+        bar.hidden = true;
+        try { sessionStorage.setItem('sozo_go_citra_dismissed', '1'); } catch (e) {}
+      });
+    }
+  }
+
   function initSozoNav() {
+    initSozoAnnounce();
     const btnOpen = document.getElementById('sozoNavOpen');
     const btnClose = document.getElementById('sozoNavClose');
     const navCenter = document.getElementById('sozoNavCenter');

@@ -26,14 +26,20 @@ function sz_home_shortcode() {
     $posts_per_page = 6;
     $search_query   = sanitize_text_field(get_search_query() ?: (isset($_GET['s']) ? $_GET['s'] : ''));
 
-    // Category Links
-    $skin_cat      = get_category_by_slug('skin');
-    $skin_link     = $skin_cat ? get_category_link($skin_cat->term_id) : home_url('/blog/category/skin/');
-    $hair_cat      = get_category_by_slug('hair');
-    $hair_link     = $hair_cat ? get_category_link($hair_cat->term_id) : home_url('/blog/category/hair/');
-    $slimming_cat  = get_category_by_slug('slimming');
-    $slimming_link = $slimming_cat ? get_category_link($slimming_cat->term_id) : home_url('/blog/category/slimming/');
+    // Category Links (Semua + Slimming, Acne, Skin, Hair, News)
     $all_link      = home_url('/blog/');
+    $category_tabs = [
+        ['slug' => 'slimming', 'label' => 'Slimming'],
+        ['slug' => 'acne',     'label' => 'Acne'],
+        ['slug' => 'skin',     'label' => 'Skin'],
+        ['slug' => 'hair',     'label' => 'Hair'],
+        ['slug' => 'news',     'label' => 'News'],
+    ];
+    foreach ($category_tabs as &$tab) {
+        $cat        = get_category_by_slug($tab['slug']);
+        $tab['url'] = $cat ? get_category_link($cat->term_id) : home_url('/blog/category/' . $tab['slug'] . '/');
+    }
+    unset($tab);
 
     // 1. Dapatkan 4 Hero Post IDs secara konsisten agar tidak terjadi artikel duplikat di Page 2+
     $hero_ids   = [];
@@ -182,9 +188,9 @@ function sz_home_shortcode() {
                 <div class="sz-controls-bar">
                     <nav class="sz-filter-tabs" aria-label="Kategori Artikel">
                         <a href="<?php echo esc_url($all_link); ?>" class="sz-filter-tab active" aria-current="page">Semua</a>
-                        <a href="<?php echo esc_url($skin_link); ?>" class="sz-filter-tab">Skin</a>
-                        <a href="<?php echo esc_url($hair_link); ?>" class="sz-filter-tab">Hair</a>
-                        <a href="<?php echo esc_url($slimming_link); ?>" class="sz-filter-tab">Slimming</a>
+                        <?php foreach ($category_tabs as $tab) : ?>
+                            <a href="<?php echo esc_url($tab['url']); ?>" class="sz-filter-tab"><?php echo esc_html($tab['label']); ?></a>
+                        <?php endforeach; ?>
                     </nav>
 
                     <form role="search" method="get" action="<?php echo esc_url(home_url('/blog/')); ?>" class="sz-search-box">
