@@ -1,25 +1,14 @@
 <!-- ============================================================
-     DETAIL CABANG - SOZO SKIN CLINIC BINJAI
-     URL     : /lokasi/sozo-binjai/ (target di sheet lokasi)
-     Template: sozo-arteri-redesign.html (mentor). Hanya data cabang yang diganti;
-               script diberi data-no-optimize="1" untuk LiteSpeed Delay JS.
-     Style   : Sozo Design System V1.2 (design-system/), Elementor Safe, scoped
-               ke .sz-branch. Token di wrapper, bukan :root.
-     Seksi   : Breadcrumb -> [kolom kiri: H1, rating + status buka, lead,
-               jam operasional 7 hari, alamat, CTA | galeri kanan setinggi kolom kiri].
-               Tablet: galeri 4:3 tidak ditarik. Mobile: header -> info -> galeri 16:9.
-     UX      : jam operasional di atas panel, satu baris jadwal + status live
-               (dihitung dari jam WIB), salin alamat, Petunjuk Arah langsung ke
-               Google Maps directions, galeri bisa klik, drag/swipe, keyboard.
-     Catatan : Tidak ada elemen position: fixed. Container Elementor yang punya
-               transform (animasi entrance) mematahkan fixed, dan floating
-               WhatsApp global sudah menempati pojok bawah.
+     DETAIL CABANG - SOZO SKIN CLINIC BINJAI (GRAND OPENING)
+     URL     : /lokasi/sozo-binjai/
+     Template: LP Cimahi (lokasi/detail-klinik/sozo-cimahi.html) / (sz-branch + Grand Opening).
+               Hanya data cabang, daftar promo, ID floating, dan tanggal yang diganti.
+     Promo   : Grand Opening Binjai 25 Desember 2026 – 8 Januari 2027 (poster dari user).
+               Section promo + floating banner baru tampil 25 Des 2026 00:00 WIB
+               (PROMO_START) dan otomatis hilang setelah 8 Jan 2027 23:59:59 WIB (PROMO_END).
+     Catatan : Jam operasional 09:00-20:00 setiap hari mengikuti cabang Citra Raya
+               (belum ada data jam khusus Binjai). Ubah di daftar jam + HOURS bila berbeda.
      ============================================================ -->
-
-<!-- Font resmi Sozo: Poppins 400-800 -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
   .sz-branch {
@@ -179,7 +168,7 @@
     line-height: var(--leading-h4) !important;
     color: var(--color-brand-primary) !important;
   }
-  /* Rating + status buka satu baris, langsung di bawah judul */
+  /* Status buka + tautan promo satu baris, langsung di bawah judul */
   .sz-branch .sz-branch__meta {
     display: flex !important;
     flex-wrap: wrap !important;
@@ -187,24 +176,20 @@
     gap: var(--space-2) var(--space-4) !important;
     margin: 0 0 var(--space-3) !important;
   }
-  .sz-branch .sz-rating {
+  .sz-branch .sz-branch__promo-link,
+  .sz-branch .sz-branch__promo-link:visited {
     display: inline-flex !important;
     align-items: center !important;
-    gap: 6px !important;
+    gap: 5px !important;
     font-size: var(--text-body-sm) !important;
-    line-height: var(--leading-body-sm) !important;
-    color: var(--color-text-secondary) !important;
-  }
-  .sz-branch .sz-rating svg { width: 16px !important; height: 16px !important; fill: var(--color-promo-yellow) !important; flex: none !important; }
-  .sz-branch .sz-rating strong { color: var(--color-text-primary) !important; font-weight: var(--font-weight-semibold) !important; }
-  .sz-branch .sz-rating a,
-  .sz-branch .sz-rating a:visited {
-    color: var(--color-brand-primary) !important;
     font-weight: var(--font-weight-medium) !important;
+    line-height: var(--leading-body-sm) !important;
+    color: var(--color-brand-primary) !important;
     text-decoration: underline !important;
     text-underline-offset: 3px !important;
   }
-  .sz-branch .sz-rating a:hover { color: var(--color-primary-hover) !important; }
+  .sz-branch .sz-branch__promo-link:hover { color: var(--color-primary-hover) !important; }
+  .sz-branch .sz-branch__promo-link[hidden] { display: none !important; }
   .sz-branch .sz-branch__lead {
     max-width: var(--measure) !important;
     margin: 0 !important;
@@ -453,7 +438,7 @@
   .sz-branch .sz-gallery__thumbs {
     display: grid !important;
     flex: none !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: var(--space-3) !important;
     margin: var(--space-3) 0 0 !important;
     padding: 0 !important;
@@ -498,6 +483,186 @@
     object-fit: cover !important;
   }
 
+  /* ---------- 3. Menu Promo Grand Opening (editorial, tanpa kotak, selaras panel info) ---------- */
+  .sz-branch .sz-go {
+    margin: var(--space-9) 0 0 !important;
+    padding: var(--space-8) 0 0 !important;
+    border-top: 1px solid var(--color-border) !important;
+  }
+  .sz-branch .sz-go[hidden],
+  .sz-branch .sz-go__panel[hidden] { display: none !important; }
+
+  .sz-branch .sz-go__head {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: flex-end !important;
+    gap: var(--space-4) var(--space-6) !important;
+    margin: 0 0 var(--space-6) !important;
+  }
+  .sz-branch .sz-go__head-text { max-width: 640px !important; }
+  .sz-branch .sz-go__eyebrow {
+    margin: 0 0 var(--space-2) !important;
+    font-size: var(--text-label) !important;
+    font-weight: var(--font-weight-semibold) !important;
+    line-height: var(--leading-label) !important;
+    letter-spacing: var(--tracking-eyebrow) !important;
+    text-transform: uppercase !important;
+    color: var(--color-text-muted) !important;
+  }
+  .sz-branch .sz-go__title {
+    margin: 0 0 var(--space-2) !important;
+    font-size: var(--text-h4) !important;
+    font-weight: var(--font-weight-bold) !important;
+    line-height: var(--leading-h4) !important;
+    color: var(--color-brand-primary) !important;
+  }
+  .sz-branch .sz-go__lead {
+    margin: 0 !important;
+    font-size: var(--text-body-sm) !important;
+    line-height: var(--leading-body-sm) !important;
+    color: var(--color-text-secondary) !important;
+  }
+
+  /* Tab underline tipis, tanpa pill dan tanpa angka di dalam tab */
+  .sz-branch .sz-go__tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: var(--space-6) !important;
+    margin: 0 0 var(--space-3) !important;
+    padding: 0 !important;
+    border-bottom: 1px solid var(--color-border) !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+  }
+  .sz-branch .sz-go__tabs::-webkit-scrollbar { display: none !important; }
+  .sz-branch .sz-go__tab {
+    position: relative !important;
+    flex: none !important;
+    margin: 0 0 -1px !important;
+    padding: 0 0 var(--space-3) !important;
+    background: none !important;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    font-size: var(--text-body-sm) !important;
+    font-weight: var(--font-weight-medium) !important;
+    line-height: var(--leading-body-sm) !important;
+    color: var(--color-text-muted) !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    transition: color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard) !important;
+  }
+  .sz-branch .sz-go__tab:hover { color: var(--color-text-primary) !important; background: none !important; }
+  .sz-branch .sz-go__tab[aria-selected="true"] {
+    color: var(--color-brand-primary) !important;
+    font-weight: var(--font-weight-semibold) !important;
+    border-bottom-color: var(--color-brand-primary) !important;
+  }
+
+  /* Daftar harga 2 kolom: garis pemisah tipis, satu baris klik langsung ke WA */
+  .sz-branch .sz-go__list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: var(--space-8) !important;
+    row-gap: 0 !important;
+  }
+  .sz-branch .sz-go__row {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: baseline !important;
+    gap: var(--space-4) !important;
+    margin: 0 -10px !important;
+    padding: 14px 10px !important;
+    border-bottom: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-sm) !important;
+    color: inherit !important;
+    transition: background-color var(--duration-fast) var(--ease-standard) !important;
+  }
+  .sz-branch .sz-go__row:hover { background: var(--color-primary-subtle) !important; }
+  .sz-branch .sz-go__name-wrap { min-width: 0 !important; flex: 1 1 auto !important; }
+  .sz-branch .sz-go__name {
+    display: block !important;
+    font-size: var(--text-body-sm) !important;
+    font-weight: var(--font-weight-medium) !important;
+    line-height: var(--leading-body-sm) !important;
+    color: var(--color-text-primary) !important;
+    transition: color var(--duration-fast) var(--ease-standard) !important;
+  }
+  .sz-branch .sz-go__row:hover .sz-go__name { color: var(--color-brand-primary) !important; }
+  .sz-branch .sz-go__sub {
+    display: block !important;
+    margin-top: 2px !important;
+    font-size: var(--text-caption) !important;
+    line-height: 1.5 !important;
+    color: var(--color-text-muted) !important;
+  }
+  .sz-branch .sz-go__prices {
+    display: inline-flex !important;
+    align-items: baseline !important;
+    gap: var(--space-2) !important;
+    flex: none !important;
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important;
+  }
+  .sz-branch .sz-go__old {
+    font-size: var(--text-caption) !important;
+    color: var(--color-text-muted) !important;
+  }
+  .sz-branch .sz-go__now {
+    font-size: var(--text-body-sm) !important;
+    font-weight: var(--font-weight-semibold) !important;
+    color: var(--color-brand-primary) !important;
+  }
+  .sz-branch .sz-go__arrow {
+    width: 14px !important;
+    height: 14px !important;
+    margin-left: 2px !important;
+    align-self: center !important;
+    color: var(--color-text-muted) !important;
+    opacity: 0.55 !important;
+    transition: transform var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), opacity var(--duration-fast) var(--ease-standard) !important;
+  }
+  .sz-branch .sz-go__row:hover .sz-go__arrow {
+    color: var(--color-brand-primary) !important;
+    opacity: 1 !important;
+    transform: translateX(2px) !important;
+  }
+
+  /* S&K polos tanpa kotak */
+  .sz-branch .sz-go__terms { margin-top: var(--space-5) !important; }
+  .sz-branch .sz-go__terms summary {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-size: 13px !important;
+    font-weight: var(--font-weight-medium) !important;
+    color: var(--color-text-muted) !important;
+    cursor: pointer !important;
+    list-style: none !important;
+  }
+  .sz-branch .sz-go__terms summary::-webkit-details-marker { display: none !important; }
+  .sz-branch .sz-go__terms summary:hover { color: var(--color-brand-primary) !important; }
+  .sz-branch .sz-go__terms summary svg {
+    width: 15px !important;
+    height: 15px !important;
+    flex: none !important;
+    transition: transform var(--duration-fast) var(--ease-standard) !important;
+  }
+  .sz-branch .sz-go__terms[open] summary svg { transform: rotate(180deg) !important; }
+  .sz-branch .sz-go__terms ul {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: var(--space-1) var(--space-7) !important;
+    margin: var(--space-3) 0 0 !important;
+    padding: 0 0 0 18px !important;
+    font-size: var(--text-caption) !important;
+    line-height: 1.6 !important;
+    color: var(--color-text-secondary) !important;
+  }
+  .sz-branch .sz-go__terms li { margin: 0 !important; }
+
   /* ---------- Tablet (≤ 1024px) ---------- */
   @media (max-width: 1024px) {
     .sz-branch { --grid-gap: 20px !important; --section-y: 64px !important; }
@@ -505,6 +670,7 @@
     /* Kolom kiri tablet lebih tinggi; galeri tidak ditarik supaya tidak jadi potret */
     .sz-branch .sz-gallery { align-self: start !important; }
     .sz-branch .sz-gallery__stage { flex: none !important; min-height: 0 !important; aspect-ratio: 4 / 3 !important; }
+    .sz-branch .sz-go__list { column-gap: var(--space-6) !important; }
   }
 
   /* ---------- Mobile (≤ 768px): stack, urutan prioritas tetap (info dulu) ---------- */
@@ -521,31 +687,275 @@
     .sz-branch .sz-gallery__nav { display: none !important; }
     .sz-branch .sz-gallery__thumbs { gap: var(--space-2) !important; margin-top: var(--space-2) !important; }
     .sz-branch .sz-gallery__thumb { border-radius: var(--radius-sm) !important; }
+    .sz-branch .sz-go { margin-top: var(--space-7) !important; padding-top: var(--space-7) !important; }
+    .sz-branch .sz-go__title { font-size: var(--text-h5) !important; line-height: var(--leading-h5) !important; }
+    .sz-branch .sz-go__tabs { gap: var(--space-5) !important; }
+    .sz-branch .sz-go__list { grid-template-columns: minmax(0, 1fr) !important; }
+    .sz-branch .sz-go__row { margin: 0 !important; padding: 13px 0 !important; }
+    .sz-branch .sz-go__terms ul { grid-template-columns: minmax(0, 1fr) !important; }
   }
 
   /* ---------- Mobile kecil (≤ 480px): CTA lebar penuh ---------- */
   @media (max-width: 480px) {
     .sz-branch .sz-panel__actions { flex-direction: column !important; }
     .sz-branch .sz-panel__actions .sz-btn { width: 100% !important; }
+    .sz-branch .sz-go__head .sz-btn { width: 100% !important; }
     .sz-branch .sz-hours__list { gap: 0 var(--space-2) !important; }
     .sz-branch .sz-hours__item { gap: var(--space-1) !important; padding: var(--space-1) !important; font-size: var(--text-caption) !important; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .sz-branch .sz-btn:hover,
-    .sz-branch .sz-gallery__nav:hover { transform: none !important; }
+    .sz-branch .sz-gallery__nav:hover,
+    .sz-branch .sz-go__row:hover .sz-go__arrow,
+    .sozo-cpromo,
+    .sozo-cpromo-wa,
+    .sozo-cpromo-wa:hover { transform: none !important; transition: none !important; }
     .sz-branch .sz-gallery__stage img { transition: none !important; }
     .sz-branch .sz-hours__status,
     .sz-branch .sz-hours__item.is-today,
     .sz-branch .sz-hours__status.is-open .sz-hours__dot { animation: none !important; }
   }
-  /* Galeri 3 foto: thumbnail 3 kolom */
-  .sz-branch .sz-gallery__thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+
+  /* ---------- 4. Floating Promo Grand Opening Binjai (mount ke document.body) ---------- */
+  body.sozo-cpromo-active .sz-branch { padding-bottom: 120px !important; }
+  body.sozo-cpromo-active [data-sozo-cpromo-dup="1"],
+  body.sozo-cpromo-open .sozo-wa-float,
+  body.sozo-cpromo-open .sozo-wa-float-btn,
+  body.sozo-cpromo-open .sozo-floating-wa,
+  body.sozo-cpromo-open .sozo-home-wa-float,
+  body.sozo-cpromo-open #rsWaFloat,
+  body.sozo-cpromo-open #exWaFloat,
+  body.sozo-cpromo-open #sbWaFloat,
+  body.sozo-cpromo-open #sozoGlobalWaFloat,
+  body.sozo-cpromo-open #sozoBinjaiWaFloat { display: none !important; }
+
+  .sozo-cpromo {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 18px !important;
+    transform: translateX(-50%) translateY(16px) !important;
+    width: min(calc(100% - 32px), 940px) !important;
+    z-index: 9990 !important;
+    border-radius: 14px !important;
+    background:
+      radial-gradient(circle at 14% 25%, rgba(233, 223, 213, 0.22) 0, rgba(233, 223, 213, 0) 2px),
+      radial-gradient(circle at 38% 72%, rgba(255, 255, 255, 0.26) 0, rgba(255, 255, 255, 0) 2px),
+      radial-gradient(circle at 76% 24%, rgba(233, 223, 213, 0.24) 0, rgba(233, 223, 213, 0) 2.5px),
+      radial-gradient(circle at 90% 78%, rgba(255, 255, 255, 0.22) 0, rgba(255, 255, 255, 0) 2px),
+      linear-gradient(100deg, #10155A 0%, #1A2080 55%, #232B9E 100%) !important;
+    border: 1px solid rgba(233, 223, 213, 0.28) !important;
+    box-shadow: 0 14px 36px rgba(16, 21, 90, 0.30) !important;
+    color: #FFFFFF !important;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    padding: 11px 16px 11px 22px !important;
+    box-sizing: border-box !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .sozo-cpromo.is-visible {
+    opacity: 1 !important;
+    transform: translateX(-50%) translateY(0) !important;
+    pointer-events: auto !important;
+  }
+  .sozo-cpromo.is-dismissed {
+    opacity: 0 !important;
+    transform: translateX(-50%) translateY(20px) !important;
+    pointer-events: none !important;
+  }
+  .sozo-cpromo *, .sozo-cpromo *::before, .sozo-cpromo *::after { box-sizing: border-box !important; }
+  .sozo-cpromo__inner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+  }
+  .sozo-cpromo__copy {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+  }
+  .sozo-cpromo__title {
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    color: #FFFFFF !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+  .sozo-cpromo__spark {
+    color: #FFC200 !important;
+    margin-inline: 3px !important;
+  }
+  .sozo-cpromo__sub {
+    font-size: 11.5px !important;
+    font-weight: 400 !important;
+    line-height: 1.35 !important;
+    color: rgba(255, 255, 255, 0.88) !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+  .sozo-cpromo__timer {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex: none !important;
+  }
+  .sozo-cpromo__box {
+    min-width: 36px !important;
+    height: 36px !important;
+    padding: 0 6px !important;
+    border-radius: 8px !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid #E9DFD5 !important;
+    color: #1A2080 !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    font-variant-numeric: tabular-nums !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    box-shadow: 0 2px 6px rgba(16, 21, 90, 0.16) !important;
+  }
+  .sozo-cpromo__sep {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: #E9DFD5 !important;
+    line-height: 1 !important;
+  }
+  .sozo-cpromo__actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex: none !important;
+  }
+  .sozo-cpromo__cta,
+  .sozo-cpromo__cta:visited {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    background-color: #FFFFFF !important;
+    color: #1A2080 !important;
+    border: 1px solid #FFFFFF !important;
+    border-radius: 999px !important;
+    padding: 9px 18px !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    transition: background-color 180ms ease, transform 180ms ease !important;
+  }
+  .sozo-cpromo__cta:hover {
+    background-color: #E9DFD5 !important;
+    color: #1A2080 !important;
+    transform: translateY(-1px) !important;
+  }
+  .sozo-cpromo__close {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 50% !important;
+    border: none !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #FFFFFF !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    flex: none !important;
+    transition: background-color 180ms ease !important;
+  }
+  .sozo-cpromo__close:hover { background: rgba(255, 255, 255, 0.26) !important; }
+
+  .sozo-cpromo-wa,
+  .sozo-cpromo-wa:visited {
+    position: fixed !important;
+    right: 24px !important;
+    bottom: 32px !important;
+    z-index: 9985 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    height: 48px !important;
+    padding: 0 24px !important;
+    border-radius: 999px !important;
+    background-color: #E9DFD5 !important;
+    color: #1A2080 !important;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    box-shadow: 0 16px 40px rgba(23, 23, 21, 0.14) !important;
+    text-decoration: none !important;
+    transition: opacity 220ms ease, visibility 220ms ease, transform 220ms ease, background-color 180ms ease, color 180ms ease !important;
+  }
+  .sozo-cpromo-wa.is-hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateY(10px) !important;
+  }
+  .sozo-cpromo-wa:hover {
+    background-color: #1A2080 !important;
+    color: #FFFFFF !important;
+    transform: translateY(-1px) !important;
+  }
+  .sozo-cpromo-wa:focus-visible { outline: 2px solid #1A2080 !important; outline-offset: 3px !important; }
+  .sozo-cpromo-wa svg { width: 18px !important; height: 18px !important; flex: none !important; }
+
+  @media (max-width: 768px) {
+    body.sozo-cpromo-active .sz-branch { padding-bottom: 156px !important; }
+    .sozo-cpromo {
+      bottom: 10px !important;
+      width: calc(100% - 20px) !important;
+      max-width: 400px !important;
+      border-radius: 14px !important;
+      padding: 11px 14px 12px 14px !important;
+    }
+    .sozo-cpromo__inner {
+      flex-direction: column !important;
+      align-items: center !important;
+      text-align: center !important;
+      gap: 8px !important;
+    }
+    .sozo-cpromo__copy { align-items: center !important; padding: 0 22px !important; }
+    .sozo-cpromo__title { font-size: 13px !important; white-space: normal !important; }
+    .sozo-cpromo__sub { font-size: 10.5px !important; white-space: normal !important; }
+    .sozo-cpromo__timer { gap: 5px !important; }
+    .sozo-cpromo__box { min-width: 32px !important; height: 31px !important; font-size: 13px !important; border-radius: 7px !important; }
+    .sozo-cpromo__sep { font-size: 13px !important; }
+    .sozo-cpromo__actions { width: 100% !important; justify-content: center !important; }
+    .sozo-cpromo__cta { padding: 8px 20px !important; font-size: 11.5px !important; }
+    .sozo-cpromo__close {
+      position: absolute !important;
+      top: 8px !important;
+      right: 8px !important;
+      width: 24px !important;
+      height: 24px !important;
+      background: rgba(255, 255, 255, 0.16) !important;
+    }
+    .sozo-cpromo-wa,
+    .sozo-cpromo-wa:visited {
+      right: 16px !important;
+      bottom: 24px !important;
+      gap: 6px !important;
+      height: 42px !important;
+      padding: 0 16px !important;
+      font-size: 12px !important;
+    }
+    .sozo-cpromo-wa svg { width: 16px !important; height: 16px !important; }
+  }
 </style>
 
 <div class="sz-branch">
   <div class="sz-container">
-
     <nav class="sz-breadcrumb" aria-label="Breadcrumb">
       <ol class="sz-breadcrumb__list">
         <li><a href="https://sozoskinclinic.com/">Beranda</a></li>
@@ -554,9 +964,7 @@
       </ol>
     </nav>
 
-    <!-- SCHEMA: WebPage + BreadcrumbList. Item breadcrumb sama dengan breadcrumb visual di atas; ubah keduanya bersamaan. -->
-    <script type="application/ld+json">
-    {
+    <script type="application/ld+json">{
       "@context": "https://schema.org",
       "@graph": [
         {
@@ -600,100 +1008,372 @@
           ]
         }
       ]
-    }
-    </script>
+    }</script>
 
-    <!-- Desktop: kolom kiri (header + jam + alamat + CTA), galeri kanan setinggi kolom kiri.
-         Mobile: header -> info -> galeri. -->
     <div class="sz-branch__body">
-
-      <!-- ==================== 1. HEADER ==================== -->
       <header class="sz-branch__head">
         <h1 class="sz-branch__title">Sozo Skin Clinic - Binjai</h1>
-
         <div class="sz-branch__meta">
           <p class="sz-hours__status" id="szHoursStatus" hidden>
             <span class="sz-hours__dot" aria-hidden="true"></span>
             <span id="szHoursStatusText"></span>
           </p>
+          <a href="#szPromoGrandOpening" class="sz-branch__promo-link" id="szGoJump" hidden>Promo Grand Opening s.d. 80%</a>
         </div>
-
         <p class="sz-branch__lead">Mencari klinik kecantikan di Binjai yang terpercaya? Sozo hadir di Binjai Supermall, Jl. Soekarno Hatta, Timbang Langkat dengan kualitas terbaik, harga transparan dan terjangkau.</p>
       </header>
 
-      <!-- ==================== 2. INFO CABANG (jam, alamat + CTA) ==================== -->
       <section class="sz-panel" aria-label="Info klinik">
         <div class="sz-panel__group sz-hours">
-          <div class="sz-panel__head">
-            <h2 class="sz-panel__label">Jam Operasional (WIB)</h2>
-          </div>
+          <div class="sz-panel__head"><h2 class="sz-panel__label">Jam Operasional (WIB)</h2></div>
           <dl class="sz-hours__list">
-            <div class="sz-hours__item" data-day="1"><dt>Senin</dt><dd><time datetime="09:00">09:00</time> - <time datetime="20:00">20:00</time></dd></div>
-            <div class="sz-hours__item" data-day="2"><dt>Selasa</dt><dd><time datetime="09:00">09:00</time> - <time datetime="20:00">20:00</time></dd></div>
-            <div class="sz-hours__item" data-day="3"><dt>Rabu</dt><dd><time datetime="09:00">09:00</time> - <time datetime="20:00">20:00</time></dd></div>
-            <div class="sz-hours__item" data-day="4"><dt>Kamis</dt><dd><time datetime="09:00">09:00</time> - <time datetime="20:00">20:00</time></dd></div>
-            <div class="sz-hours__item" data-day="5"><dt>Jumat</dt><dd><time datetime="09:00">09:00</time> - <time datetime="20:00">20:00</time></dd></div>
-            <div class="sz-hours__item" data-day="6"><dt>Sabtu</dt><dd><time datetime="09:00">09:00</time> - <time datetime="20:00">20:00</time></dd></div>
-            <div class="sz-hours__item" data-day="0"><dt>Minggu</dt><dd><time datetime="09:00">09:00</time> - <time datetime="20:00">20:00</time></dd></div>
+          <div class="sz-hours__item" data-day="1"><dt>Senin</dt><dd><time datetime="09:00">09:00</time> - <time datetime="20:00">20:00</time></dd></div>
+          <div class="sz-hours__item" data-day="2"><dt>Selasa</dt><dd><time datetime="09:00">09:00</time> - <time datetime="20:00">20:00</time></dd></div>
+          <div class="sz-hours__item" data-day="3"><dt>Rabu</dt><dd><time datetime="09:00">09:00</time> - <time datetime="20:00">20:00</time></dd></div>
+          <div class="sz-hours__item" data-day="4"><dt>Kamis</dt><dd><time datetime="09:00">09:00</time> - <time datetime="20:00">20:00</time></dd></div>
+          <div class="sz-hours__item" data-day="5"><dt>Jumat</dt><dd><time datetime="09:00">09:00</time> - <time datetime="20:00">20:00</time></dd></div>
+          <div class="sz-hours__item" data-day="6"><dt>Sabtu</dt><dd><time datetime="09:00">09:00</time> - <time datetime="20:00">20:00</time></dd></div>
+          <div class="sz-hours__item" data-day="0"><dt>Minggu</dt><dd><time datetime="09:00">09:00</time> - <time datetime="20:00">20:00</time></dd></div>
           </dl>
         </div>
-
         <div class="sz-panel__group">
           <div class="sz-panel__head">
             <h2 class="sz-panel__label">Alamat</h2>
             <button type="button" class="sz-textbtn" id="szCopyAddress">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H6a2 2 0 0 0-2 2v12h2V3h10V1zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H10V7h9v14z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H6a2 2 0 0 0-2 2v12h2V3h10V1zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H10V7h9v14z"></path></svg>
               <span id="szCopyLabel">Salin alamat</span>
             </button>
           </div>
           <p class="sz-panel__address" id="szAddress">Jl. Soekarno Hatta (Binjai Supermall), Kel. Timbang Langkat, Kec. Binjai Timur, Binjai, Sumatera Utara 20735</p>
           <span class="sz-visually-hidden" aria-live="polite" id="szCopyStatus"></span>
-
           <div class="sz-panel__actions">
-            <a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20treatment%20sozo%20di%20Sozo%20Skin%20Clinic%20Binjai%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener" class="sz-btn sz-btn--primary sozo-master-cta">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            <a href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener" class="sz-btn sz-btn--primary sozo-master-cta">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path></svg>
               <span>Buat Jadwal</span>
             </a>
-            <a href="https://www.google.com/maps/dir/?api=1&destination=Sozo%20Skin%20Clinic%20-%20Binjai" target="_blank" rel="noopener" class="sz-btn sz-btn--outline">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Sozo+Skin+Clinic+-+Binjai%2C+Jl.+Soekarno+Hatta+%28Binjai+Supermall%29%2C+Kel.+Timbang+Langkat%2C+Kec.+Binjai+Timur%2C+Binjai%2C+Sumatera+Utara+20735" target="_blank" rel="noopener" class="sz-btn sz-btn--outline">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"></path></svg>
               <span>Petunjuk Arah</span>
             </a>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 3. GALERI KLINIK ==================== -->
       <section class="sz-gallery" aria-label="Galeri foto Sozo Skin Clinic Binjai">
         <div class="sz-gallery__stage" id="szGalleryStage">
-          <img id="szGalleryMain" src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-binjai-1.webp" alt="Ruang Sozo Skin Clinic Binjai" width="1600" height="1600" loading="eager" fetchpriority="high" decoding="async" draggable="false">
+          <img id="szGalleryMain" src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-binjai-1.webp" alt="Ruang Sozo Skin Clinic Binjai" width="1600" height="1600" loading="eager" decoding="async" draggable="false">
           <button type="button" class="sz-gallery__nav sz-gallery__nav--prev" id="szGalleryPrev" aria-label="Foto sebelumnya">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
           </button>
           <button type="button" class="sz-gallery__nav sz-gallery__nav--next" id="szGalleryNext" aria-label="Foto selanjutnya">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
           </button>
           <span class="sz-gallery__count" id="szGalleryCount" aria-live="polite">1 / 3</span>
         </div>
-
         <div class="sz-gallery__thumbs">
-          <button type="button" class="sz-gallery__thumb" aria-current="true" data-full="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-binjai-1.webp" data-alt="Ruang Sozo Skin Clinic Binjai" aria-label="Foto 1: ruang klinik">
-            <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-binjai-1.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
-          </button>
-          <button type="button" class="sz-gallery__thumb" data-full="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-binjai-2.webp" data-alt="Ruang Sozo Skin Clinic Binjai" aria-label="Foto 2: ruang klinik">
-            <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-binjai-2.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
-          </button>
-          <button type="button" class="sz-gallery__thumb" data-full="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-binjai-3.webp" data-alt="Ruang Sozo Skin Clinic Binjai" aria-label="Foto 3: ruang klinik">
-            <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-binjai-3.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
-          </button>
+        <button type="button" class="sz-gallery__thumb" aria-current="true" data-full="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-binjai-1.webp" data-alt="Ruang Sozo Skin Clinic Binjai" aria-label="Foto 1: ruang klinik">
+          <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-binjai-1.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="sz-gallery__thumb" data-full="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-binjai-2.webp" data-alt="Ruang Sozo Skin Clinic Binjai" aria-label="Foto 2: ruang klinik">
+          <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-binjai-2.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="sz-gallery__thumb" data-full="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-binjai-3.webp" data-alt="Ruang Sozo Skin Clinic Binjai" aria-label="Foto 3: ruang klinik">
+          <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-binjai-3.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+        </button>
         </div>
       </section>
-
     </div>
+
+    <!-- ==================== PROMO GRAND OPENING BINJAI ==================== -->
+    <section class="sz-go" id="szPromoGrandOpening" aria-labelledby="szGoTitle" hidden>
+      <div class="sz-go__head">
+        <div class="sz-go__head-text">
+          <p class="sz-go__eyebrow">Promo Grand Opening · 25 Desember 2026 – 8 Januari 2027</p>
+          <h2 class="sz-go__title" id="szGoTitle">Diskon hingga 80% khusus customer baru</h2>
+          <p class="sz-go__lead">Berlaku di cabang Binjai. Klik treatment di bawah untuk langsung reservasi via WhatsApp.</p>
+        </div>
+        <a href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener" class="sz-btn sz-btn--primary sozo-master-cta">
+          <span>Tanya Promo via WhatsApp</span>
+        </a>
+      </div>
+      <div class="sz-go__tabs" role="tablist" aria-label="Kategori promo Grand Opening Binjai">
+      <button type="button" class="sz-go__tab" role="tab" id="szTabGlow" aria-controls="szPanelGlow" aria-selected="true">Kulit Bening</button>
+      <button type="button" class="sz-go__tab" role="tab" id="szTabAcne" aria-controls="szPanelAcne" aria-selected="false">Bopeng &amp; Jerawat</button>
+      <button type="button" class="sz-go__tab" role="tab" id="szTabHair" aria-controls="szPanelHair" aria-selected="false">Rambut</button>
+      <button type="button" class="sz-go__tab" role="tab" id="szTabSlim" aria-controls="szPanelSlim" aria-selected="false">Slimming</button>
+      <button type="button" class="sz-go__tab" role="tab" id="szTabPaket" aria-controls="szPanelPaket" aria-selected="false">Paket Bopeng</button>
+      </div>
+    <div class="sz-go__panel" role="tabpanel" id="szPanelGlow" aria-labelledby="szTabGlow">
+     <div class="sz-go__list">
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Skin Bright Facial</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">299rb</del><strong class="sz-go__now">Rp149rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Pink Lips Laser</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">499rb</del><strong class="sz-go__now">Rp149rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Body Whitening Peel</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">299rb</del><strong class="sz-go__now">Rp199rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">2x IPL Glow</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">399rb</del><strong class="sz-go__now">Rp299rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Korean Lhala Peel</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">399rb</del><strong class="sz-go__now">Rp299rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">3x Hair Removal Underarm</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">747rb</del><strong class="sz-go__now">Rp299rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Underarm Brightening</span><span class="sz-go__sub">1x Underarm Peeling · 1x IPL Glow Underarm</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">698rb</del><strong class="sz-go__now">Rp349rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Hair Removal + Glow Peel</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">399rb</del><strong class="sz-go__now">Rp369rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Sozo Signature Facial</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">699rb</del><strong class="sz-go__now">Rp399rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Diamond Glow</span><span class="sz-go__sub">1x IPL Glow · 1x Diamond Peel · 1x Collagen Mask</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">797rb</del><strong class="sz-go__now">Rp399rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Hair Removal Brazilian VI</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">599rb</del><strong class="sz-go__now">Rp569rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Diamond Laser Facial</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">1.499rb</del><strong class="sz-go__now">Rp749rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">3-in-1 DermaGlow</span><span class="sz-go__sub">1x Dermapen · 1x Salmon DNA Skinbooster · 1x Pico Laser Rejuve</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">2.999rb</del><strong class="sz-go__now">Rp899rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">DNA Glow Skinbooster</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">1.499rb</del><strong class="sz-go__now">Rp899rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Luminous DNA Glow</span><span class="sz-go__sub">1x DNA Glow Skinbooster · 1x Laser Rejuve</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">2.698rb</del><strong class="sz-go__now">Rp1.299rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Rejuran Healer</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">6.499rb</del><strong class="sz-go__now">Rp3.599rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Botox Standard 50 Unit</span></span>
+        <span class="sz-go__prices"><strong class="sz-go__now">Rp2.495rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Rejuran HB Glow Boost</span><span class="sz-go__sub">1x Rejuran HB · 2x Rejuve Laser</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">10.196rb</del><strong class="sz-go__now">Rp4.699rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Immune Glow Infusion</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">599rb</del><strong class="sz-go__now">Rp399rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+     </div>
+    </div>
+    <div class="sz-go__panel" role="tabpanel" id="szPanelAcne" aria-labelledby="szTabAcne" hidden>
+     <div class="sz-go__list">
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Subsisi</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">299rb</del><strong class="sz-go__now">Rp249rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Acne Clear Facial</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">299rb</del><strong class="sz-go__now">Rp249rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">2x IPL Acne</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">798rb</del><strong class="sz-go__now">Rp299rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">2-in-1 Acne Combo</span><span class="sz-go__sub">1x IPL Acne · 1x Acne Peel</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">698rb</del><strong class="sz-go__now">Rp349rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Meso Acne</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">499rb</del><strong class="sz-go__now">Rp349rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Meso Pigment</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">599rb</del><strong class="sz-go__now">Rp349rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">PIH Laser Bekas Jerawat</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">1.199rb</del><strong class="sz-go__now">Rp399rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Bye Acne</span><span class="sz-go__sub">2x Biolight Acne · 1x IPL Acne · 1x Acne Peel · 7 FREE Skincare Product</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">1.197rb</del><strong class="sz-go__now">Rp689rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Acne Laser Facial</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">1.499rb</del><strong class="sz-go__now">Rp699rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">PRP Face (FREE Mini Facial)</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">1.648rb</del><strong class="sz-go__now">Rp799rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Scar Repair PRP I</span><span class="sz-go__sub">1x PRP · 1x Biolight Rejuve · 1x Collagen Mask · 1x Subsisi</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">1.996rb</del><strong class="sz-go__now">Rp1.199rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Meso Clear Skin Acne Combo</span><span class="sz-go__sub">2x IPL Acne · 2x Meso Acne (2cc) · 2x Biolight Acne</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">1.994rb</del><strong class="sz-go__now">Rp1.199rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+     </div>
+    </div>
+    <div class="sz-go__panel" role="tabpanel" id="szPanelHair" aria-labelledby="szTabHair" hidden>
+     <div class="sz-go__list">
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Hair Trial Package</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">379rb</del><strong class="sz-go__now">Rp250rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Express Hair Therapy</span><span class="sz-go__sub">1x Massage · 1x Custom Hair Serum · 1x Biolight Hair · 1x High Frequency</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">699rb</del><strong class="sz-go__now">Rp299rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Hair Grow Combo</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">1.847rb</del><strong class="sz-go__now">Rp879rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">PRP Hair (Free Hair Serum)</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">1.799rb</del><strong class="sz-go__now">Rp963rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Salmon DNA Hair</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">2.199rb</del><strong class="sz-go__now">Rp1.199rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">90 Days Hair Growth Program</span><span class="sz-go__sub">4x Hair Grow Booster · 4x Biolight Hair · 3x Custom Hair Serum · Hair Vitamin (3 Bulan)</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">8.736rb</del><strong class="sz-go__now">Rp3.999rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Exosome Hair Grow Combo</span><span class="sz-go__sub">1x Exosome Hair Grow · 1x Biolight Hair · FREE Custom Hair Serum · Hair Vitamin 1 Bulan</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">8.295rb</del><strong class="sz-go__now">Rp4.270rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+     </div>
+    </div>
+    <div class="sz-go__panel" role="tabpanel" id="szPanelSlim" aria-labelledby="szTabSlim" hidden>
+     <div class="sz-go__list">
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Radiofrequency Face</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">499rb</del><strong class="sz-go__now">Rp199rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Ultrasculpt</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">899rb</del><strong class="sz-go__now">Rp349rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Meso Slim Body Premium + FREE Ultrasculpt</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">2.298rb</del><strong class="sz-go__now">Rp799rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Meso Slim Body Premium + RF</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">2.398rb</del><strong class="sz-go__now">Rp849rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Weight Control Lite</span><span class="sz-go__sub">Fat Block isi 14 · Crave Block isi 14</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">2jt</del><strong class="sz-go__now">Rp910rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Meso V Line + Radiofrequency</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">1.498rb</del><strong class="sz-go__now">Rp899rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Advanced Slimming</span><span class="sz-go__sub">Twin Slimming / Twin Lipo Solution · 1x Meso Slim Body Premium · 1x RF Body</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">3.724rb</del><strong class="sz-go__now">Rp1.699rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Bye Bye Fat Advanced</span><span class="sz-go__sub">3x Meso Slim Body Premium · 2x Radiofrequency Body · 2x Ultrasculpt</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">7.993rb</del><strong class="sz-go__now">Rp4.099rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+     </div>
+    </div>
+    <div class="sz-go__panel" role="tabpanel" id="szPanelPaket" aria-labelledby="szTabPaket" hidden>
+     <div class="sz-go__list">
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Subsisi · Paket 3x</span><span class="sz-go__sub">Rp245rb/sesi (normal Rp299rb/sesi)</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">897rb</del><strong class="sz-go__now">Rp735rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">Subsisi · Paket 6x</span><span class="sz-go__sub">Rp239rb/sesi (normal Rp299rb/sesi)</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">1.794rb</del><strong class="sz-go__now">Rp1.434rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">PRP Face · Paket 3x</span><span class="sz-go__sub">Rp699rb/sesi (normal Rp1.499rb/sesi)</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">4.497rb</del><strong class="sz-go__now">Rp2.097rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+      <a class="sz-go__row sozo-master-cta" href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener">
+        <span class="sz-go__name-wrap"><span class="sz-go__name">PRP Face · Paket 6x</span><span class="sz-go__sub">Rp669rb/sesi (normal Rp1.499rb/sesi)</span></span>
+        <span class="sz-go__prices"><del class="sz-go__old">8.994rb</del><strong class="sz-go__now">Rp4.014rb</strong><svg class="sz-go__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </a>
+     </div>
+    </div>
+      <details class="sz-go__terms">
+        <summary>
+          <span>Syarat &amp; ketentuan berlaku</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </summary>
+        <ul>
+          <li>Periode Promo Grand Opening: 25 Desember 2026 – 8 Januari 2027.</li>
+          <li>Berlaku untuk customer baru SOZO Skin Clinic Binjai.</li>
+          <li>1 customer hanya dapat mengambil maksimal 2 promo untuk SKU yang berbeda.</li>
+          <li>DP Rp50.000 saat pembuatan appointment untuk mengamankan promo.</li>
+          <li>Promo tidak dapat digabungkan dengan promo atau voucher lain, dan tidak bisa diuangkan atau dipindahtangankan.</li>
+          <li>Harga belum termasuk service charge 5% dengan batas maksimal Rp150.000.</li>
+        </ul>
+      </details>
+    </section>
   </div>
 </div>
 
-<!-- ==================== JAVASCRIPT ==================== -->
-<!-- data-no-optimize: dikecualikan dari LiteSpeed "Delay JS" supaya galeri, salin alamat, dan status buka langsung jalan -->
+<!-- ==================== FLOATING PROMO GRAND OPENING BINJAI ==================== -->
+<aside class="sozo-cpromo" id="sozoFloatPromo" role="region" aria-label="Promo Grand Opening Sozo Skin Clinic Binjai">
+  <div class="sozo-cpromo__inner">
+    <div class="sozo-cpromo__copy">
+      <p class="sozo-cpromo__title"><span class="sozo-cpromo__spark" aria-hidden="true">&#10022;</span>Grand Opening Binjai!<span class="sozo-cpromo__spark" aria-hidden="true">&#10022;</span></p>
+      <p class="sozo-cpromo__sub">New Customer &middot; Diskon s.d. 80% &middot; Treatment Mulai 149RB</p>
+    </div>
+    <div class="sozo-cpromo__timer" aria-label="Sisa waktu promo Grand Opening">
+      <span class="sozo-cpromo__box" id="sozoBinjaiCdDays">00</span>
+      <span class="sozo-cpromo__sep" aria-hidden="true">:</span>
+      <span class="sozo-cpromo__box" id="sozoBinjaiCdHours">00</span>
+      <span class="sozo-cpromo__sep" aria-hidden="true">:</span>
+      <span class="sozo-cpromo__box" id="sozoBinjaiCdMins">00</span>
+      <span class="sozo-cpromo__sep" aria-hidden="true">:</span>
+      <span class="sozo-cpromo__box" id="sozoBinjaiCdSecs">00</span>
+    </div>
+    <div class="sozo-cpromo__actions">
+      <a href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" target="_blank" rel="noopener noreferrer" data-wa-src="organic" class="sozo-cpromo__cta sozo-master-cta" id="sozoBinjaiFloatPromoCta">
+        <span>Klaim Promo</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </a>
+      <button type="button" class="sozo-cpromo__close" id="sozoBinjaiFloatPromoClose" aria-label="Tutup banner promo">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<a href="https://api.whatsapp.com/send?phone=6285175225664&amp;text=Halo%2C%20saya%20lihat%20info%20Lokasi%20dan%20mau%20ambil%20promo%20treatment%20Sozo%20%5Bsrc%3AORG-LOK%5D" class="sozo-cpromo-wa is-hidden sozo-master-cta" id="sozoBinjaiWaFloat" target="_blank" rel="noopener noreferrer" data-wa-src="organic" aria-label="Buat Jadwal via WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path></svg>
+  <span>Buat Jadwal</span>
+</a>
+
 <script data-no-optimize="1">
 (function() {
   // Jam buka per hari dalam menit sejak 00:00 WIB. 0 = Minggu.
@@ -702,6 +1382,16 @@
     4: [540, 1200], 5: [540, 1200], 6: [540, 1200]
   };
   const DAY_NAMES = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+  // Periode Grand Opening Binjai (25 Desember 2026 - 8 Januari 2027).
+  // Sebelum PROMO_START section promo, tautan promo & floating banner TIDAK tampil;
+  // setelah PROMO_END otomatis hilang lagi. Halaman cabang tetap tampil normal.
+  const PROMO_START = '2026-12-25T00:00:00+07:00';
+  const PROMO_END = '2027-01-08T23:59:59+07:00';
+  function promoActive() {
+    const now = Date.now();
+    return now >= Date.parse(PROMO_START) && now <= Date.parse(PROMO_END);
+  }
 
   function fmt(mins) {
     return String(Math.floor(mins / 60)).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0');
@@ -880,9 +1570,173 @@
     });
   }
 
+  function setupGrandOpening() {
+    const jump = document.getElementById('szGoJump');
+    const section = document.getElementById('szPromoGrandOpening');
+    if (!section) return;
+
+    // Section & tautan promo hanya tampil selama periode promo (default hidden di HTML)
+    if (!promoActive()) {
+      if (jump) jump.hidden = true;
+      section.hidden = true;
+      return;
+    }
+    section.hidden = false;
+    if (jump) jump.hidden = false;
+
+    if (jump) {
+      jump.addEventListener('click', e => {
+        e.preventDefault();
+        section.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
+    }
+
+    const tabs = Array.from(section.querySelectorAll('.sz-go__tab[role="tab"]'));
+    const panels = Array.from(section.querySelectorAll('.sz-go__panel[role="tabpanel"]'));
+    function activate(tab) {
+      const targetId = tab.getAttribute('aria-controls');
+      tabs.forEach(t => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+      panels.forEach(p => { p.hidden = p.id !== targetId; });
+    }
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(tab));
+      tab.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        activate(next);
+        next.focus();
+      });
+    });
+  }
+
+  function setupFloatPromo() {
+    const bar = document.getElementById('sozoFloatPromo');
+    const fab = document.getElementById('sozoBinjaiWaFloat');
+    if (!bar || bar.dataset.init) return;
+
+    const targetTime = Date.parse(PROMO_END);
+    if (!promoActive()) {
+      if (bar.parentNode) bar.parentNode.removeChild(bar);
+      if (fab && fab.parentNode) fab.parentNode.removeChild(fab);
+      return;
+    }
+
+    bar.dataset.init = 'true';
+    document.body.classList.add('sozo-cpromo-active', 'sozo-cpromo-open');
+
+    if (bar.parentElement !== document.body) document.body.appendChild(bar);
+    if (fab && fab.parentElement !== document.body) document.body.appendChild(fab);
+
+    function findFixedContainer(el) {
+      let cur = el;
+      for (let i = 0; i < 4 && cur && cur !== document.body && cur !== document.documentElement; i++) {
+        if (window.getComputedStyle(cur).position === 'fixed') {
+          if (cur === el || cur.querySelectorAll('a, button').length === 1) return cur;
+          return null;
+        }
+        cur = cur.parentElement;
+      }
+      return null;
+    }
+
+    function hideExternalFabs() {
+      const candidates = document.querySelectorAll('.sozo-wa-float, .sozo-wa-float-btn, .sozo-floating-wa, .sozo-home-wa-float, #rsWaFloat, #exWaFloat, #sbWaFloat, #sozoGlobalWaFloat, a[href*="whatsapp.com"], a[href*="wa.me"], button');
+      candidates.forEach(el => {
+        if (el === fab || el === bar || bar.contains(el)) return;
+        if (el.closest('header, nav, [role="dialog"], [aria-modal="true"], .sozo-navbar, .sozo-nav-wrapper, .sozo-nav-container, .elementor-location-header, .elementor-popup-modal')) return;
+        const isKnown = el.classList.contains('sozo-wa-float')
+          || el.classList.contains('sozo-wa-float-btn')
+          || el.classList.contains('sozo-floating-wa')
+          || el.classList.contains('sozo-home-wa-float')
+          || el.id === 'rsWaFloat' || el.id === 'exWaFloat' || el.id === 'sbWaFloat' || el.id === 'sozoGlobalWaFloat';
+        const label = (el.getAttribute('aria-label') || el.textContent || '').trim().toLowerCase();
+        const href = (el.getAttribute('href') || '').toLowerCase();
+        const isWaLink = href.indexOf('whatsapp.com') !== -1 || href.indexOf('wa.me') !== -1;
+        if (!isKnown && label.indexOf('buat jadwal') === -1 && !isWaLink) return;
+        const fixedNode = findFixedContainer(el);
+        if (!isKnown && !fixedNode) return;
+        const target = fixedNode || el;
+        if (target === bar || target === fab) return;
+        target.setAttribute('data-sozo-cpromo-dup', '1');
+        target.style.setProperty('display', 'none', 'important');
+      });
+    }
+
+    const elD = document.getElementById('sozoBinjaiCdDays');
+    const elH = document.getElementById('sozoBinjaiCdHours');
+    const elM = document.getElementById('sozoBinjaiCdMins');
+    const elS = document.getElementById('sozoBinjaiCdSecs');
+    const closeBtn = document.getElementById('sozoBinjaiFloatPromoClose');
+
+    let promoDismissed = false;
+    let ticking = false;
+
+    hideExternalFabs();
+
+    function updateFabVisibility() {
+      ticking = false;
+      if (!fab || !promoDismissed) return;
+      const zone = window.innerWidth <= 768 ? 220 : 180;
+      const distanceToBottom = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+      fab.classList.toggle('is-hidden', distanceToBottom < zone);
+    }
+
+    function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+    function updateTimer() {
+      const diff = Math.max(0, targetTime - Date.now());
+      if (elD) elD.textContent = pad(Math.floor(diff / 86400000));
+      if (elH) elH.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+      if (elM) elM.textContent = pad(Math.floor((diff % 3600000) / 60000));
+      if (elS) elS.textContent = pad(Math.floor((diff % 60000) / 1000));
+    }
+
+    updateTimer();
+    const timerId = setInterval(updateTimer, 1000);
+
+    setTimeout(() => {
+      hideExternalFabs();
+      if (!bar.classList.contains('is-dismissed')) bar.classList.add('is-visible');
+    }, 350);
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        promoDismissed = true;
+        bar.classList.remove('is-visible');
+        bar.classList.add('is-dismissed');
+        document.body.classList.remove('sozo-cpromo-open');
+        clearInterval(timerId);
+        hideExternalFabs();
+        if (fab) {
+          fab.classList.remove('is-hidden');
+          updateFabVisibility();
+        }
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      if (promoDismissed && !ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateFabVisibility);
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      if (promoDismissed) updateFabVisibility();
+    });
+
+    window.addEventListener('load', () => {
+      hideExternalFabs();
+      if (promoDismissed) updateFabVisibility();
+    });
+
+    setTimeout(hideExternalFabs, 900);
+  }
+
   function init() {
     // Tiap fitur jalan sendiri, supaya error di satu bagian tidak mematikan yang lain
-    [setupHours, setupCopy, setupGallery].forEach(fn => {
+    [setupHours, setupCopy, setupGallery, setupGrandOpening, setupFloatPromo].forEach(fn => {
       try { fn(); } catch (err) { console.error('[sz-branch]', err); }
     });
   }
