@@ -232,28 +232,103 @@ function sozo_render_category_gallery_slider($category_slug, $custom_wa_link = '
 }
 
 
-// ============ 4B. PROMO CUSTOMER BARU: YEAR END GLOW ============
-// Banner + daftar harga ini tampil otomatis sampai 'end' (WIB). Lewat dari itu,
-// halaman kembali ke hero dan urutan section lama. Setelah tanggal berakhir atau
-// setiap ganti isi: Purge All di LiteSpeed Cache.
-function sozo_yeg_config() {
+// ============ 4B. PROMO PERIODE (Year End -> 1.1 -> New Year) ============
+// Hero dan daftar harga (tab) berganti otomatis per periode (WIB).
+// Semua periode yang belum lewat ikut dicetak di HTML; yang aktif dipilih di
+// browser pengunjung (JS bagian 8), jadi tetap tepat waktu walau halaman
+// tersimpan di cache LiteSpeed. Server juga menandai periode aktif (class is-on)
+// sebagai tampilan awal. Setiap ganti isi: Purge All di LiteSpeed Cache.
+function sozo_promo_phases() {
+    $up = 'https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/';
     return array(
-        'enabled'     => true,
-        'end'         => '2026-12-31 23:59:59',
-        'title'       => 'Last Call! Promo Akhir Tahun Diskon s.d. 70%',
-        'date_label'  => '24–31 Desember 2026',
-        'highlight'   => 'Treatment mulai 199RB',
-        'lockup'      => 'https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/yead-end-glow-nobg.webp',
-        'lockup_alt'  => 'Year End Glow, Steal The Show',
-        // Foto model background transparan (896x1120, badan menempel di sisi kanan gambar).
-        'model'       => 'https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/Gemini_Generated_Image_a82e148689212d45.webp',
+        array(
+            'id'         => 'yeg',
+            'start'      => '2026-12-24T00:00:00+07:00',
+            'end'        => '2026-12-31T23:59:59+07:00',
+            'variant'    => '',
+            'title'      => 'Last Call! Promo Akhir Tahun Diskon s.d. 70%',
+            'date_label' => '24–31 Desember 2026',
+            'highlight'  => 'Treatment mulai 199RB',
+            'lockup'     => $up . 'yead-end-glow-nobg.webp',
+            'lockup_alt' => 'Year End Glow, Steal The Show',
+            'lockup_w'   => 0,
+            'lockup_h'   => 0,
+            // Foto model background transparan (896x1120, badan menempel di sisi kanan gambar).
+            'model'      => $up . 'Gemini_Generated_Image_a82e148689212d45.webp',
+            'model_w'    => 896,
+            'model_h'    => 1120,
+            'data'       => 'sozo_yeg_data',
+            'note'       => '<strong>Harga spesial kunjungan pertama di Sozo.</strong> Minimum transaksi Rp250.000, maksimal 2 treatment berbeda, DP Rp50.000.',
+            'foot'       => '* Hanya tersedia di outlet tertentu. Harga belum termasuk service charge 5% (maks. Rp150.000). Tidak dapat digabung dengan promo lain.',
+            'claim_note' => '<strong>Promo Year End Glow:</strong> Berlaku untuk booking dan transaksi 24–31 Desember 2026, hanya untuk customer yang belum pernah transaksi di SOZO. Minimum transaksi Rp250.000, maksimal 2 treatment yang berbeda, dan DP Rp50.000 saat membuat appointment. Tidak dapat digabungkan dengan promo lainnya.',
+        ),
+        array(
+            'id'         => 'p11',
+            'start'      => '2027-01-01T00:00:00+07:00',
+            'end'        => '2027-01-03T23:59:59+07:00',
+            'variant'    => 'p11',
+            'title'      => 'Promo 1.1 New Year Deals, Treatment Mulai 199RB',
+            'date_label' => '31 Desember 2026 – 3 Januari 2027',
+            'highlight'  => 'Untuk pasien lama &amp; baru · Cicilan 0%',
+            'lockup'     => $up . 'sozo-promo-11-lockup.webp',
+            'lockup_alt' => 'Sozo New Year Promo, New Year Deals 1.1 Promonya Fantastis',
+            'lockup_w'   => 780,
+            'lockup_h'   => 712,
+            'model'      => '',
+            'data'       => 'sozo_p11_data',
+            'note'       => '<strong>Promo 1.1 untuk pasien lama &amp; baru.</strong> Booking s.d. 3 Januari 2027, transaksi s.d. 5 Januari 2027.',
+            'foot'       => '* Hanya tersedia di outlet tertentu, konfirmasi ketersediaan cabang saat booking. Tidak dapat digabung dengan promo, voucher, atau diskon lainnya.',
+            'claim_note' => '<strong>Promo 1.1 New Year Deals:</strong> Berlaku untuk booking 31 Desember 2026–3 Januari 2027 dan transaksi 31 Desember 2026–5 Januari 2027, untuk pasien lama dan baru di seluruh klinik SOZO Skin. Tidak dapat digabungkan dengan promo, voucher, atau diskon lainnya dan tidak dapat diuangkan. Perubahan jadwal booking setelah periode promo tidak menggunakan harga promo. Treatment bertanda (*) hanya tersedia di outlet tertentu.',
+        ),
+        array(
+            'id'         => 'ny',
+            'start'      => '2027-01-04T00:00:00+07:00',
+            'end'        => '2027-01-31T23:59:59+07:00',
+            'variant'    => 'ny',
+            'title'      => 'Promo Januari 2027, Treatment Favorit Mulai 399RB',
+            'date_label' => '1–31 Januari 2027',
+            'highlight'  => 'Cicilan 0% · Cashback s.d. 500RB',
+            'lockup'     => $up . 'sozo-ny-new-year-lockup.webp',
+            'lockup_alt' => 'New Year, New Beauty',
+            'lockup_w'   => 1100,
+            'lockup_h'   => 410,
+            'model'      => $up . 'sozo-ny-hero-model.webp',
+            'model_w'    => 2560,
+            'model_h'    => 1428,
+            'data'       => '',
+            'note'       => '',
+            'foot'       => '',
+            'claim_note' => '<strong>Cashback s.d. Rp500.000:</strong> Pakai kode SOZOSPECIAL saat bayar dengan Indodana PayLater, periode 1–31 Januari 2027. S&amp;K berlaku.',
+        ),
     );
 }
 
+// Periode aktif menurut jam server (dipakai sebagai tampilan awal saja).
+function sozo_promo_phase_now() {
+    $now = time();
+    foreach (sozo_promo_phases() as $p) {
+        if ($now >= strtotime($p['start']) && $now <= strtotime($p['end'])) return $p;
+    }
+    return null;
+}
+
+// Periode yang belum lewat (ikut dicetak supaya bisa dipilih di browser).
+function sozo_promo_phases_upcoming() {
+    $now = time();
+    return array_values(array_filter(sozo_promo_phases(), function($p) use ($now) {
+        return strtotime($p['end']) >= $now;
+    }));
+}
+
+function sozo_promo_phase_attrs($p) {
+    $cur = sozo_promo_phase_now();
+    $on  = $cur && $cur['id'] === $p['id'];
+    return ' data-szp-start="' . esc_attr($p['start']) . '" data-szp-end="' . esc_attr($p['end']) . '" data-szp="' . esc_attr($p['id']) . '"' . ($on ? ' data-szp-on="1"' : '');
+}
+
+// Masih ada promo periode (Year End/1.1/New Year) yang perlu tampil?
 function sozo_yeg_is_active() {
-    $cfg = sozo_yeg_config();
-    $tz  = new DateTimeZone('Asia/Jakarta');
-    return $cfg['enabled'] && new DateTime('now', $tz) <= new DateTime($cfg['end'], $tz);
+    return count(sozo_promo_phases_upcoming()) > 0;
 }
 
 // Format item: [nama, harga asli (ribu, 0 = tanpa harga coret), harga promo (ribu), isi paket, 1 = unggulan]
@@ -263,7 +338,7 @@ function sozo_yeg_data() {
             ['Harga di bawah 200RB', [
                 ['Pink Lips Laser', 499, 199], ['IPL Glow', 399, 199], ['Whitening Peel', 299, 199]]],
             ['Harga di bawah 500RB', [
-                ['Laser Picolux', 1199, 399, '', 1], ['Korean LHALA Peel', 789, 299], ['DPL Glow Face*', 499, 249], ['Sakura Pink Lips', 999, 399, 'Baby Pink Lips, Pink Lips Laser'],
+                ['Picolux Laser', 1199, 399, '', 1], ['Korean LHALA Peel', 789, 299], ['DPL Face Glow*', 499, 249], ['Sakura Pink Lips', 999, 399, 'Baby Pink Lips, Pink Lips Laser'],
                 ['Sozo Signature Facial', 699, 399], ['Botox 10 Unit', 0, 499], ['Immune Glow Infusion', 599, 399], ['Meso Pigment', 629, 399],
                 ['2in1 Instant Glow', 698, 398, 'IPL Glow, Skin Bright Facial'], ['2in1 Glow Facial', 798, 398, 'Pink Lips Laser, Skin Bright Facial'],
                 ['2in1 Face Glow', 898, 398, 'IPL Glow, Pink Lips Laser'], ['2in1 LHALA Brightening Combo', 1188, 449, 'IPL Glow, LHALA Peel'],
@@ -271,7 +346,7 @@ function sozo_yeg_data() {
                 ['3in1 Brightening Combo', 897, 499, 'Diamond Peel, IPL Glow, Glow Peel'],
                 ['Korean LHALA Body', 1599, 499, 'Pilih 1 area: Underarm, Inner Thigh, Neck, Knee, Elbow']]],
             ['Harga di bawah 1JT', [
-                ['Combo Glow Infusion + IPL Glow', 998, 549], ['2in1 Glow Laser', 1498, 599, 'Laser Picolux, Glow Peel'],
+                ['Combo Glow Infusion + IPL Glow', 998, 549], ['2in1 Glow Laser', 1498, 599, 'Picolux Laser, Glow Peel'],
                 ['Dazzling Glow', 1746, 599, 'Massage, Rejuve Laser, Glow Peel', 1],
                 ['3in1 LHALA KoreanGlow', 2926, 699, 'Korean LHALA Peel, Glow Facial, Rejuve Laser', 1],
                 ['Body Rejuve Laser', 1998, 699], ['Diamond Laser Facial', 1499, 699], ['Premium Glow Infusion', 1199, 949]]],
@@ -335,12 +410,12 @@ function sozo_yeg_data() {
             ['Harga di bawah 250RB', [
                 ['Trial Package', 430, 249, 'Konsultasi gratis, Biolight Hair, Hair Serum'], ['Scalp Facial Lite*', 699, 249, 'Oxy Spray, High Frequency, Phototherapy, Laser Treatment', 1]]],
             ['Harga di bawah 500RB', [
-                ['Brow Grow', 899, 499, 'Microneedle Brow Grow Serum'], ['Express Hair Therapy*', 699, 299, 'Massage, Custom Hair Serum (dipakai saat treatment), High Frequency, Biolight Hair'],
+                ['Brow Grow', 899, 499, 'Microneedle Brow Grow Serum'], ['Express Hair Therapy', 699, 299, 'Massage, Custom Hair Serum (dipakai saat treatment), High Frequency, Biolight Hair'],
                 ['Onsen Spa Lite*', 1000, 325, '14 langkah rejuvenasi rambut dan kulit kepala', 1]]],
             ['Hair Grow Combo', [
                 ['30 Days Baby Hair Grow', 1070, 659, 'Serum, Vitamin, Biolight Hair, Konsultasi Dokter'],
-                ['Hair Grow Combo', 1965, 849, 'Hair Grow Booster, Biolight Hair, gratis Custom Hair Serum', 1],
-                ['PRP Hair Grow Combo', 2560, 1149, 'PRP Hair, Biolight Hair, gratis Custom Hair Serum, Hair Vitamin']]]
+                ['Hair Grow Booster Combo', 1965, 849, 'Hair Grow Booster, Biolight Hair, gratis Custom Hair Serum', 1],
+                ['PRP Hair Growth Combo', 2560, 1149, 'PRP Hair, Biolight Hair, gratis Custom Hair Serum, Hair Vitamin']]]
         ]],
         ['id' => 'anti-aging', 'tab' => 'Anti Aging', 'title' => 'Promo Anti Aging', 'groups' => [
             ['Anti Wrinkles + Glow', [
@@ -354,12 +429,119 @@ function sozo_yeg_data() {
     ];
 }
 
+// Promo 1.1 New Year Deals (sumber: 4 poster 1.1, periode 31 Des 2026 - 3 Jan 2027)
+function sozo_p11_data() {
+    return [
+        ['id' => 'skin', 'tab' => 'Skin', 'title' => 'Promo 1.1 Skin Treatment', 'groups' => [
+            ['New Year, New Launch', [
+                ['3in1 LHALA Korean Glow', 2926, 879, 'Korean LHALA Peel, Glow Facial, Rejuve Laser', 1],
+                ['Radiant Skin Glow', 0, 1549, 'Premium Glow Infusion, 2x Lightening Supplements isi 30'],
+                ['Vitaran H Single', 2500, 1799],
+                ['Radiance Bright Kit', 649, 445, 'Facial Wash, Serum, Night Cream, Moisturizer, Sunscreen']]],
+            ['Glowing Sempurna Mulai 100RB-an', [
+                ['Pink Lips Laser', 499, 199, '', 1], ['IPL Glow', 399, 199, '', 1], ['2in1 Brightening Combo', 698, 299, 'IPL Glow, Glow Peel'],
+                ['SOZO Signature Facial', 699, 449], ['Sakura Pink Lips', 1099, 449],
+                ['Korean LHALA Body', 1599, 599, 'Per area: Underarm, Inner Thigh, Neck, Knee, Elbow'],
+                ['Diamond Laser Facial', 1499, 799], ['Body Rejuve Laser', 1998, 899], ['Premium Glow Infusion', 1199, 1049],
+                ['3in1 Dermaglow', 2999, 1199, 'Dermapen, Salmon DNA Skinbooster, Pico Laser Rejuve'],
+                ['Premium Lightening Supplements isi 30', 1490, 1349], ['Sylfirm*', 7999, 3749]]]
+        ]],
+        ['id' => 'slimming', 'tab' => 'Slimming', 'title' => 'Promo 1.1 Slimming & Contouring', 'groups' => [
+            ['Harga di bawah 500RB', [
+                ['Radiofrequency Body', 999, 299, '', 1], ['Ultrasculpt*', 899, 349], ['CaloBurn*', 999, 349]]],
+            ['Harga di bawah 1JT', [
+                ['Meso V Line + RF Face', 1498, 849, '', 1], ['Meso BloatAway + Lymph Drain*', 2398, 799],
+                ['Weight Control Lite*', 1926, 839], ['Fat Block Slimming*', 1926, 859],
+                ['Meso Slim Body Premium + RF Body', 2398, 899], ['Meso Metabolic Boost + Ultrasculpt', 2398, 899],
+                ['HIFU Full Face*', 1499, 999, '', 1], ['HIFU Arm &amp; Bra Fat*', 2499, 999]]],
+            ['Kontrol Lemak dengan Hemat', [
+                ['3in1 Weight Control', 2899, 1149, 'Fat Block isi 14, Crave Block isi 14, Ultrasculpt'],
+                ['Metabolic Burn', 3998, 1599, 'Calorie Burn isi 14, Meso Metabolic Boost, Radiofrequency'],
+                ['Weight Control Max*', 4000, 1599, 'Fat Block isi 30, Crave Block isi 30']]],
+            ['Kontur Wajah 1JT-an', [
+                ['Liftera Double Chin + Neck*', 3099, 1149], ['Korean V-Lift* Liftera', 2498, 1549, 'Meso V Line, Liftera2 HIFU Double Chin*'],
+                ['Liftera2 HIFU Mid Lower Face (Cheek)*', 3999, 1859], ['2in1 Meso V Line + HIFU Full Face*', 2498, 1899]]],
+            ['Paket Langsing di Tahun Baru', [
+                ['Korean V-Lift II* Liftera', 5658, 3199, 'Meso V Line, Liftera2 HIFU Double Chin*, Botox Standard 40 Units'],
+                ['Bye Bye Fat Advanced', 7993, 3599, '3x Meso Slim Body Premium, 2x Radiofrequency Body, 2x Ultrasculpt'],
+                ['Body Slimming Premium I', 6595, 3699, '4x Meso Slim Body Premium, 3x RF Body'],
+                ['Korean V Shape I', 5392, 3799, '2x Meso V Line, 2x RF Face, Botox Standard 40 Units'],
+                ['Ultimate Slimming', 14584, 5799, '2x Meso Metabolic Boost, 2x Meso Slim Body Premium, 8x RF Body/Ultrasculpt, 4x Consultation']]]
+        ]],
+        ['id' => 'acne-scar', 'tab' => 'Acne & Scar', 'title' => 'Promo 1.1 Acne & Scar', 'groups' => [
+            ['Solusi Tepat Sembuhkan Jerawat', [
+                ['2in1 Acne Combo', 698, 349, 'IPL Acne, Acne Peel', 1], ['Acne Clear Facial + IPL Acne', 698, 448],
+                ['Acne Injection + Acne Clear Facial + Biolight Acne', 627, 547], ['Meso Acne + Biolight Acne', 698, 598],
+                ['Korean Back I', 1047, 599, 'IPL Acne, Backne Peel, Acne Lotion'], ['Acne Laser Facial', 1499, 799],
+                ['Acne Microbotox Standard', 1898, 799, '20 unit'], ['Acne Microbotox Hydration', 2896, 1299, '20 unit'],
+                ['Meso Redness Relief Advanced Combo', 2394, 1549, '2x IPL Acne, 2x Meso Redness, 2x Meso Acne'],
+                ['30 Days Acne Program Ultimate', 5942, 1799, 'Acne Laser, 2x Biolight Acne, IPL Acne, 2x Acne Injection, Microbotox, FREE 7 Skin Product', 1],
+                ['60 Days Acne Program Ultimate', 7396, 2149, 'Acne Laser, 3x Biolight Acne, 2x Acne Peel, 2x IPL Acne, 4x Acne Injection, Microbotox, FREE 7 Skin Product']]],
+            ['Pudarkan Bekas Jerawat Kehitaman', [
+                ['PIH Laser', 1199, 799], ['Korean LHALA Peel + PIH Laser', 1988, 899], ['PIH Laser + Post Acne Spots Booster', 4396, 1698]]],
+            ['Ratakan Bopeng dengan Cepat', [
+                ['PRP Face', 1499, 899], ['Laser CO2 + Subcision*', 1798, 948, '', 1], ['Rejuran Scar', 5499, 2799],
+                ['Premium Subcision', 5947, 3190, 'Rejuran Scar, Subsisi, Mini Facial'],
+                ['Premium Scar Repair PRP I', 7695, 3999, 'PRP, Biolight Rejuve, Collagen Mask, Subsisi, Rejuran Scar'],
+                ['PRP Scar Repair Advanced', 7390, 4249, '4x PRP, 2x Biolight Rejuve, 2x Collagen Mask, 2x Subsisi']]]
+        ]],
+        ['id' => 'hair-removal', 'tab' => 'Hair Removal', 'title' => 'Promo 1.1 Hair Removal', 'groups' => [
+            ['Harga di bawah 500RB', [
+                ['Basic Combo Hair Removal', 748, 399, 'IPL Hair Removal Underarm, IPL Hair Removal Brazilian VI', 1],
+                ['Korean Back II', 698, 449, 'IPL Glow, Body Whitening Peel'], ['Bright &amp; Ready', 548, 490, 'IPL Hair Removal Underarm, Skin Bright Facial'],
+                ['Hair Removal Underarm + Glow Buy 1 Get 1', 898, 499], ['Korean Arms', 1197, 499, 'IPL Glow, Hair Removal Medium, Body Whitening Peel']]],
+            ['Harga di bawah 1JT', [
+                ['2in1 LHALA Underarm Glow', 2199, 599, 'IPL Glow Body, Korean LHALA Body', 1],
+                ['Sleek &amp; Toned Underarms', 748, 599, 'RF Lengan Atas, IPL Hair Removal Underarm'],
+                ['Korean Legs', 1497, 599, 'IPL Glow, Hair Removal Large, Body Whitening Peel'],
+                ['Hair Removal Underarm + Glow Buy 2 Get 3', 1347, 719],
+                ['3in1 LHALA Underarm Glow', 2199, 859, 'IPL Glow Body, Korean LHALA Body, IPL Underarm Hair Removal'],
+                ['Hair Removal Double Glow', 1297, 899, 'IPL Hair Removal Underarm + Glow, IPL Intimate Glow'],
+                ['Hair Removal Hands Buy 2 Get 3', 1647, 899], ['Hair Removal Underarm 1 Year', 2988, 949, '', 1]]],
+            ['Harga 1JT ke atas', [
+                ['2in1 LHALA Intimate Glow', 2199, 1219, 'IPL Glow Body, Korean LHALA Body, IPL Brazilian VI Hair Removal'],
+                ['Hair Removal Legs Buy 2 Get 3', 2547, 1439], ['Hair Removal Underarm + Glow 1 Year', 4788, 1849],
+                ['Hair Removal Medium / Brazilian V 1 Year', 5988, 2499], ['Hair Removal Large 1 Year', 9588, 4299],
+                ['Botox Underarm Standard', 7000, 2799, '100 unit']]]
+        ]],
+        ['id' => 'hair-grow', 'tab' => 'Hair Grow', 'title' => 'Promo 1.1 Hair Grow', 'groups' => [
+            ['Harga di bawah 500RB', [
+                ['Scalp Clear', 378, 299, 'Medicated Dandruff Control Serum, Medicated Dandruff Control Shampoo'],
+                ['Scalp Facial*', 799, 299, 'Oxy Spray, Scalp Scrub, High Frequency, Phototherapy, Laser Treatment', 1],
+                ['Onsen Spa Lite*', 1000, 325], ['Express Hair Therapy', 699, 349, 'Massage, Custom Hair Serum, High Frequency, Biolight Hair'],
+                ['Brow Grow', 899, 449]]],
+            ['Kuatkan Rambut dari Akarnya', [
+                ['Beard Grow', 999, 549], ['Hair Grow Booster Combo', 1847, 949, 'Hair Grow Booster, Biolight Hair, Custom Hair Serum', 1],
+                ['Hair Grow Booster Combo For Men', 2096, 1099, 'Hair Grow Booster, Biolight Hair, Hair Loss Blocker for Men 1 bulan, FREE Custom Hair Serum'],
+                ['Salmon DNA', 2199, 1399], ['PRP Hair Growth Combo', 2446, 1449, 'PRP Hair, Biolight Hair, Custom Hair Serum, Hair Vitamin', 1]]],
+            ['Program Rambut 3 Bulan', [
+                ['Exosome Hair Grow Combo', 8295, 4099, 'Exosome Hair Grow, Biolight Hair, FREE Custom Hair Serum, Hair Vitamin 1 bulan'],
+                ['90 Days Hair Growth Program', 7538, 4199, '4x Hair Grow Booster, 4x Biolight Hair, 3x Custom Hair Serum, Hair Vitamin 3 bulan'],
+                ['90 Days Hair Restoration Program', 8736, 4499, '2x Hair Grow Booster, 2x PRP Hair Grow, 4x Biolight Hair, 3x FREE Custom Hair Serum, Hair Vitamin 3 bulan']]]
+        ]],
+        ['id' => 'anti-aging', 'tab' => 'Anti Aging', 'title' => 'Promo 1.1 Anti Aging', 'groups' => [
+            ['Awali Tahun dengan Skinbooster Premium', [
+                ['Luminous DNA Glow', 2698, 1299, 'DNA Glow Skinbooster, Rejuve Laser', 1],
+                ['Korean Glass Skin', 3198, 1899, 'Glass Skinbooster, Rejuve Laser'],
+                ['Signature Glass Skin', 4198, 2599, 'Sozo Pink Bomb, Rejuve Laser'],
+                ['Rejuran Eye + Laser Picolux', 6198, 2999],
+                ['Rejuran Healer Glow Boost', 8497, 4249, 'Rejuran Healer, 2x Rejuve Laser', 1],
+                ['Jalupro + Rejuve Laser', 9599, 4598, 'Jalupro, Laser Picolux'],
+                ['Xela Rederm + Rejuve Laser', 9599, 4598, 'Xela Rederm, Laser Picolux'],
+                ['Rejuran HB Glow Boost', 10196, 4699, 'Rejuran HB, 2x Rejuve Laser'],
+                ['Juvelook + Rejuve Laser', 12197, 5898, 'Juvelook, Laser Picolux']]],
+            ['Miliki Wajah Kencang &amp; Segar', [
+                ['Bi-Dens', 8000, 4499, '', 1], ['UltraCol 100', 7000, 4849], ['UltraCol 200', 9000, 5449]]]
+        ]]
+    ];
+}
+
 function sozo_yeg_num($n) {
     return number_format($n, 0, ',', '.');
 }
 
 function sozo_yeg_includes($item) {
-    return empty($item[3]) ? '' : '<p class="yeg-inc">' . esc_html($item[3]) . '</p>';
+    return empty($item[3]) ? '' : '<p class="yeg-inc">' . esc_html(html_entity_decode($item[3])) . '</p>';
 }
 
 function sozo_yeg_price($item) {
@@ -368,54 +550,59 @@ function sozo_yeg_price($item) {
 }
 
 function sozo_yeg_claim($item) {
-    $name = str_replace('*', '', $item[0]);
+    $name = str_replace('*', '', html_entity_decode($item[0]));
     return '<a class="yeg-claim" href="' . esc_url(sozo_get_wa_link()) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr('Klaim promo ' . $name) . '">Klaim</a>';
 }
 
 function sozo_yeg_render_banner() {
-    $cfg = sozo_yeg_config();
-    ob_start(); ?>
-    <div class="yeg">
-        <section class="yeg-banner">
+    ob_start();
+    foreach (sozo_promo_phases_upcoming() as $cfg):
+        $variant = $cfg['variant'] ? ' yeg-banner--' . $cfg['variant'] : ''; ?>
+    <div class="yeg szp-phase"<?php echo sozo_promo_phase_attrs($cfg); ?>>
+        <section class="yeg-banner<?php echo esc_attr($variant); ?>">
             <?php if (!empty($cfg['model'])): ?>
-            <div class="yeg-banner__model"><img src="<?php echo esc_url($cfg['model']); ?>" alt="" width="896" height="1120" fetchpriority="high" decoding="async" data-no-lazy="1" onerror="this.parentNode.remove()"></div>
+            <div class="yeg-banner__model"><img src="<?php echo esc_url($cfg['model']); ?>" alt="" width="<?php echo (int) $cfg['model_w']; ?>" height="<?php echo (int) $cfg['model_h']; ?>" fetchpriority="high" decoding="async" data-no-lazy="1" onerror="this.parentNode.remove()"></div>
             <?php endif; ?>
             <div class="yeg-wrap yeg-banner__in">
                 <nav class="yeg-crumb" aria-label="Breadcrumb"><a href="https://sozoskinclinic.com/">Beranda</a><span aria-hidden="true">/</span><strong aria-current="page">Promo</strong></nav>
-                <img class="yeg-lockup" src="<?php echo esc_url($cfg['lockup']); ?>" alt="<?php echo esc_attr($cfg['lockup_alt']); ?>" decoding="async" data-no-lazy="1">
+                <img class="yeg-lockup" src="<?php echo esc_url($cfg['lockup']); ?>" alt="<?php echo esc_attr($cfg['lockup_alt']); ?>"<?php if ($cfg['lockup_w']) echo ' width="' . (int) $cfg['lockup_w'] . '" height="' . (int) $cfg['lockup_h'] . '"'; ?> decoding="async" data-no-lazy="1">
                 <h1><?php echo esc_html($cfg['title']); ?></h1>
-                <div class="yeg-banner__meta"><span class="yeg-date"><?php echo esc_html($cfg['date_label']); ?></span><span class="yeg-new"><?php echo esc_html($cfg['highlight']); ?></span></div>
+                <div class="yeg-banner__meta"><span class="yeg-date"><?php echo esc_html($cfg['date_label']); ?></span><span class="yeg-new"><?php echo wp_kses_post($cfg['highlight']); ?></span></div>
             </div>
         </section>
     </div>
-    <?php return ob_get_clean();
+    <?php endforeach;
+    return ob_get_clean();
 }
 
-// Daftar harga customer baru: [sozo_promo_pricelist]
+// Daftar harga promo periode (tab kategori): [sozo_promo_pricelist]
 add_shortcode('sozo_promo_pricelist', function() {
-    if (!sozo_yeg_is_active()) return '';
-    $categories = sozo_yeg_data();
-    ob_start(); ?>
-    <div class="yeg" id="promo-customer-baru">
+    ob_start();
+    foreach (sozo_promo_phases_upcoming() as $phase):
+        if (empty($phase['data']) || !function_exists($phase['data'])) continue;
+        $categories = call_user_func($phase['data']);
+        $px = $phase['id'];
+        $variant = $phase['variant'] ? ' yeg--' . $phase['variant'] : ''; ?>
+    <div class="yeg yeg-pl szp-phase<?php echo esc_attr($variant); ?>" id="promo-customer-baru-<?php echo esc_attr($px); ?>"<?php echo sozo_promo_phase_attrs($phase); ?>>
         <div class="yeg-tabs">
             <div class="yeg-wrap yeg-tabs__in" role="tablist" aria-label="Kategori promo">
                 <?php foreach ($categories as $n => $cat): ?>
-                <button class="yeg-tab" type="button" role="tab" id="yeg-tab-<?php echo esc_attr($cat['id']); ?>" aria-controls="promo-<?php echo esc_attr($cat['id']); ?>" aria-selected="<?php echo $n === 0 ? 'true' : 'false'; ?>"<?php echo $n === 0 ? '' : ' tabindex="-1"'; ?>><?php echo esc_html($cat['tab']); ?></button>
+                <button class="yeg-tab" type="button" role="tab" id="yeg-tab-<?php echo esc_attr($px . '-' . $cat['id']); ?>" aria-controls="promo-<?php echo esc_attr($px . '-' . $cat['id']); ?>" data-hash="promo-<?php echo esc_attr($cat['id']); ?>" aria-selected="<?php echo $n === 0 ? 'true' : 'false'; ?>"<?php echo $n === 0 ? '' : ' tabindex="-1"'; ?>><?php echo esc_html($cat['tab']); ?></button>
                 <?php endforeach; ?>
             </div>
         </div>
         <?php foreach ($categories as $n => $cat): ?>
-        <section class="yeg-list yeg-panel" id="promo-<?php echo esc_attr($cat['id']); ?>" role="tabpanel" aria-labelledby="yeg-tab-<?php echo esc_attr($cat['id']); ?>"<?php echo $n === 0 ? '' : ' hidden'; ?>>
+        <section class="yeg-list yeg-panel" id="promo-<?php echo esc_attr($px . '-' . $cat['id']); ?>" role="tabpanel" aria-labelledby="yeg-tab-<?php echo esc_attr($px . '-' . $cat['id']); ?>"<?php echo $n === 0 ? '' : ' hidden'; ?>>
             <div class="yeg-wrap">
                 <div class="yeg-head">
                     <h2><?php echo esc_html($cat['title']); ?></h2>
-                    <p><strong>Harga spesial kunjungan pertama di Sozo.</strong> Minimum transaksi Rp250.000, maksimal 2 treatment berbeda, DP Rp50.000.</p>
+                    <p><?php echo wp_kses_post($phase['note']); ?></p>
                 </div>
                 <ul class="yeg-top">
                     <?php foreach ($cat['groups'] as $group): foreach ($group[1] as $item): if (empty($item[4])) continue; ?>
                     <li>
-                        <span class="yeg-save">Hemat <?php echo sozo_yeg_num($item[1] - $item[2]); ?>RB</span>
-                        <h3><?php echo esc_html($item[0]); ?></h3>
+                        <?php if ($item[1] > $item[2]): ?><span class="yeg-save">Hemat <?php echo sozo_yeg_num($item[1] - $item[2]); ?>RB</span><?php endif; ?>
+                        <h3><?php echo esc_html(html_entity_decode($item[0])); ?></h3>
                         <?php echo sozo_yeg_includes($item); ?>
                         <div class="yeg-top__foot"><?php echo sozo_yeg_price($item) . sozo_yeg_claim($item); ?></div>
                     </li>
@@ -424,20 +611,21 @@ add_shortcode('sozo_promo_pricelist', function() {
                 <div class="yeg-groups">
                     <?php foreach ($cat['groups'] as $group): $rest = count($group[1]) - 6; ?>
                     <div class="yeg-group">
-                        <h3><?php echo esc_html($group[0]); ?></h3>
+                        <h3><?php echo esc_html(html_entity_decode($group[0])); ?></h3>
                         <?php foreach ($group[1] as $item): ?>
-                        <div class="yeg-row"><div><p class="yeg-name"><?php echo esc_html($item[0]); ?></p><?php echo sozo_yeg_includes($item); ?></div><?php echo sozo_yeg_price($item) . sozo_yeg_claim($item); ?></div>
+                        <div class="yeg-row"><div><p class="yeg-name"><?php echo esc_html(html_entity_decode($item[0])); ?></p><?php echo sozo_yeg_includes($item); ?></div><?php echo sozo_yeg_price($item) . sozo_yeg_claim($item); ?></div>
                         <?php endforeach; ?>
                         <?php if ($rest > 0): ?><button class="yeg-more" type="button">Lihat <?php echo $rest; ?> promo lainnya</button><?php endif; ?>
                     </div>
                     <?php endforeach; ?>
                 </div>
-                <p class="yeg-foot">* Hanya tersedia di outlet tertentu. Harga belum termasuk service charge 5% (maks. Rp150.000). Tidak dapat digabung dengan promo lain.</p>
+                <p class="yeg-foot"><?php echo esc_html($phase['foot']); ?></p>
             </div>
         </section>
         <?php endforeach; ?>
     </div>
-    <?php return ob_get_clean();
+    <?php endforeach;
+    return ob_get_clean();
 });
 
 
@@ -524,7 +712,7 @@ add_shortcode('sozo_promo_list', function() {
             <div class="wrap">
                 <div class="section-head">
                     <div>
-                        <span class="section-eyebrow"><?php echo $yeg ? 'Promo Desember' : 'Semua Promo'; ?></span>
+                        <span class="section-eyebrow"><?php echo $yeg ? 'Promo Januari 2027' : 'Semua Promo'; ?></span>
                         <h2><?php echo $yeg ? 'Promo Member &amp; Non Member' : 'Pilih Sesuai Kebutuhanmu'; ?></h2>
                     </div>
                     <p><?php echo $yeg ? 'Promo umum dan paket perawatan bulan ini, lengkap dengan harga member dan non member.' : 'Dapatkan penawaran harga terbaik untuk perawatan impianmu bulan ini.'; ?></p>
@@ -587,9 +775,9 @@ add_shortcode('sozo_promo_claim', function() {
                         </div>
                         <div class="claim-note">
                             <p>* <strong>Syarat & Ketentuan:</strong> Berlaku untuk booking periode bulan ini. Harga belum termasuk service charge 5% (maks. Rp150.000). Masa berlaku paket perawatan: 6 bulan dari tanggal pembelian. Promo tersedia hanya di outlet tertentu.</p>
-                            <?php if (sozo_yeg_is_active()): ?>
-                            <p style="margin-top: 10px !important;">* <strong>Promo Year End Glow:</strong> Berlaku untuk booking dan transaksi 24–31 Desember 2026, hanya untuk customer yang belum pernah transaksi di SOZO. Minimum transaksi Rp250.000, maksimal 2 treatment yang berbeda, dan DP Rp50.000 saat membuat appointment. Tidak dapat digabungkan dengan promo lainnya.</p>
-                            <?php endif; ?>
+                            <?php foreach (sozo_promo_phases_upcoming() as $phase): if (empty($phase['claim_note'])) continue; ?>
+                            <p class="szp-phase" style="margin-top: 10px !important;"<?php echo sozo_promo_phase_attrs($phase); ?>>* <?php echo wp_kses_post($phase['claim_note']); ?></p>
+                            <?php endforeach; ?>
                         </div>
                     </div>
                 </div>
@@ -1511,6 +1699,71 @@ add_action('wp_head', function() {
             .yeg-more { display: block !important; width: 100% !important; min-height: 48px !important; border: 0 !important; border-top: 1px solid var(--border) !important; background: var(--blush) !important; color: var(--navy) !important; font: 600 14px/1 "Poppins", sans-serif !important; cursor: pointer !important; }
             .yeg-group.is-open .yeg-more { display: none !important; }
         }
+
+        /* ---------- Periode promo (diatur JS bagian 8) ---------- */
+        .szp-phase { display: none !important; }
+        .szp-phase[data-szp-on] { display: block !important; }
+
+        /* ---------- Banner 1.1 New Year Deals ---------- */
+        .yeg-banner--p11 {
+            color: #1A2080 !important;
+            background:
+                radial-gradient(30% 80% at 82% 50%, rgba(255, 196, 168, 0.9) 0%, rgba(255, 196, 168, 0) 100%),
+                radial-gradient(35% 90% at 0% 100%, rgba(157, 224, 207, 0.55) 0%, rgba(157, 224, 207, 0) 100%),
+                linear-gradient(100deg, #FFF3EB 0%, #FFE3D4 50%, #FFCDB6 100%) !important;
+        }
+        .yeg-banner--p11 .yeg-banner__in { padding: 26px 0 44px !important; min-height: 300px !important; }
+        .yeg-banner--p11 .yeg-crumb a { color: rgba(26, 32, 128, 0.72) !important; }
+        .yeg-banner--p11 .yeg-lockup {
+            position: absolute !important; right: -8px !important; top: 50% !important; transform: translateY(-50%) !important;
+            height: 292px !important; width: auto !important; margin: 0 !important;
+        }
+        .yeg-banner--p11 h1 { max-width: 640px !important; margin-top: 34px !important; color: #1A2080 !important; }
+        .yeg-banner--p11 .yeg-date { background: #BDEBDD !important; color: #1A2080 !important; }
+        .yeg-banner--p11 .yeg-new { color: #1A2080 !important; font-weight: 600 !important; }
+
+        /* ---------- Banner New Year, New Beauty ---------- */
+        .yeg-banner--ny {
+            color: #6E1765 !important;
+            background: linear-gradient(120deg, #5FB3B5 0%, #9FD0C4 35%, #E9EDC2 70%, #F7F1B5 100%) !important;
+        }
+        .yeg-banner--ny .yeg-banner__model {
+            right: 0 !important; width: min(60%, 880px) !important;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%) !important;
+            mask-image: linear-gradient(90deg, transparent 0%, #000 22%) !important;
+        }
+        .yeg-banner--ny .yeg-banner__model img { top: 0 !important; right: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: right 22% !important; }
+        .yeg-banner--ny .yeg-banner__in { padding: 22px 0 40px !important; }
+        .yeg-banner--ny .yeg-crumb a { color: rgba(110, 23, 101, 0.75) !important; }
+        .yeg-banner--ny .yeg-lockup { height: 132px !important; margin: 8px 0 6px -8px !important; }
+        .yeg-banner--ny h1 { max-width: 640px !important; color: #6E1765 !important; }
+        .yeg-banner--ny .yeg-date { background: #FFFFFF !important; color: #6E1765 !important; }
+        .yeg-banner--ny .yeg-new { color: #6E1765 !important; font-weight: 600 !important; }
+
+        /* ---------- Daftar harga 1.1 (warna poster) ---------- */
+        .yeg--p11 { --red: #E44B57; --red-light: #F27A6C; --blush: #FFF4EE; --blush-border: #F9D8C9; }
+        .yeg--p11 .yeg-group > h3 { background: linear-gradient(90deg, #9DE0CF 0%, #DDF4EC 100%) !important; color: #1A2080 !important; }
+
+        @media (max-width: 1024px) {
+            .yeg-banner--p11 .yeg-lockup { height: 220px !important; right: -16px !important; }
+            .yeg-banner--p11 h1, .yeg-banner--ny h1 { max-width: 440px !important; }
+        }
+        @media (max-width: 768px) {
+            .yeg-banner--p11 .yeg-banner__in { min-height: 0 !important; padding: 14px 0 24px !important; }
+            .yeg-banner--p11 .yeg-lockup { position: static !important; transform: none !important; height: 150px !important; margin: 6px 0 4px -6px !important; }
+            .yeg-banner--p11 h1 { margin-top: 0 !important; }
+            .yeg-banner--ny .yeg-banner__model {
+                width: 50% !important; height: 100% !important; bottom: 0 !important;
+                -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%) !important;
+                mask-image: linear-gradient(90deg, transparent 0%, #000 45%) !important;
+            }
+            .yeg-banner--ny .yeg-banner__model img { width: 100% !important; object-position: 86% 16% !important; }
+            .yeg-banner--ny .yeg-banner__in { padding: 14px 0 24px !important; }
+            .yeg-banner--ny .yeg-lockup { height: 92px !important; margin: 8px 0 4px -4px !important; }
+            .yeg-banner--ny h1 { max-width: 60% !important; font-size: clamp(20px, 5.6vw, 28px) !important; }
+            .yeg-banner--ny .yeg-banner__meta { max-width: 70% !important; }
+        }
+
         @media (prefers-reduced-motion: reduce) { .yeg * { transition: none !important; } }
     </style>
     <?php
@@ -1521,55 +1774,71 @@ add_action('wp_footer', function() {
     ?>
     <script id="sozo-yeg-js">
     (function() {
-        const root = document.getElementById('promo-customer-baru');
-        if (!root || root.dataset.init) return;
-        root.dataset.init = 'true';
-        const tabs = Array.from(root.querySelectorAll('.yeg-tab'));
-        const strip = root.querySelector('.yeg-tabs__in');
-
-        function select(tab, focus) {
-            tabs.forEach(function(item) {
-                const active = item === tab;
-                item.setAttribute('aria-selected', active ? 'true' : 'false');
-                item.tabIndex = active ? 0 : -1;
-                document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
+        // 1) Pilih periode promo yang aktif menurut jam pengunjung (aman dari cache)
+        function szpApply() {
+            var now = Date.now(), next = Infinity;
+            document.querySelectorAll('[data-szp-start]').forEach(function(el) {
+                var s = Date.parse(el.getAttribute('data-szp-start')), e = Date.parse(el.getAttribute('data-szp-end'));
+                if (now >= s && now <= e) el.setAttribute('data-szp-on', '1'); else el.removeAttribute('data-szp-on');
+                if (s > now) next = Math.min(next, s);
+                if (e >= now) next = Math.min(next, e + 1000);
             });
-            strip.scrollLeft = tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
-            if (focus) tab.focus({ preventScroll: true });
-            // Kalau sudah scroll jauh, kembali ke awal daftar kategori yang baru dibuka
-            if (root.getBoundingClientRect().top < 0) document.getElementById(tab.getAttribute('aria-controls')).scrollIntoView();
+            if (next !== Infinity && next - now < 86400000) setTimeout(szpApply, next - now + 500);
         }
+        szpApply();
 
-        root.addEventListener('click', function(event) {
-            const tab = event.target.closest('.yeg-tab');
-            if (tab) return select(tab);
-            const more = event.target.closest('.yeg-more');
-            if (more) more.parentNode.classList.add('is-open');
-        });
-        strip.addEventListener('keydown', function(event) {
-            const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-            if (!step) return;
-            event.preventDefault();
-            select(tabs[(tabs.indexOf(document.activeElement) + step + tabs.length) % tabs.length], true);
-        });
+        // 2) Tab kategori per daftar harga
+        document.querySelectorAll('.yeg-pl').forEach(function(root) {
+            if (root.dataset.init) return;
+            root.dataset.init = 'true';
+            const tabs = Array.from(root.querySelectorAll('.yeg-tab'));
+            const strip = root.querySelector('.yeg-tabs__in');
+            if (!tabs.length || !strip) return;
 
-        // Tab menempel tepat di bawah header Elementor yang sticky
-        let lastTop = -1;
-        function syncTop() {
-            let top = 0;
-            document.querySelectorAll('.elementor-location-header, header .elementor-sticky--active, .elementor-location-header .elementor-sticky--active').forEach(function(el) {
-                if (getComputedStyle(el).position === 'fixed') top = Math.max(top, el.getBoundingClientRect().bottom);
+            function select(tab, focus) {
+                tabs.forEach(function(item) {
+                    const active = item === tab;
+                    item.setAttribute('aria-selected', active ? 'true' : 'false');
+                    item.tabIndex = active ? 0 : -1;
+                    document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
+                });
+                strip.scrollLeft = tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
+                if (focus) tab.focus({ preventScroll: true });
+                // Kalau sudah scroll jauh, kembali ke awal daftar kategori yang baru dibuka
+                if (root.getBoundingClientRect().top < 0) document.getElementById(tab.getAttribute('aria-controls')).scrollIntoView();
+            }
+
+            root.addEventListener('click', function(event) {
+                const tab = event.target.closest('.yeg-tab');
+                if (tab) return select(tab);
+                const more = event.target.closest('.yeg-more');
+                if (more) more.parentNode.classList.add('is-open');
             });
-            top = Math.round(top);
-            if (top !== lastTop) { lastTop = top; root.style.setProperty('--yeg-top', top + 'px'); }
-        }
-        window.addEventListener('scroll', syncTop, { passive: true });
-        window.addEventListener('resize', syncTop);
-        syncTop();
+            strip.addEventListener('keydown', function(event) {
+                const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+                if (!step) return;
+                event.preventDefault();
+                select(tabs[(tabs.indexOf(document.activeElement) + step + tabs.length) % tabs.length], true);
+            });
 
-        // Link langsung ke kategori, contoh: /promo/#promo-slimming
-        const linked = tabs.find(function(tab) { return '#' + tab.getAttribute('aria-controls') === location.hash; });
-        if (linked) { select(linked); root.scrollIntoView(); }
+            // Tab menempel tepat di bawah header Elementor yang sticky
+            let lastTop = -1;
+            function syncTop() {
+                let top = 0;
+                document.querySelectorAll('.elementor-location-header, header .elementor-sticky--active, .elementor-location-header .elementor-sticky--active').forEach(function(el) {
+                    if (getComputedStyle(el).position === 'fixed') top = Math.max(top, el.getBoundingClientRect().bottom);
+                });
+                top = Math.round(top);
+                if (top !== lastTop) { lastTop = top; root.style.setProperty('--yeg-top', top + 'px'); }
+            }
+            window.addEventListener('scroll', syncTop, { passive: true });
+            window.addEventListener('resize', syncTop);
+            syncTop();
+
+            // Link langsung ke kategori, contoh: /promo/#promo-slimming (hanya daftar yang aktif)
+            const linked = tabs.find(function(tab) { return '#' + tab.dataset.hash === location.hash; });
+            if (linked && root.hasAttribute('data-szp-on')) { select(linked); root.scrollIntoView(); }
+        });
     })();
     </script>
     <?php

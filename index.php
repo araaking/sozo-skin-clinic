@@ -1456,6 +1456,141 @@ if (!function_exists('sozo_homepage_shortcode')) {
             font-size: 12px !important;
         }
     }
+
+    /* ============================================================
+       NEW YEAR, NEW BEAUTY (mulai 1 Jan 2027) - slide 1, 4, 5
+       ============================================================ */
+    .sozo-hero-v2a .v2a-slide--ny,
+    .sozo-hero-v2a .v2a-slide--ps,
+    .sozo-hero-v2a .v2a-slide--tm {
+        display: flex !important;
+        align-items: center !important;
+        padding: 40px 0 74px 0 !important;
+    }
+
+    /* ---- SLIDE 1: NEW YEAR ---- */
+    .sozo-hero-v2a .v2a-slide--ny { background: linear-gradient(120deg, #5FB3B5 0%, #9FD0C4 35%, #E9EDC2 70%, #F7F1B5 100%) !important; }
+    .sozo-hero-v2a .v2a-ny__media { position: absolute !important; top: 0 !important; right: 0 !important; bottom: 0 !important; width: min(100%, 1440px) !important; z-index: 0 !important; pointer-events: none !important; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%) !important; mask-image: linear-gradient(to right, transparent 0%, #000 14%) !important; }
+    .sozo-hero-v2a .v2a-ny__img { display: block !important; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover !important; object-position: right 20% !important; }
+    .sozo-hero-v2a .v2a-ny__scrim { position: absolute !important; inset: 0 !important; z-index: 1 !important; pointer-events: none !important; background: linear-gradient(90deg, rgba(255,250,253,.62) 0%, rgba(255,250,253,.40) 38%, rgba(255,250,253,0) 58%) !important; }
+    .sozo-hero-v2a .v2a-ny__content { max-width: 620px !important; text-align: left !important; }
+    .sozo-hero-v2a .v2a-ny__lockup { display: block !important; width: clamp(260px, 26vw, 380px) !important; height: auto !important; max-width: none !important; margin: 0 0 14px -8px !important; filter: drop-shadow(0 6px 14px rgba(110,23,101,.18)) !important; }
+    .sozo-hero-v2a .v2a-ny__title { margin: 0 0 12px 0 !important; padding: 0 !important; font-family: var(--font-family-primary) !important; font-size: clamp(30px, 3.2vw, 44px) !important; font-weight: 700 !important; line-height: 1.18 !important; color: #6E1765 !important; }
+    .sozo-hero-v2a .v2a-ny__desc { margin: 0 0 24px 0 !important; font-family: var(--font-family-primary) !important; font-size: 16px !important; font-weight: 500 !important; line-height: 1.6 !important; color: #4A3A55 !important; }
+    .sozo-hero-v2a .v2a-ny__cta { display: flex !important; flex-wrap: wrap !important; gap: 12px !important; }
+    .sozo-hero-v2a .v2a-ny__btn { display: inline-flex !important; align-items: center !important; gap: 8px !important; min-height: 48px !important; padding: 0 26px !important; border-radius: 999px !important; border: 1px solid transparent !important; font-family: var(--font-family-primary) !important; font-size: 14px !important; font-weight: 600 !important; line-height: 1 !important; white-space: nowrap !important; }
+    .sozo-hero-v2a .v2a-ny__btn--primary, .sozo-hero-v2a .v2a-ny__btn--primary:visited { background: linear-gradient(100deg, #6E1765, #9C3290) !important; color: #FFFFFF !important; box-shadow: 0 8px 20px rgba(110,23,101,.25) !important; }
+    .sozo-hero-v2a .v2a-ny__btn--outline, .sozo-hero-v2a .v2a-ny__btn--outline:visited { background: rgba(255,255,255,.55) !important; border-color: #6E1765 !important; color: #6E1765 !important; }
+    .sozo-hero-v2a .v2a-ny__proof { display: flex !important; margin: 26px 0 0 0 !important; padding: 16px 0 0 0 !important; border-top: 1px solid rgba(110,23,101,.18) !important; list-style: none !important; }
+    .sozo-hero-v2a .v2a-ny__proof li { margin: 0 !important; padding: 0 22px !important; border-left: 1px solid rgba(110,23,101,.18) !important; list-style: none !important; }
+    .sozo-hero-v2a .v2a-ny__proof li:first-child { padding-left: 0 !important; border-left: 0 !important; }
+    .sozo-hero-v2a .v2a-ny__proof a { display: block !important; }
+    .sozo-hero-v2a .v2a-ny__big { display: block !important; font-family: var(--font-family-editorial) !important; font-style: italic !important; font-weight: 700 !important; font-size: 26px !important; line-height: 1.1 !important; color: #8E2A84 !important; }
+    .sozo-hero-v2a .v2a-ny__small { display: block !important; margin-top: 4px !important; font-family: var(--font-family-primary) !important; font-size: 10.5px !important; font-weight: 600 !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: #5B4A66 !important; }
+
+    /* ---- SLIDE 4: PROMO SPECIAL JANUARI ---- */
+    .sozo-hero-v2a .v2a-slide--ps,
+    .sozo-hero-v2a .v2a-slide--tm {
+        background:
+            linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px) 0 0 / 48px 48px,
+            linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px) 0 0 / 48px 48px,
+            linear-gradient(120deg, #6DB8BA 0%, #A9D3C9 30%, #D9D3EC 62%, #F6EFB8 100%) !important;
+    }
+    .sozo-hero-v2a .v2a-slide--ps .v2a-inner { display: grid !important; grid-template-columns: 300px 1fr !important; gap: 36px !important; align-items: center !important; }
+    .sozo-hero-v2a .v2a-ps__flower { position: absolute !important; z-index: 1 !important; height: auto !important; max-width: none !important; pointer-events: none !important; filter: drop-shadow(0 10px 18px rgba(110,23,101,.15)) !important; }
+    .sozo-hero-v2a .v2a-ps__lockup { display: block !important; width: 100% !important; max-width: 280px !important; height: auto !important; margin: 0 0 6px -6px !important; }
+    .sozo-hero-v2a .v2a-ps__pill, .sozo-hero-v2a .v2a-tm__pill { display: inline-block !important; padding: 6px 14px !important; border-radius: 999px !important; background: rgba(255,255,255,.78) !important; color: #6E1765 !important; font-family: var(--font-family-primary) !important; font-size: 12px !important; font-weight: 700 !important; line-height: 1 !important; letter-spacing: .08em !important; }
+    .sozo-hero-v2a .v2a-ps__title, .sozo-hero-v2a .v2a-tm__title { margin: 10px 0 6px 0 !important; font-family: var(--font-family-primary) !important; font-size: clamp(28px, 3vw, 42px) !important; font-weight: 700 !important; line-height: 1.15 !important; color: #6E1765 !important; }
+    .sozo-hero-v2a .v2a-ps__title em, .sozo-hero-v2a .v2a-tm__title em { font-family: var(--font-family-editorial) !important; font-style: italic !important; font-weight: 700 !important; font-size: 1.07em !important; color: #8E2A84 !important; }
+    .sozo-hero-v2a .v2a-ps__sub, .sozo-hero-v2a .v2a-tm__sub { margin: 0 !important; font-family: var(--font-family-primary) !important; font-size: 15px !important; font-weight: 500 !important; line-height: 1.55 !important; color: #3F3350 !important; }
+    .sozo-hero-v2a .v2a-tm__sub b { color: #8E2A84 !important; }
+    .sozo-hero-v2a .v2a-ps__btn, .sozo-hero-v2a .v2a-ps__btn:visited, .sozo-hero-v2a .v2a-tm__btn, .sozo-hero-v2a .v2a-tm__btn:visited { display: inline-flex !important; align-items: center !important; gap: 8px !important; min-height: 46px !important; margin-top: 18px !important; padding: 0 24px !important; border-radius: 999px !important; background: linear-gradient(100deg, #6E1765, #9C3290) !important; color: #FFFFFF !important; font-family: var(--font-family-primary) !important; font-size: 14px !important; font-weight: 600 !important; line-height: 1 !important; box-shadow: 0 8px 20px rgba(110,23,101,.25) !important; }
+    .sozo-hero-v2a .v2a-ps__note, .sozo-hero-v2a .v2a-tm__note { margin: 10px 0 0 0 !important; font-family: var(--font-family-primary) !important; font-size: 11px !important; font-weight: 500 !important; line-height: 1.4 !important; color: #5B4A66 !important; }
+    .sozo-hero-v2a .v2a-ps__grid { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 14px !important; }
+    .sozo-hero-v2a .v2a-ps__card { position: relative !important; padding: 16px 16px 14px !important; border-radius: 18px !important; background: rgba(255,255,255,.80) !important; border: 1px solid rgba(255,255,255,.9) !important; box-shadow: 0 10px 24px rgba(110,23,101,.12) !important; }
+    .sozo-hero-v2a .v2a-ps__tag { position: absolute !important; top: -9px !important; right: 12px !important; padding: 3px 9px !important; border-radius: 999px !important; background: #FFE3A3 !important; color: #6E1765 !important; font-family: var(--font-family-primary) !important; font-size: 10px !important; font-weight: 700 !important; line-height: 1.3 !important; }
+    .sozo-hero-v2a .v2a-ps__name { margin: 0 !important; font-family: var(--font-family-primary) !important; font-size: 15px !important; font-weight: 700 !important; line-height: 1.25 !important; color: #3B1438 !important; }
+    .sozo-hero-v2a .v2a-ps__desc { margin: 4px 0 10px 0 !important; min-height: 32px !important; font-family: var(--font-family-primary) !important; font-size: 11.5px !important; line-height: 1.4 !important; color: #6A5A72 !important; }
+    .sozo-hero-v2a .v2a-ps__price { display: flex !important; align-items: center !important; gap: 8px !important; margin: 0 !important; font-family: var(--font-family-primary) !important; }
+    .sozo-hero-v2a .v2a-ps__price s { font-size: 12px !important; font-weight: 500 !important; color: #8A7A92 !important; }
+    .sozo-hero-v2a .v2a-ps__price b { display: inline-block !important; padding: 5px 12px !important; border-radius: 999px !important; background: linear-gradient(100deg, #7E1F74, #B0459F) !important; color: #FFFFFF !important; font-size: 16px !important; font-weight: 700 !important; line-height: 1 !important; }
+
+    /* ---- SLIDE 5: TEBUS MURAH PRODUK NEW YEAR ---- */
+    .sozo-hero-v2a .v2a-tm__media { position: absolute !important; inset: 0 !important; z-index: 0 !important; overflow: hidden !important; container-type: size !important; }
+    .sozo-hero-v2a .v2a-tm__frame { position: absolute !important; right: 0 !important; top: 50% !important; width: max(100cqw, calc(100cqh * 2.3333)) !important; aspect-ratio: 2560 / 1097 !important; transform: translateY(-50%) !important; }
+    .sozo-hero-v2a .v2a-tm__frame img { display: block !important; width: 100% !important; height: 100% !important; max-width: none !important; }
+    .sozo-hero-v2a .v2a-tm__frame--m { display: none !important; }
+    .sozo-hero-v2a .v2a-tm__tag { position: absolute !important; transform: translate(-50%, -100%) !important; margin-top: -10px !important; display: flex !important; flex-direction: column !important; align-items: center !important; padding: 6px 12px 7px !important; border-radius: 12px !important; background: rgba(255,255,255,.94) !important; box-shadow: 0 8px 18px rgba(110,23,101,.18) !important; white-space: nowrap !important; font-family: var(--font-family-primary) !important; font-size: 10.5px !important; font-weight: 500 !important; line-height: 1.25 !important; color: #5B4A66 !important; }
+    .sozo-hero-v2a .v2a-tm__tag::after { content: "" !important; position: absolute !important; left: 50% !important; bottom: -5px !important; width: 10px !important; height: 10px !important; background: inherit !important; transform: translateX(-50%) rotate(45deg) !important; }
+    .sozo-hero-v2a .v2a-tm__tag s { font-size: 10px !important; color: #9A8AA2 !important; }
+    .sozo-hero-v2a .v2a-tm__tag b { font-size: 16px !important; font-weight: 700 !important; line-height: 1.15 !important; color: #8E2A84 !important; }
+    .sozo-hero-v2a .v2a-tm__tag i { font-style: normal !important; }
+    .sozo-hero-v2a .v2a-tm__content { position: relative !important; z-index: 2 !important; max-width: 470px !important; }
+
+    @media (min-width: 769px) and (max-width: 1420px) {
+        .sozo-hero-v2a .v2a-slide--ny .v2a-inner,
+        .sozo-hero-v2a .v2a-slide--ps .v2a-inner,
+        .sozo-hero-v2a .v2a-slide--tm .v2a-inner { padding-inline: 44px !important; }
+        .sozo-hero-v2a .v2a-ny__proof li { padding: 0 16px !important; }
+        .sozo-hero-v2a .v2a-ny__big { font-size: 22px !important; white-space: nowrap !important; }
+        .sozo-hero-v2a .v2a-ny__small { font-size: 9.5px !important; letter-spacing: .04em !important; white-space: nowrap !important; }
+    }
+    @media (max-width: 1100px) {
+        .sozo-hero-v2a .v2a-ny__content { max-width: 47vw !important; }
+        .sozo-hero-v2a .v2a-ny__title { font-size: clamp(26px, 2.9vw, 34px) !important; }
+        .sozo-hero-v2a .v2a-ny__proof li { padding: 0 14px !important; }
+        .sozo-hero-v2a .v2a-ny__big { font-size: 22px !important; }
+        .sozo-hero-v2a .v2a-slide--ps .v2a-inner { grid-template-columns: 230px 1fr !important; gap: 18px !important; }
+        .sozo-hero-v2a .v2a-ps__desc { display: none !important; }
+        .sozo-hero-v2a .v2a-ps__title, .sozo-hero-v2a .v2a-tm__title { font-size: clamp(24px, 2.8vw, 32px) !important; }
+        .sozo-hero-v2a .v2a-tm__content { max-width: 33vw !important; }
+        .sozo-hero-v2a .v2a-tm__sub { font-size: 14px !important; }
+        .sozo-hero-v2a .v2a-tm__tag i { display: none !important; }
+    }
+    @media (max-width: 768px) {
+        .sozo-hero-v2a .v2a-slide--ny,
+        .sozo-hero-v2a .v2a-slide--ps,
+        .sozo-hero-v2a .v2a-slide--tm { aspect-ratio: 1 / 1.05 !important; padding: 0 !important; align-items: flex-start !important; }
+        .sozo-hero-v2a .v2a-slide--ny .v2a-inner,
+        .sozo-hero-v2a .v2a-slide--ps .v2a-inner,
+        .sozo-hero-v2a .v2a-slide--tm .v2a-inner { padding: 16px 0 44px 0 !important; }
+        /* slide 1 */
+        .sozo-hero-v2a .v2a-ny__media { left: 0 !important; right: auto !important; width: 132% !important; -webkit-mask-image: none !important; mask-image: none !important; }
+        .sozo-hero-v2a .v2a-ny__img { object-position: 100% 10% !important; }
+        .sozo-hero-v2a .v2a-ny__scrim { background: linear-gradient(90deg, rgba(255,250,253,.78) 0%, rgba(255,250,253,.5) 42%, rgba(255,250,253,0) 58%) !important; }
+        .sozo-hero-v2a .v2a-ny__content { max-width: 54% !important; }
+        .sozo-hero-v2a .v2a-ny__lockup { width: 100% !important; max-width: 210px !important; margin: 0 0 8px -4px !important; }
+        .sozo-hero-v2a .v2a-ny__title { font-size: clamp(19px, 5.4vw, 26px) !important; margin-bottom: 6px !important; }
+        .sozo-hero-v2a .v2a-ny__desc { font-size: 12px !important; margin-bottom: 12px !important; }
+        .sozo-hero-v2a .v2a-ny__btn { min-height: 36px !important; padding: 0 14px !important; font-size: 12px !important; }
+        .sozo-hero-v2a .v2a-ny__btn--outline, .sozo-hero-v2a .v2a-ny__proof { display: none !important; }
+        /* slide 4 */
+        .sozo-hero-v2a .v2a-slide--ps .v2a-inner { grid-template-columns: 1fr !important; gap: 10px !important; }
+        .sozo-hero-v2a .v2a-ps__flower, .sozo-hero-v2a .v2a-ps__btn, .sozo-hero-v2a .v2a-ps__note, .sozo-hero-v2a .v2a-ps__desc { display: none !important; }
+        .sozo-hero-v2a .v2a-ps__lockup { max-width: 190px !important; }
+        .sozo-hero-v2a .v2a-ps__grid { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+        .sozo-hero-v2a .v2a-ps__card:nth-child(n+5) { display: none !important; }
+        .sozo-hero-v2a .v2a-ps__card { padding: 10px 10px 9px !important; border-radius: 14px !important; }
+        .sozo-hero-v2a .v2a-ps__name { font-size: 12px !important; }
+        .sozo-hero-v2a .v2a-ps__price b { font-size: 13px !important; padding: 4px 9px !important; }
+        .sozo-hero-v2a .v2a-ps__price s { font-size: 10.5px !important; }
+        .sozo-hero-v2a .v2a-ps__title, .sozo-hero-v2a .v2a-tm__title { font-size: clamp(20px, 5.8vw, 26px) !important; margin: 6px 0 4px 0 !important; }
+        .sozo-hero-v2a .v2a-ps__sub, .sozo-hero-v2a .v2a-tm__sub { font-size: 11.5px !important; }
+        .sozo-hero-v2a .v2a-ps__pill, .sozo-hero-v2a .v2a-tm__pill { font-size: 9.5px !important; padding: 4px 9px !important; }
+        /* slide 5 */
+        .sozo-hero-v2a .v2a-slide--tm { aspect-ratio: 1 / 1 !important; }
+        .sozo-hero-v2a .v2a-tm__frame--d { display: none !important; }
+        .sozo-hero-v2a .v2a-tm__frame--m { display: block !important; top: 0 !important; width: 100% !important; height: 100% !important; aspect-ratio: auto !important; transform: none !important; }
+        .sozo-hero-v2a .v2a-tm__content { max-width: 100% !important; }
+        .sozo-hero-v2a .v2a-tm__title br { display: none !important; }
+        .sozo-hero-v2a .v2a-tm__sub { margin-bottom: 0 !important; }
+        .sozo-hero-v2a .v2a-tm__btn { min-height: 32px !important; margin-top: 8px !important; padding: 0 13px !important; font-size: 11.5px !important; }
+        .sozo-hero-v2a .v2a-tm__note { display: none !important; }
+        .sozo-hero-v2a .v2a-tm__tag { padding: 3px 7px 4px !important; border-radius: 8px !important; margin-top: -6px !important; }
+        .sozo-hero-v2a .v2a-tm__tag s, .sozo-hero-v2a .v2a-tm__tag i { display: none !important; }
+        .sozo-hero-v2a .v2a-tm__tag b { font-size: 11px !important; }
+    }
+
 </style>
 
 <section class="sozo-hero-v2a" id="sozoHeroV2A">
@@ -1464,8 +1599,8 @@ if (!function_exists('sozo_homepage_shortcode')) {
     <div class="v2a-stage" role="region" aria-label="Promo dan Layanan Unggulan Sozo Skin Clinic">
         <div class="v2a-track" id="v2aTrack">
 
-            <!-- SLIDE 1: Hero Utama SEO + Year End Glow -->
-            <div class="v2a-slide v2a-slide--hero">
+            <!-- SLIDE 1 (s.d. 31 Des 2026): Hero Utama SEO + Year End Glow -->
+            <div class="v2a-slide v2a-slide--hero" data-end="2026-12-31T23:59:59+07:00">
                 <div class="v2a-hero-media">
                     <img class="v2a-hero-bg-img"
                          src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/hero-homepage-scaled.webp"
@@ -1537,6 +1672,31 @@ if (!function_exists('sozo_homepage_shortcode')) {
                 </div>
             </div>
 
+
+            <!-- SLIDE 1 (mulai 1 Jan 2027): Hero Utama SEO + New Year, New Beauty -->
+            <div class="v2a-slide v2a-slide--ny" data-start="2027-01-01T00:00:00+07:00">
+                <div class="v2a-ny__media">
+                    <img class="v2a-ny__img" src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-ny-hero-model.webp" alt="Promo New Year New Beauty Sozo Skin Clinic, cicilan 0% dan cashback" width="2560" height="1428" decoding="async">
+                </div>
+                <div class="v2a-ny__scrim" aria-hidden="true"></div>
+                <div class="v2a-inner">
+                    <div class="v2a-ny__content">
+                        <img class="v2a-ny__lockup" src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-ny-new-year-lockup.webp" alt="New Year, New Beauty" width="1100" height="410" decoding="async">
+                        <h1 class="v2a-ny__title">Klinik Kecantikan Terdekat Dari Rumahmu</h1>
+                        <p class="v2a-ny__desc">Atasi Berbagai Masalah Kulit dan Wajah</p>
+                        <div class="v2a-ny__cta">
+                            <a href="https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20General%20di%20Sozo%20%5Bsrc%3AORG-General%5D" target="_blank" rel="noopener noreferrer" data-wa-src="organic" class="v2a-ny__btn v2a-ny__btn--primary"><span>Klaim Promo New Year</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                            <a href="#treatment" class="v2a-ny__btn v2a-ny__btn--outline">Lihat Treatment</a>
+                        </div>
+                        <ul class="v2a-ny__proof" aria-label="Keunggulan Sozo Skin Clinic">
+                            <li><a href="#sozoPromoSection"><span class="v2a-ny__big">Cicilan 0%</span><span class="v2a-ny__small">Paylater &amp; kartu kredit</span></a></li>
+                            <li><a href="#sozoPromoSection"><span class="v2a-ny__big">Cashback 500rb</span><span class="v2a-ny__small">Pakai kode SOZOSPECIAL*</span></a></li>
+                            <li><a href="https://sozoskinclinic.com/lokasi/"><span class="v2a-ny__big">85+</span><span class="v2a-ny__small">Klinik di 30+ kota</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
             <!-- SLIDE 2: Korean LHALA Peel (foto polos via <picture>, teks & harga dari HTML) -->
             <div class="v2a-slide v2a-slide--lhala">
                 <picture class="v2a-lhala__media">
@@ -1565,7 +1725,7 @@ if (!function_exists('sozo_homepage_shortcode')) {
 
                         <p class="v2a-lhala__price">
                             <span class="v2a-lhala__from">Mulai dari</span>
-                            <span class="v2a-lhala__now">299RB<sup>*</sup></span>
+                            <span class="v2a-lhala__now">399RB<sup>*</sup></span>
                             <del class="v2a-lhala__old">789RB</del>
                         </p>
 
@@ -1583,7 +1743,7 @@ if (!function_exists('sozo_homepage_shortcode')) {
             </div>
 
             <!-- SLIDE 3: Grand Opening Cimahi, s.d. 4 Januari 2027 (Desktop 21:9 + Mobile 1:1 via <picture>) -->
-            <div class="v2a-slide v2a-slide--banner v2a-slide--cimahi">
+            <div class="v2a-slide v2a-slide--banner v2a-slide--cimahi" data-end="2027-01-04T23:59:59+07:00">
                 <a href="https://sozoskinclinic.com/lokasi/sozo-cimahi/" class="v2a-banner-link" aria-label="Promo Grand Opening Sozo Skin Clinic Cimahi">
                     <picture class="v2a-banner-picture">
                         <source media="(max-width: 768px)"
@@ -1600,7 +1760,7 @@ if (!function_exists('sozo_homepage_shortcode')) {
             </div>
 
             <!-- SLIDE 4: Promo New Customer Mulai 199RB (Desktop 21:9 + Mobile 1:1 via <picture>) -->
-            <div class="v2a-slide v2a-slide--banner v2a-slide--promo-grid">
+            <div class="v2a-slide v2a-slide--banner v2a-slide--promo-grid" data-end="2026-12-31T23:59:59+07:00">
                 <a href="#sozoPromoSection" class="v2a-banner-link" aria-label="Promo New Customer Mulai 199RB Sozo Skin Clinic">
                     <picture class="v2a-banner-picture">
                         <source media="(max-width: 768px)"
@@ -1616,8 +1776,33 @@ if (!function_exists('sozo_homepage_shortcode')) {
                 </a>
             </div>
 
+
+            <!-- SLIDE 4 (mulai 1 Jan 2027): Promo Special Januari (HTML) -->
+            <div class="v2a-slide v2a-slide--ps" data-start="2027-01-01T00:00:00+07:00">
+                <img class="v2a-ps__flower" src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-ny-flower-pink.webp" alt="" aria-hidden="true" style="width:90px;left:24%;top:-24px" loading="lazy">
+                <img class="v2a-ps__flower" src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-ny-flower-orange.webp" alt="" aria-hidden="true" style="width:120px;right:2%;bottom:6%" loading="lazy">
+                <div class="v2a-inner">
+                    <div class="v2a-ps__intro">
+                        <img class="v2a-ps__lockup" src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-ny-new-year-lockup.webp" alt="New Year, New Beauty" width="1100" height="410" loading="lazy" decoding="async">
+                        <span class="v2a-ps__pill">PROMO SPECIAL JANUARI</span>
+                        <h2 class="v2a-ps__title">Treatment <em>Favorit</em> Mulai 399rb</h2>
+                        <p class="v2a-ps__sub">Periode 1&ndash;31 Januari 2027. Bisa cicilan 0%.</p>
+                        <a href="#sozoPromoSection" class="v2a-ps__btn">Lihat Semua Promo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                        <p class="v2a-ps__note">*Harga non-member. S&amp;K berlaku.</p>
+                    </div>
+                    <div class="v2a-ps__grid">
+                            <div class="v2a-ps__card"><span class="v2a-ps__tag">Best Seller</span><p class="v2a-ps__name">Korean LHALA Peel</p><p class="v2a-ps__desc">Kusam terangkat, wajah tampak cerah</p><p class="v2a-ps__price"><s>789RB</s><b>399RB</b></p></div>
+                            <div class="v2a-ps__card"><p class="v2a-ps__name">Korean LHALA Body</p><p class="v2a-ps__desc">Ketiak, leher, siku, lutut, paha dalam (per area)</p><p class="v2a-ps__price"><s>1.599RB</s><b>599RB</b></p></div>
+                            <div class="v2a-ps__card"><p class="v2a-ps__name">3in1 LHALA Acne</p><p class="v2a-ps__desc">IPL Acne + LHALA Peel + Acne Solution</p><p class="v2a-ps__price"><s>1.298RB</s><b>699RB</b></p></div>
+                            <div class="v2a-ps__card"><p class="v2a-ps__name">2in1 LHALA Brightening</p><p class="v2a-ps__desc">LHALA Peel + IPL Glow + free Super Serum</p><p class="v2a-ps__price"><s>1.354RB</s><b>777RB</b></p></div>
+                            <div class="v2a-ps__card"><p class="v2a-ps__name">Diamond Laser Facial</p><p class="v2a-ps__desc">Facial laser untuk kulit halus &amp; bersih</p><p class="v2a-ps__price"><s>1.499RB</s><b>999RB</b></p></div>
+                            <div class="v2a-ps__card"><p class="v2a-ps__name">2in1 Meso V Line + RF Face</p><p class="v2a-ps__desc">Wajah tirus V-shape tanpa operasi</p><p class="v2a-ps__price"><s>1.498RB</s><b>1.099RB</b></p></div>
+                    </div>
+                </div>
+            </div>
+
             <!-- SLIDE 5: Tebus Murah Produk (Desktop 21:9 + Mobile 1:1 via <picture>) -->
-            <div class="v2a-slide v2a-slide--banner">
+            <div class="v2a-slide v2a-slide--banner" data-end="2026-12-31T23:59:59+07:00">
                 <a href="#sozoPromoSection" class="v2a-banner-link" aria-label="Promo Tebus Murah Produk Skincare Dokter Sozo Skin Clinic">
                     <picture class="v2a-banner-picture">
                         <source media="(max-width: 768px)"
@@ -1633,6 +1818,36 @@ if (!function_exists('sozo_homepage_shortcode')) {
                 </a>
             </div>
 
+
+            <!-- SLIDE 5 (mulai 1 Jan 2027): Tebus Murah Produk New Year (foto + teks & label harga HTML) -->
+            <div class="v2a-slide v2a-slide--tm" data-start="2027-01-01T00:00:00+07:00">
+                <div class="v2a-tm__media">
+                    <div class="v2a-tm__frame v2a-tm__frame--d">
+                        <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-ny-tebus-murah-desktop.webp" alt="Tebus murah produk skincare Sozo: Gentle Rice Cleanser, White Silk Serum, Scalp Clear, Supplement" width="2560" height="1097" loading="lazy" decoding="async">
+                        <span class="v2a-tm__tag" style="left:54.3%;top:23.5%"><s>88rb</s><b>76rb</b><i>Rice Cleanser</i></span>
+                        <span class="v2a-tm__tag" style="left:62.9%;top:34%"><s>167rb</s><b>149rb</b><i>White Silk Serum</i></span>
+                        <span class="v2a-tm__tag" style="left:74.4%;top:20.5%"><s>378rb</s><b>339rb</b><i>Scalp Clear</i></span>
+                        <span class="v2a-tm__tag" style="left:85.1%;top:26.5%"><s>1,49jt</s><b>1,39jt</b><i>Supplement</i></span>
+                    </div>
+                    <div class="v2a-tm__frame v2a-tm__frame--m">
+                        <img src="https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-ny-tebus-murah-mobile.webp" alt="" width="1600" height="1600" loading="lazy" decoding="async">
+                        <span class="v2a-tm__tag" style="left:22.9%;top:45%"><b>76rb</b></span>
+                        <span class="v2a-tm__tag" style="left:37.4%;top:52.5%"><b>149rb</b></span>
+                        <span class="v2a-tm__tag" style="left:56.4%;top:43%"><b>339rb</b></span>
+                        <span class="v2a-tm__tag" style="left:74.8%;top:47.3%"><b>1,39jt</b></span>
+                    </div>
+                </div>
+                <div class="v2a-inner">
+                    <div class="v2a-tm__content">
+                        <span class="v2a-tm__pill">SOZO SKIN &middot; PROMO NEW YEAR</span>
+                        <h2 class="v2a-tm__title">Tebus Murah<br> Produk <em>Skincare</em></h2>
+                        <p class="v2a-tm__sub">Mulai <b>76rb</b> untuk transaksi treatment/produk min. 1 juta.</p>
+                        <a href="#sozoPromoSection" class="v2a-tm__btn">Klaim Promo Sekarang <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                        <p class="v2a-tm__note">Periode 1&ndash;31 Januari 2027. S&amp;K berlaku.</p>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
         <button type="button" class="v2a-arrow v2a-arrow--prev" id="v2aPrev" aria-label="Slide sebelumnya">
@@ -1644,10 +1859,13 @@ if (!function_exists('sozo_homepage_shortcode')) {
 
         <div class="v2a-dots" id="v2aDots" role="tablist" aria-label="Navigasi Slide Hero">
             <button type="button" class="v2a-dot is-active" data-slide="0" aria-label="Slide 1: Year End Glow" aria-selected="true"></button>
-            <button type="button" class="v2a-dot" data-slide="1" aria-label="Slide 2: Korean LHALA Peel" aria-selected="false"></button>
-            <button type="button" class="v2a-dot" data-slide="2" aria-label="Slide 3: Grand Opening Sozo Cimahi" aria-selected="false"></button>
-            <button type="button" class="v2a-dot" data-slide="3" aria-label="Slide 4: Promo New Customer Mulai 199RB" aria-selected="false"></button>
-            <button type="button" class="v2a-dot" data-slide="4" aria-label="Slide 5: Tebus Murah Produk" aria-selected="false"></button>
+            <button type="button" class="v2a-dot" data-slide="1" aria-label="Slide 2: New Year, New Beauty" aria-selected="false"></button>
+            <button type="button" class="v2a-dot" data-slide="2" aria-label="Slide 3: Korean LHALA Peel" aria-selected="false"></button>
+            <button type="button" class="v2a-dot" data-slide="3" aria-label="Slide 4: Grand Opening Sozo Cimahi" aria-selected="false"></button>
+            <button type="button" class="v2a-dot" data-slide="4" aria-label="Slide 5: Promo New Customer Mulai 199RB" aria-selected="false"></button>
+            <button type="button" class="v2a-dot" data-slide="5" aria-label="Slide 6: Promo Special Januari" aria-selected="false"></button>
+            <button type="button" class="v2a-dot" data-slide="6" aria-label="Slide 7: Tebus Murah Produk" aria-selected="false"></button>
+            <button type="button" class="v2a-dot" data-slide="7" aria-label="Slide 8: Tebus Murah Produk New Year" aria-selected="false"></button>
         </div>
     </div>
 
@@ -1663,6 +1881,29 @@ if (!function_exists('sozo_homepage_shortcode')) {
             const track = document.getElementById('v2aTrack');
             const prevBtn = document.getElementById('v2aPrev');
             const nextBtn = document.getElementById('v2aNext');
+
+            // Jadwal otomatis: slide ber-data-end dibuang setelah tanggalnya lewat,
+            // slide ber-data-start dibuang sebelum tanggalnya tiba (beserta titik navigasinya)
+            (function() {
+                const now = Date.now();
+                const slides = Array.prototype.slice.call(root.querySelectorAll('#v2aTrack > .v2a-slide'));
+                const dotsAll = Array.prototype.slice.call(root.querySelectorAll('.v2a-dot'));
+                slides.forEach(function(slide, pos) {
+                    const end = slide.dataset.end ? Date.parse(slide.dataset.end) : null;
+                    const start = slide.dataset.start ? Date.parse(slide.dataset.start) : null;
+                    if ((end !== null && now > end) || (start !== null && now < start)) {
+                        if (dotsAll[pos]) dotsAll[pos].remove();
+                        slide.remove();
+                    }
+                });
+                const first = root.querySelector('.v2a-dot');
+                if (first) { first.classList.add('is-active'); first.setAttribute('aria-selected', 'true'); }
+            })();
+            root.querySelectorAll('.v2a-dot').forEach(function(dot, i) {
+                dot.dataset.slide = i;
+                dot.setAttribute('aria-label', dot.getAttribute('aria-label').replace(/^Slide \d+/, 'Slide ' + (i + 1)));
+            });
+
             const dots = root.querySelectorAll('.v2a-dot');
             const stage = root.querySelector('.v2a-stage');
             const total = dots.length;
@@ -3906,14 +4147,17 @@ if (!function_exists('sozo_homepage_shortcode')) {
     });
   }
 
-  // isNew: label "Cabang Baru". promoEnd: teks promo hilang otomatis lewat waktu ini (WIB).
+  // isNew: label "Cabang Baru". promoEnd: seluruh label (termasuk "Cabang Baru") hilang otomatis lewat waktu ini.
+  // showFrom: kartu cabang yang belum buka disembunyikan, muncul otomatis mulai waktu ini.
+  // hideFrom: kartu pengisi sementara, keluar otomatis mulai waktu ini.
   const clinicsData = [
-    {"name": "Sozo Skin Clinic - Citra Raya", "province": "Banten", "url": "https://sozoskinclinic.com/lokasi/sozo-citra-raya/", "address": "Ruko Citra Raya Blok L1 Nomor 12R, Jl. Citra Raya Boulevard, Kel. Cikupa, Kec. Cikupa, Kabupaten Tangerang, Banten 15710", "image": "https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-citra-raya-1.webp", "isNew": true, "promoText": "Diskon s.d. 80%", "promoEnd": "2026-12-29T23:59:59+07:00", "waBranch": "Sozo Skin Clinic Citra Raya"},
+    {"name": "Sozo Skin Clinic - Bali Dewi Sri", "province": "Bali", "url": "https://sozoskinclinic.com/lokasi/sozo-bali-dewi-sri/", "address": "Jl. Dewi Sri No. 8, Kel. Legian (Pemekaran Kel. Kuta), Kec. Kuta, Kab. Badung, Bali 80361", "image": "https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-dewi-sri-bali-1.webp", "isNew": true, "promoText": "Diskon s.d. 70%", "promoEnd": "2027-01-21T23:59:59+08:00", "waBranch": "Sozo Skin Clinic Bali Dewi Sri", "showFrom": "2027-01-08T00:00:00+08:00"},
+    {"name": "Sozo Skin Clinic - Sidoarjo", "province": "Jawa Timur", "url": "https://sozoskinclinic.com/lokasi/sozo-sidoarjo/", "address": "Jl. Pahlawan No. 139, Kel. Lemahputro, Kec. Sidoarjo, Sidoarjo, Jawa Timur 61213", "image": "https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-sidoarjo-1.webp", "isNew": true, "promoText": "Diskon s.d. 80%", "promoEnd": "2027-01-08T23:59:59+07:00", "waBranch": "Sozo Skin Clinic Sidoarjo"},
+    {"name": "Sozo Skin Clinic - Binjai", "province": "Sumatera Utara", "url": "https://sozoskinclinic.com/lokasi/sozo-binjai/", "address": "Jl. Soekarno Hatta (Binjai Supermall), Kel. Timbang Langkat, Kec. Binjai Timur, Binjai, Sumatera Utara 20735", "image": "https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-binjai-1.webp", "isNew": true, "promoText": "Diskon s.d. 80%", "promoEnd": "2027-01-08T23:59:59+07:00", "waBranch": "Sozo Skin Clinic Binjai"},
     {"name": "Sozo Skin Clinic - Cimahi", "province": "Jawa Barat", "url": "https://sozoskinclinic.com/lokasi/sozo-cimahi/", "address": "Jl. Jend. H. Amir Machmud (Jl. Raya Barat) No. 749 C, Kel. Padasuka, Kec. Cimahi Tengah, Cimahi, Jawa Barat 40526", "image": "https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-cimahi-1.webp", "isNew": true, "promoText": "Diskon s.d. 80%", "promoEnd": "2027-01-04T23:59:59+07:00", "waBranch": "Sozo Skin Clinic Cimahi"},
+    {"name": "Sozo Skin Clinic - Citra Raya", "province": "Banten", "url": "https://sozoskinclinic.com/lokasi/sozo-citra-raya/", "address": "Ruko Citra Raya Blok L1 Nomor 12R, Jl. Citra Raya Boulevard, Kel. Cikupa, Kec. Cikupa, Kabupaten Tangerang, Banten 15710", "image": "https://asset.sozoskinclinic.com/wp-content/uploads/2026/12/sozo-skin-clinic-citra-raya-1.webp", "waBranch": "Sozo Skin Clinic Citra Raya"},
     {"name": "Sozo Skin Clinic - Arteri Pondok Indah", "province": "DKI Jakarta", "url": "https://sozoskinclinic.com/lokasi/sozo-arteri-pondok-indah/", "address": "Jl. Iskandar Muda No.68A, RT.3/RW.2, Kec. Kby. Lama, Jakarta Selatan, DKI Jakarta 12240", "image": "https://asset.sozoskinclinic.com/wp-content/uploads/2026/10/sozo-skin-arteri-depan.webp"},
-    {"name": "Sozo Skin Clinic - Kelapa Gading Boulevard", "province": "DKI Jakarta", "url": "https://sozoskinclinic.com/lokasi/sozo-kelapa-gading-boulevard/", "address": "Jl. Boulevard Raya Blok H4 No. 6, RT.1/RW.2, Kelapa Gading Timur, Jakarta Utara, DKI Jakarta 14240", "image": "https://asset.sozoskinclinic.com/wp-content/uploads/2026/11/sozo-skin-clinic-kelapa-gading-boulevard-1.webp"},
-    {"name": "Sozo Skin Clinic - Bali", "province": "Bali", "url": "https://sozoskinclinic.com/lokasi/sozo-bali-renon/", "address": "Jl. Raya Puputan No.190 A, Renon, Denpasar Selatan, Kota Denpasar, Bali 80226", "image": "https://asset.sozoskinclinic.com/wp-content/uploads/2026/10/sozo-skin-clinic-bali-depan.webp"},
-    {"name": "Sozo Skin Clinic - Surabaya Bukit Darmo", "province": "Jawa Timur", "url": "https://sozoskinclinic.com/lokasi/sozo-surabaya-bukit-darmo/", "address": "Office Park, Jl. Mayjend. Jonosewojo, Pradahkalikendal, Kec. Dukuhpakis, Kota Surabaya, Jawa Timur 60225", "image": "https://asset.sozoskinclinic.com/wp-content/uploads/2026/11/sozo-skin-clinic-surabaya-bukit-darmo-1.webp"}
+    {"name": "Sozo Skin Clinic - Bali", "province": "Bali", "url": "https://sozoskinclinic.com/lokasi/sozo-bali-renon/", "address": "Jl. Raya Puputan No.190 A, Renon, Denpasar Selatan, Kota Denpasar, Bali 80226", "image": "https://asset.sozoskinclinic.com/wp-content/uploads/2026/10/sozo-skin-clinic-bali-depan.webp", "hideFrom": "2027-01-08T00:00:00+08:00"}
   ];
 
   let currentPage = 1;
@@ -3931,12 +4175,13 @@ if (!function_exists('sozo_homepage_shortcode')) {
     const itemsPerPage = getItemsPerPage();
     gridContainer.innerHTML = "";
 
-    const totalPages = Math.ceil(clinicsData.length / itemsPerPage);
+    const openClinics = clinicsData.filter(c => (!c.showFrom || Date.now() >= Date.parse(c.showFrom)) && (!c.hideFrom || Date.now() < Date.parse(c.hideFrom)));
+    const totalPages = Math.ceil(openClinics.length / itemsPerPage);
     if (currentPage > totalPages) currentPage = totalPages || 1;
 
     const startIndex = (currentPage - 1) * itemsPerPage;
     const endIndex = startIndex + itemsPerPage;
-    const visibleClinics = clinicsData.slice(startIndex, endIndex);
+    const visibleClinics = openClinics.slice(startIndex, endIndex);
 
     visibleClinics.forEach(clinic => {
       const searchQuery = encodeURIComponent(clinic.name + ", " + clinic.address);
@@ -3945,8 +4190,8 @@ if (!function_exists('sozo_homepage_shortcode')) {
         ? `https://api.whatsapp.com/send?phone=6285175225664&text=${encodeURIComponent(`Halo, saya mau booking promo treatment di ${clinic.waBranch} [src:ORG-General]`)}`
         : `https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20General%20di%20Sozo%20%5Bsrc%3AORG-General%5D`;
       const promoActive = clinic.promoText && Date.now() <= Date.parse(clinic.promoEnd);
-      const newBadge = clinic.isNew
-        ? `<span class="sozo-new-badge">Cabang Baru${promoActive ? ` · ${clinic.promoText}` : ""}</span>`
+      const newBadge = clinic.isNew && promoActive
+        ? `<span class="sozo-new-badge">Cabang Baru · ${clinic.promoText}</span>`
         : "";
 
       const card = document.createElement("article");
@@ -6479,15 +6724,35 @@ if (!function_exists('sozo_homepage_shortcode')) {
             transition: none !important;
         }
     }
+
+    /* ============ FLOATING PROMO: VERSI NEW YEAR (aktif otomatis mulai 1 Jan 2027 via class .is-ny) ============ */
+    .sozo-float-promo.is-ny {
+        background:
+            radial-gradient(circle at 12% 28%, rgba(255, 227, 163, 0.55) 0, rgba(255, 227, 163, 0) 2.5px),
+            radial-gradient(circle at 36% 74%, rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0) 2px),
+            radial-gradient(circle at 74% 22%, rgba(255, 227, 163, 0.5) 0, rgba(255, 227, 163, 0) 2.5px),
+            radial-gradient(circle at 92% 80%, rgba(255, 255, 255, 0.4) 0, rgba(255, 255, 255, 0) 2px),
+            linear-gradient(100deg, #5A1253 0%, #7E2275 48%, #A8479C 100%) !important;
+        border-color: rgba(255, 214, 245, 0.38) !important;
+        box-shadow: 0 14px 36px rgba(74, 12, 68, 0.32) !important;
+    }
+    .sozo-float-promo.is-ny .sozo-float-promo__spark { color: #FFE3A3 !important; }
+    .sozo-float-promo.is-ny .sozo-float-promo__sub { color: rgba(255, 240, 252, 0.9) !important; }
+    .sozo-float-promo.is-ny .sozo-float-promo__box { background-color: #FFF6FD !important; border-color: #F1D4EE !important; color: #6E1765 !important; box-shadow: 0 2px 6px rgba(60, 8, 55, 0.18) !important; }
+    .sozo-float-promo.is-ny .sozo-float-promo__sep { color: #FFD9F2 !important; }
+    .sozo-float-promo.is-ny .sozo-float-promo__cta,
+    .sozo-float-promo.is-ny .sozo-float-promo__cta:visited { color: #6E1765 !important; }
+    .sozo-float-promo.is-ny .sozo-float-promo__cta:hover { background-color: #FBE7F6 !important; color: #6E1765 !important; }
+
 </style>
 
 <aside class="sozo-float-promo" id="sozoFloatPromo" role="region" aria-label="Promo Year End Glow Terbatas">
     <div class="sozo-float-promo__inner">
         <div class="sozo-float-promo__copy">
             <p class="sozo-float-promo__title">
-                <span class="sozo-float-promo__spark" aria-hidden="true">&#10022;</span>Year End Glow Deals!<span class="sozo-float-promo__spark" aria-hidden="true">&#10022;</span>
+                <span class="sozo-float-promo__spark" aria-hidden="true">&#10022;</span><span id="sozoFloatPromoTitle">Year End Glow Deals!</span><span class="sozo-float-promo__spark" aria-hidden="true">&#10022;</span>
             </p>
-            <p class="sozo-float-promo__sub">Diskon s.d. 70% &middot; Treatment Mulai 199RB</p>
+            <p class="sozo-float-promo__sub" id="sozoFloatPromoSub">Diskon s.d. 70% &middot; Treatment Mulai 199RB</p>
         </div>
 
         <div class="sozo-float-promo__timer" aria-label="Sisa waktu promo">
@@ -6559,13 +6824,37 @@ if (!function_exists('sozo_homepage_shortcode')) {
                 fab.classList.toggle('is-hidden', distanceToBottom < zone);
             }
 
-            const targetTime = new Date('2026-12-31T23:59:59+07:00').getTime();
+            /* Jadwal otomatis: Year End s.d. 31 Des 2026 23:59, New Year mulai 1 Jan 2027 00:00 (WIB) */
+            const promoPhases = [
+                { end: '2026-12-31T23:59:59+07:00', cls: '', title: 'Year End Glow Deals!', sub: 'Diskon s.d. 70% &middot; Treatment Mulai 199RB', label: 'Promo Year End Glow Terbatas' },
+                { end: '2027-01-31T23:59:59+07:00', cls: 'is-ny', title: 'New Year, New Beauty!', sub: 'Cicilan 0% &middot; Cashback s.d. 500RB', label: 'Promo New Year New Beauty' }
+            ];
+            let targetTime = 0;
+            function applyPhase() {
+                const now = Date.now();
+                let phase = null;
+                for (let i = 0; i < promoPhases.length; i++) {
+                    if (now <= Date.parse(promoPhases[i].end)) { phase = promoPhases[i]; break; }
+                }
+                if (!phase) { bar.style.display = 'none'; return false; }
+                targetTime = Date.parse(phase.end);
+                bar.classList.remove('is-ny');
+                if (phase.cls) bar.classList.add(phase.cls);
+                const t = document.getElementById('sozoFloatPromoTitle');
+                const s = document.getElementById('sozoFloatPromoSub');
+                if (t) t.innerHTML = phase.title;
+                if (s) s.innerHTML = phase.sub;
+                bar.setAttribute('aria-label', phase.label);
+                return true;
+            }
+            applyPhase();
 
             function pad(n) {
                 return n < 10 ? '0' + n : String(n);
             }
 
             function updateTimer() {
+                if (Date.now() > targetTime && !applyPhase()) return;
                 const diff = Math.max(0, targetTime - Date.now());
                 const days = Math.floor(diff / 86400000);
                 const hours = Math.floor((diff % 86400000) / 3600000);

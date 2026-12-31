@@ -7,6 +7,9 @@
  * Kontrol   : Toggle ON/OFF langsung dari WPCode (lalu Purge All LiteSpeed Cache),
  *             atau ubah 'enabled' => false di sozo_gpromo_config().
  * Auto-stop : Otomatis berhenti tampil melewati 'end_datetime' (WIB).
+ * Jadwal    : 'phases' = urutan promo. Pergantian dilakukan di browser (JS) agar
+ *             tetap tepat waktu walau halaman tersimpan di cache LiteSpeed.
+ *             Year End s.d. 31 Des 2026 23:59 -> New Year 1 Jan 00:00 s.d. 31 Jan 2027 23:59.
  *
  * Aturan URL WhatsApp:
  * - 100% mengikuti kolom "Opening Message WA" pada page-website.csv
@@ -19,8 +22,6 @@
  *   arsip kategori/tag/author/tanggal) dikecualikan.
  * - Semua URL berawalan /ads/ (termasuk /ads dan /ads/*) dikecualikan
  *   agar halaman landing ads tidak tercampur dengan banner/WA organik.
- * - Halaman cabang baru Citra Raya (/lokasi/sozo-citra-raya/) dikecualikan
- *   karena memakai promo Grand Opening khusus cabang.
  * - Halaman yang sudah memasang #sozoFloatPromo manual di HTML Elementor
  *   dideteksi otomatis oleh JS sehingga banner global batal tampil (anti-dobel).
  * - Semua tombol floating WA / "Buat Jadwal" lain disembunyikan saat banner
@@ -40,14 +41,32 @@ if (!function_exists('sozo_gpromo_config')) {
             'subtitle'        => 'Diskon s.d. 70% · Treatment Mulai 199RB',
             'cta_label'       => 'Klaim Promo',
             'aria_label'      => 'Promo Year End Glow Terbatas',
-            'end_datetime'    => '2026-12-31T23:59:59+07:00',
+            // end_datetime = akhir promo TERAKHIR (banner berhenti total setelah ini).
+            'end_datetime'    => '2027-01-31T23:59:59+07:00',
+            // Urutan promo. Teks di atas (title/subtitle) = fase pertama.
+            // 'theme' => '' (merah Year End) atau 'ny' (ungu New Year).
+            'phases'          => array(
+                array(
+                    'end'      => '2026-12-31T23:59:59+07:00',
+                    'theme'    => '',
+                    'title'    => 'Year End Glow Deals!',
+                    'subtitle' => 'Diskon s.d. 70% · Treatment Mulai 199RB',
+                    'aria'     => 'Promo Year End Glow Terbatas',
+                ),
+                array(
+                    'end'      => '2027-01-31T23:59:59+07:00',
+                    'theme'    => 'ny',
+                    'title'    => 'New Year, New Beauty!',
+                    'subtitle' => 'Cicilan 0% · Cashback s.d. 500RB',
+                    'aria'     => 'Promo New Year New Beauty',
+                ),
+            ),
             'default_wa_url'  => 'https://api.whatsapp.com/send?phone=6285175225664&text=Halo%2C%20saya%20mau%20booking%20promo%20treatment%20General%20di%20Sozo%20%5Bsrc%3AORG-General%5D',
             // Tambah path di sini jika suatu saat ingin mengecualikan halaman lain
             // (format tanpa slash awal/akhir, contoh: 'product', 'checkout').
             'excluded_paths'  => array(
                 'blog',
                 'ads',
-                'lokasi/sozo-citra-raya',
             ),
         );
     }
@@ -652,6 +671,25 @@ if (!function_exists('sozo_gpromo_render')) {
     background: rgba(255, 255, 255, 0.24) !important;
   }
 
+  /* Tema New Year, New Beauty (aktif otomatis mulai 1 Jan 2027 via class .is-ny) */
+  .sozo-gpromo.is-ny {
+    background:
+      radial-gradient(circle at 12% 28%, rgba(255, 227, 163, 0.55) 0, rgba(255, 227, 163, 0) 2.5px),
+      radial-gradient(circle at 36% 74%, rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0) 2px),
+      radial-gradient(circle at 74% 22%, rgba(255, 227, 163, 0.5) 0, rgba(255, 227, 163, 0) 2.5px),
+      radial-gradient(circle at 92% 80%, rgba(255, 255, 255, 0.4) 0, rgba(255, 255, 255, 0) 2px),
+      linear-gradient(100deg, #5A1253 0%, #7E2275 48%, #A8479C 100%) !important;
+    border-color: rgba(255, 214, 245, 0.38) !important;
+    box-shadow: 0 14px 36px rgba(74, 12, 68, 0.32) !important;
+  }
+  .sozo-gpromo.is-ny .sozo-gpromo__spark { color: #FFE3A3 !important; }
+  .sozo-gpromo.is-ny .sozo-gpromo__sub { color: rgba(255, 240, 252, 0.9) !important; }
+  .sozo-gpromo.is-ny .sozo-gpromo__box { background-color: #FFF6FD !important; border-color: #F1D4EE !important; color: #6E1765 !important; box-shadow: 0 2px 6px rgba(60, 8, 55, 0.18) !important; }
+  .sozo-gpromo.is-ny .sozo-gpromo__sep { color: #FFD9F2 !important; }
+  .sozo-gpromo.is-ny .sozo-gpromo__cta,
+  .sozo-gpromo.is-ny .sozo-gpromo__cta:visited { color: #6E1765 !important; }
+  .sozo-gpromo.is-ny .sozo-gpromo__cta:hover { background-color: #FBE7F6 !important; color: #6E1765 !important; }
+
   /* Floating WhatsApp "Buat Jadwal" (muncul tepat 1 tombol setelah banner ditutup) */
   .sozo-gpromo-wa,
   .sozo-gpromo-wa:visited {
@@ -809,9 +847,9 @@ if (!function_exists('sozo_gpromo_render')) {
   <div class="sozo-gpromo__inner">
     <div class="sozo-gpromo__copy">
       <p class="sozo-gpromo__title">
-        <span class="sozo-gpromo__spark" aria-hidden="true">&#10022;</span><?php echo esc_html($title); ?><span class="sozo-gpromo__spark" aria-hidden="true">&#10022;</span>
+        <span class="sozo-gpromo__spark" aria-hidden="true">&#10022;</span><span id="sozoGlobalPromoTitle"><?php echo esc_html($title); ?></span><span class="sozo-gpromo__spark" aria-hidden="true">&#10022;</span>
       </p>
-      <p class="sozo-gpromo__sub"><?php echo esc_html($subtitle); ?></p>
+      <p class="sozo-gpromo__sub" id="sozoGlobalPromoSub"><?php echo esc_html($subtitle); ?></p>
     </div>
 
     <div class="sozo-gpromo__timer" aria-label="Sisa waktu promo">
@@ -884,8 +922,33 @@ if (!function_exists('sozo_gpromo_render')) {
       return;
     }
 
-    var targetTime = new Date(<?php echo wp_json_encode($end_iso); ?>).getTime();
-    if (!isNaN(targetTime) && Date.now() >= targetTime) {
+    /* Jadwal promo per fase (dipilih di browser berdasarkan jam pengunjung, aman dari cache) */
+    var phases = <?php echo wp_json_encode(isset($cfg['phases']) && is_array($cfg['phases']) ? array_values($cfg['phases']) : array()); ?>;
+    if (!phases.length) {
+      phases = [{ end: <?php echo wp_json_encode($end_iso); ?>, theme: '', title: '', subtitle: '', aria: '' }];
+    }
+    var titleEl = document.getElementById('sozoGlobalPromoTitle');
+    var subEl = document.getElementById('sozoGlobalPromoSub');
+    var targetTime = NaN;
+
+    function applyPhase() {
+      var now = Date.now();
+      for (var pi = 0; pi < phases.length; pi++) {
+        var endTs = new Date(phases[pi].end).getTime();
+        if (!isNaN(endTs) && now < endTs) {
+          var ph = phases[pi];
+          targetTime = endTs;
+          bar.classList.toggle('is-ny', ph.theme === 'ny');
+          if (ph.title && titleEl) titleEl.textContent = ph.title;
+          if (ph.subtitle && subEl) subEl.textContent = ph.subtitle;
+          if (ph.aria) bar.setAttribute('aria-label', ph.aria);
+          return true;
+        }
+      }
+      return false;
+    }
+
+    if (!applyPhase()) {
       if (bar.parentNode) bar.parentNode.removeChild(bar);
       if (fab && fab.parentNode) fab.parentNode.removeChild(fab);
       return;
@@ -967,6 +1030,12 @@ if (!function_exists('sozo_gpromo_render')) {
     }
 
     function updateTimer() {
+      if (Date.now() >= targetTime && !applyPhase()) {
+        clearInterval(timerId);
+        document.body.classList.remove('sozo-gpromo-active', 'sozo-gpromo-open');
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        return;
+      }
       var diff = Math.max(0, targetTime - Date.now());
       var days = Math.floor(diff / 86400000);
       var hours = Math.floor((diff % 86400000) / 3600000);
